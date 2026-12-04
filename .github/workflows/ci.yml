@@ -1,0 +1,80 @@
+# 1) Testes do domínio  2) Animation Lab rodando com prints  3) .exe para Windows
+# .exe: Actions → (execução) → Artifacts → ProjectRebirth-AnimationLab-Windows
+# Prints do teste: ramo "ci-prints"
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Testes do domínio
+        run: dotnet test ProjectRebirth.sln --nologo -v q
+
+      - name: Instalar Godot .NET e modelos de exportação
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: true
+          include-templates: true
+
+      - name: Compilar o jogo e importar recursos
+        working-directory: game
+        run: |
+          dotnet build Rebirth.Game.csproj
+          dotnet build Rebirth.Game.csproj -c ExportRelease
+          godot --headless --import || true
+
+      - name: Teste do Animation Lab rodando (com prints)
+        working-directory: game
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglu1-mesa > /dev/null
+          mkdir -p ../ci-prints
+          set +e
+          timeout 240 xvfb-run -a -s "-screen 0 1280x720x24" \
+            godot --rendering-driver opengl3 --resolution 1280x720 --path . -- --smoke=$GITHUB_WORKSPACE/ci-prints 2>&1 | tee ../smoke.log
+          code=${PIPESTATUS[0]}
+          set -e
+          grep -E "SMOKE|ERROR|Exception" ../smoke.log > ../ci-prints/resumo.txt || true
+          echo "codigo=$code" >> ../ci-prints/resumo.txt
+          cat ../ci-prints/resumo.txt
+          echo "SMOKE_CODE=$code" >> $GITHUB_ENV
+
+      - name: Publicar prints no ramo ci-prints
+        if: always()
+        run: |
+          cd ci-prints
+          git init -q -b ci-prints
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Prints do teste ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-prints
+
+      - name: Falhar se o teste do jogo falhou
+        run: test "$SMOKE_CODE" = "0"
+
+      - name: Exportar para Windows
+        working-directory: game
+        run: |
+          mkdir -p ../build/windows
+          godot --headless --export-release "Windows" ../build/windows/ProjectRebirth_AnimationLab.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProjectRebirth-AnimationLab-Windows
+          path: build/windows/

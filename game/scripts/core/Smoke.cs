@@ -1,0 +1,125 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using Godot;
+using Rebirth.Domain.Animation;
+using Rebirth.Domain.Characters;
+
+namespace Rebirth.Game;
+
+/// <summary>
+/// Teste automático do jogo rodando (só age com "-- --smoke=PASTA"). Usado pelo GitHub Actions:
+/// joga com entrada simulada, inspeciona todas as famílias, salva prints e confere as texturas.
+/// </summary>
+public partial class Smoke : Node
+{
+    private string _dir = "";
+    private int _shot, _problems;
+
+    public override void _Ready()
+    {
+        var arg = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--smoke="));
+        if (arg == null) return;
+        _dir = arg.Substring("--smoke=".Length);
+        DirAccess.MakeDirRecursiveAbsolute(_dir);
+        Run();
+    }
+
+    private async Task Wait(double s) => await ToSignal(GetTree().CreateTimer(s), SceneTreeTimer.SignalName.Timeout);
+
+    private async Task Shot(string name)
+    {
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        GetViewport().GetTexture().GetImage().SavePng($"{_dir}/{++_shot:00}_{name}.png");
+    }
+
+    private void Check(bool ok, string what)
+    {
+        if (ok) GD.Print("SMOKE ok   " + what);
+        else { _problems++; GD.PrintErr("SMOKE FALHA " + what); }
+    }
+
+    private async Task Hold(AnimationLab lab, LocomotionInput input, double seconds, string? shotName = null, double shotAt = -1)
+    {
+        double t = 0; bool shot = false;
+        lab.SimulatedInput = input;
+        await Wait(0.02);
+        // depois do 1º quadro, botões "apertados" viram "segurados" (não repetem a ação)
+        lab.SimulatedInput = input with { DodgePressed = false, LightPressed = false, HeavyPressed = false };
+        while (t < seconds)
+        {
+            await Wait(0.05); t += 0.05;
+            if (shotName != null && !shot && t >= shotAt) { shot = true; await Shot(shotName); }
+        }
+        lab.SimulatedInput = new LocomotionInput(0, 0, false, false, false, false);
+    }
+
+    private async void Run()
+    {
+        try
+        {
+            await Wait(1.5);
+            var lab = GetTree().CurrentScene as AnimationLab;
+            Check(lab != null, "Animation Lab abriu");
+            if (lab == null) { Finish(); return; }
+
+            var cat = lab.Catalog;
+            Check(cat.Families.Count == 6 && cat.TotalAvailable == 42, $"catálogo: {cat.Families.Count} famílias, {cat.TotalAvailable}/48 animações");
+            int missingTex = 0;
+            foreach (var f in cat.Families.Values)
+            foreach (var c in f.Clips.Values.Where(c => c.State != ClipState.Missing))
+            {
+                var g = ClipView.Load(c.GameFile); var h = ClipView.Load(c.HdFile);
+                if (g == null || h == null) { missingTex++; GD.PrintErr($"SMOKE textura ausente {c.GameFile}"); continue; }
+                if (g.GetWidth() != f.CellWidth * c.FrameCount || g.GetHeight() != f.CellHeight) { missingTex++; GD.PrintErr($"SMOKE tamanho errado {c.GameFile}"); }
+            }
+            Check(missingTex == 0, "todas as folhas (64 px e HD) carregam com o tamanho certo");
+            await Shot("jogar_parado_sul");
+
+            // ---- modo Jogar ----
+            var start = lab.FoxPosition;
+            await Hold(lab, new LocomotionInput(1, 0, true, false, false, false), 1.2, "correndo_leste", 0.6);
+            Check(lab.FoxPosition.X > start.X + 60, "correu para a direita");
+            await Hold(lab, new LocomotionInput(-0.7f, 0.7f, false, false, false, false), 1.0, "andando_sudoeste", 0.6);
+            Check(lab.Loco.Facing == Direction8.SO, "virou para Sudoeste");
+            await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.4);
+            await Hold(lab, new LocomotionInput(0, 0, false, true, false, false), 0.9, "esquiva_norte", 0.25);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 1.2, "ataque_leve_norte", 0.45);
+            await Hold(lab, new LocomotionInput(1, 0, false, false, false, false), 0.3);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, true), 1.6, "ataque_pesado_leste", 0.9);
+            Check(lab.Loco.State == LocomotionState.Idle, "voltou a ficar parado depois do ataque");
+
+            // ---- modo Inspecionar ----
+            lab.SetMode(AnimationLab.LabMode.Inspect);
+            lab.SetToggles(grid: true, feet: true, cell: true, hd: true);
+            foreach (var fam in cat.Families.Keys)
+            {
+                lab.SelectInspect(fam, Direction8.SE);
+                await Wait(0.45);
+                await Shot($"inspecionar_{fam}_SE");
+            }
+            lab.SelectInspect("parado", Direction8.NE);
+            await Wait(0.3);
+            await Shot("inspecionar_parado_NE_faltando");
+            lab.SelectInspect("esquiva", Direction8.SO);
+            await Wait(0.6);
+            await Shot("inspecionar_esquiva_SO_espelho");
+            lab.SetToggles(grid: false, feet: false, cell: false, hd: false);
+            lab.SelectInspect("caminhada", Direction8.L);
+            await Wait(0.4);
+            await Shot("inspecionar_caminhada_L_limpo");
+        }
+        catch (Exception e)
+        {
+            _problems++;
+            GD.PrintErr("SMOKE EXCEÇÃO " + e);
+        }
+        Finish();
+    }
+
+    private void Finish()
+    {
+        GD.Print(_problems == 0 ? "SMOKE RESULTADO: tudo certo" : $"SMOKE RESULTADO: {_problems} problema(s)");
+        GetTree().Quit(_problems == 0 ? 0 : 1);
+    }
+}

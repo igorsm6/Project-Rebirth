@@ -1,0 +1,9 @@
+<Project>
+  <!-- Padrões de todos os projetos C# da solução (o GDD pede Nullable ativado na nova base). -->
+  <PropertyGroup>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

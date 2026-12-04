@@ -1,0 +1,98 @@
+using System;
+using System.IO;
+using Rebirth.Domain.Animation;
+using Rebirth.Domain.Characters;
+using Xunit;
+
+namespace Rebirth.Domain.Tests;
+
+public class LocomotionTests
+{
+    private static Locomotion New() => new(AnimationCatalog.FromJson(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fox.json"))));
+    private static LocomotionInput Move(float x, float y, bool run = false) => new(x, y, run, false, false, false);
+    private static readonly LocomotionInput None = new(0, 0, false, false, false, false);
+
+    [Fact]
+    public void ComecaParadoOlhandoParaOSul()
+    {
+        var l = New();
+        Assert.Equal(LocomotionState.Idle, l.State);
+        Assert.Equal(Direction8.S, l.Facing);
+    }
+
+    [Fact]
+    public void AndarECorrerViramEMovem()
+    {
+        var l = New();
+        var (dx, _) = l.Step(Move(1, 0), 0.1);
+        Assert.Equal(LocomotionState.Walk, l.State);
+        Assert.Equal(Direction8.L, l.Facing);
+        Assert.Equal(l.Tuning.WalkSpeed * 0.1f, dx, 3);
+        var (rx, _) = l.Step(Move(1, 0, run: true), 0.1);
+        Assert.Equal(LocomotionState.Run, l.State);
+        Assert.Equal(l.Tuning.RunSpeed * 0.1f, rx, 3);
+        l.Step(None, 0.1);
+        Assert.Equal(LocomotionState.Idle, l.State);
+        Assert.Equal(Direction8.L, l.Facing); // continua olhando para onde estava
+    }
+
+    [Fact]
+    public void DiagonalNaoEhMaisRapida()
+    {
+        var l = New();
+        var (dx, dy) = l.Step(Move(1, 1), 1.0);
+        Assert.Equal(l.Tuning.WalkSpeed, MathF.Sqrt(dx * dx + dy * dy), 2);
+    }
+
+    [Fact]
+    public void AtaqueDuraOTempoDaAnimacaoETravaADirecao()
+    {
+        var l = New();
+        l.Step(Move(0, -1), 0.05);          // vira para o Norte
+        l.Step(new LocomotionInput(0, 0, false, false, true, false), 0.016);
+        Assert.Equal(LocomotionState.LightAttack, l.State);
+        int total = l.Clip.Clip.TotalMs;
+        double t = 0;
+        while (t < total / 1000.0 - 0.05)
+        {
+            l.Step(Move(1, 0), 0.02);        // tenta virar durante o golpe
+            t += 0.02;
+            Assert.Equal(LocomotionState.LightAttack, l.State);
+            Assert.Equal(Direction8.N, l.Facing);
+        }
+        for (int i = 0; i < 10; i++) l.Step(Move(1, 0), 0.02);
+        Assert.Equal(LocomotionState.Walk, l.State);  // terminou e voltou a andar
+    }
+
+    [Fact]
+    public void EsquivaPercorreADistanciaConfigurada()
+    {
+        var l = New();
+        l.Step(new LocomotionInput(1, 0, false, true, false, false), 0.016);
+        Assert.Equal(LocomotionState.Dodge, l.State);
+        float sum = 0;
+        for (int i = 0; i < 400 && l.State == LocomotionState.Dodge; i++) sum += l.Step(Move(1, 0), 0.01).dx;
+        Assert.Equal(l.Tuning.DodgeDistance, sum, 1);
+    }
+
+    [Fact]
+    public void DirecaoFaltandoUsaVizinhaSemQuebrar()
+    {
+        var l = New();
+        l.Step(Move(1, -1), 0.05); // Nordeste: andar existe
+        l.Step(None, 0.05);         // parado Nordeste não existe
+        Assert.Equal(LocomotionState.Idle, l.State);
+        Assert.Equal(Direction8.NE, l.Facing);
+        Assert.True(l.Clip.IsFallback);
+    }
+
+    [Fact]
+    public void QuadroAvancaComOTempo()
+    {
+        var l = New();
+        l.Step(Move(1, 0), 0.0);
+        int f0 = l.CurrentFrame;
+        l.Step(Move(1, 0), 0.25);
+        Assert.NotEqual(f0, l.CurrentFrame);
+    }
+}

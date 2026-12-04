@@ -1,0 +1,329 @@
+using System;
+using System.Linq;
+using Godot;
+using Rebirth.Domain.Animation;
+using Rebirth.Domain.Characters;
+
+namespace Rebirth.Game;
+
+/// <summary>
+/// Animation Lab (D02): a raposa num pedaço do Vale para validar as animações dentro do motor.
+/// Modo Jogar: controle normal (andar, correr, esquivar, atacar). Modo Inspecionar: qualquer
+/// animação/direção, pausa, quadro a quadro, velocidade, grade, pés e comparação 64 px × HD.
+/// </summary>
+public partial class AnimationLab : Node2D
+{
+    public enum LabMode { Play, Inspect }
+
+    public AnimationCatalog Catalog { get; private set; } = null!;
+    public Locomotion Loco { get; private set; } = null!;
+    public LabMode Mode { get; private set; } = LabMode.Play;
+    public Vector2 FoxPosition => _fox.Position;
+
+    private Ground _ground = null!;
+    private Node2D _foxRoot = null!;
+    private ClipView _fox = null!;
+    private Camera2D _cam = null!;
+    private const float Zoom = 2f;
+    private const int PanelW = 390;
+
+    // inspeção
+    private string _insFamily = "parado";
+    private Direction8 _insDir = Direction8.S;
+    private double _insTimeMs;
+    private bool _paused;
+    private double _speed = 1.0;
+
+    // interface
+    private Label _title = null!, _stateLabel = null!, _clipLabel = null!, _frameLabel = null!, _warn = null!, _help = null!;
+    private Control _inspectBox = null!, _playBox = null!;
+    private OptionButton _familyPick = null!;
+    private Button _modePlay = null!, _modeInspect = null!, _pauseBtn = null!;
+    private CheckBox _chkGrid = null!, _chkFeet = null!, _chkCell = null!, _chkHd = null!;
+    private StatusMatrix _matrix = null!;
+    private PanelContainer _hdPanel = null!;
+    private ClipView _hdView = null!, _gameView = null!;
+    private Label _hdLabel = null!;
+    private HSlider _walk = null!, _run = null!, _dodge = null!;
+    private Label _walkV = null!, _runV = null!, _dodgeV = null!;
+
+    /// <summary>Entrada simulada (usada pelo teste automático). Quando presente, substitui o teclado.</summary>
+    public LocomotionInput? SimulatedInput;
+
+    public override void _Ready()
+    {
+        Catalog = AnimationCatalog.FromJson(FileAccess.GetFileAsString("res://content/animations/fox.json"));
+        Loco = new Locomotion(Catalog);
+
+        _ground = new Ground();
+        AddChild(_ground);
+        _foxRoot = new Node2D { YSortEnabled = true };
+        AddChild(_foxRoot);
+        _fox = new ClipView { Position = new Vector2(Ground.Width / 2f, Ground.Height / 2f - 20) };
+        _fox.AddChild(new FoxShadow());
+        _foxRoot.AddChild(_fox);
+
+        _cam = new Camera2D { Zoom = new Vector2(Zoom, Zoom), PositionSmoothingEnabled = true, PositionSmoothingSpeed = 7, Offset = new Vector2(PanelW / 2f / Zoom, -18) };
+        AddChild(_cam);
+        _cam.MakeCurrent();
+        _cam.Position = _fox.Position;
+        _cam.CallDeferred(Camera2D.MethodName.ResetSmoothing);
+
+        BuildUi();
+        SetMode(LabMode.Play);
+    }
+
+    // ================= interface =================
+    private void BuildUi()
+    {
+        var layer = new CanvasLayer { Layer = 10 };
+        AddChild(layer);
+        var root = new Control { Theme = UiTheme.Theme, MouseFilter = Control.MouseFilterEnum.Ignore };
+        root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        layer.AddChild(root);
+
+        // ---- aviso sobre a animação atual (topo da área do mundo) ----
+        _warn = UiTheme.Label("", 16, UiTheme.Espelho, bold: true);
+        _warn.HorizontalAlignment = HorizontalAlignment.Center;
+        _warn.SetAnchorsPreset(Control.LayoutPreset.TopWide);
+        _warn.OffsetLeft = 20; _warn.OffsetRight = -PanelW - 20; _warn.OffsetTop = 14; _warn.OffsetBottom = 60;
+        _warn.AddThemeConstantOverride("outline_size", 6);
+        _warn.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.85f));
+        root.AddChild(_warn);
+
+        // ---- painel da direita ----
+        var panel = new PanelContainer();
+        panel.SetAnchorsPreset(Control.LayoutPreset.RightWide);
+        panel.OffsetLeft = -PanelW; panel.OffsetRight = -8; panel.OffsetTop = 8; panel.OffsetBottom = -8;
+        root.AddChild(panel);
+        var scroll = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        panel.AddChild(scroll);
+        var box = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        scroll.AddChild(box);
+
+        _title = UiTheme.Label("Animation Lab", 22, UiTheme.Ouro, bold: true);
+        box.AddChild(_title);
+        box.AddChild(UiTheme.Label("Raposa · referência DIR-001 V02", 13, UiTheme.VerdeRenascimento));
+
+        var modes = new HBoxContainer();
+        _modePlay = UiTheme.Btn("Jogar", () => SetMode(LabMode.Play), 120);
+        _modeInspect = UiTheme.Btn("Inspecionar", () => SetMode(LabMode.Inspect), 120);
+        modes.AddChild(_modePlay); modes.AddChild(_modeInspect);
+        box.AddChild(modes);
+
+        _stateLabel = UiTheme.Label("", 15, UiTheme.Marfim, bold: true); box.AddChild(_stateLabel);
+        _clipLabel = UiTheme.Label("", 13); box.AddChild(_clipLabel);
+        _frameLabel = UiTheme.Label("", 13, UiTheme.Ouro); box.AddChild(_frameLabel);
+
+        // modo jogar: velocidades
+        _playBox = new VBoxContainer();
+        box.AddChild(_playBox);
+        _playBox.AddChild(UiTheme.Label("Velocidades (para os pés não deslizarem)", 13, UiTheme.VerdeRenascimento));
+        _playBox.AddChild(SliderRow("Caminhada", 20, 140, Loco.Tuning.WalkSpeed, v => Loco.Tuning.WalkSpeed = (float)v, out _walk, out _walkV));
+        _playBox.AddChild(SliderRow("Corrida", 40, 260, Loco.Tuning.RunSpeed, v => Loco.Tuning.RunSpeed = (float)v, out _run, out _runV));
+        _playBox.AddChild(SliderRow("Esquiva", 0, 160, Loco.Tuning.DodgeDistance, v => Loco.Tuning.DodgeDistance = (float)v, out _dodge, out _dodgeV));
+
+        // modo inspecionar
+        _inspectBox = new VBoxContainer();
+        box.AddChild(_inspectBox);
+        _familyPick = new OptionButton { FocusMode = Control.FocusModeEnum.None };
+        foreach (var f in Catalog.Families.Keys) _familyPick.AddItem(FamilyName(f));
+        _familyPick.ItemSelected += i => SelectInspect(Catalog.Families.Keys.ElementAt((int)i), _insDir);
+        _inspectBox.AddChild(_familyPick);
+        var compass = new GridContainer { Columns = 3 };
+        foreach (var d in new[] { Direction8.NO, Direction8.N, Direction8.NE, Direction8.O, (Direction8)(-1), Direction8.L, Direction8.SO, Direction8.S, Direction8.SE })
+        {
+            if ((int)d < 0) { compass.AddChild(new Control { CustomMinimumSize = new Vector2(60, 30) }); continue; }
+            var dd = d;
+            compass.AddChild(UiTheme.Btn(d.Code(), () => SelectInspect(_insFamily, dd), 60));
+        }
+        _inspectBox.AddChild(compass);
+        var transport = new HBoxContainer();
+        transport.AddChild(UiTheme.Btn("◀ quadro", () => StepFrame(-1)));
+        _pauseBtn = UiTheme.Btn("Pausar", TogglePause, 80);
+        transport.AddChild(_pauseBtn);
+        transport.AddChild(UiTheme.Btn("quadro ▶", () => StepFrame(1)));
+        _inspectBox.AddChild(transport);
+        var speeds = new HBoxContainer();
+        foreach (var s in new[] { 0.25, 0.5, 1.0 }) { var ss = s; speeds.AddChild(UiTheme.Btn($"{s}×", () => _speed = ss, 56)); }
+        _inspectBox.AddChild(speeds);
+
+        // visualização
+        box.AddChild(UiTheme.Label("Visualização", 13, UiTheme.VerdeRenascimento));
+        _chkGrid = Check("Grade 16/32 px (G)", on => _ground.SetGrid(on));
+        _chkFeet = Check("Pés e linha do chão", on => { _fox.ShowFeet = on; _hdView.ShowFeet = on; _gameView.ShowFeet = on; });
+        _chkCell = Check("Contorno do quadro", on => { _fox.ShowCell = on; _hdView.ShowCell = on; _gameView.ShowCell = on; });
+        _chkHd = Check("Comparar 64 px × HD (H)", on => _hdPanel.Visible = on);
+        foreach (var c in new[] { _chkGrid, _chkFeet, _chkCell, _chkHd }) box.AddChild(c);
+
+        // matriz de estados
+        box.AddChild(UiTheme.Label("Situação das 48 animações (clique para ver)", 13, UiTheme.VerdeRenascimento));
+        _matrix = new StatusMatrix { Catalog = Catalog, OnPick = (f, d) => { SetMode(LabMode.Inspect); SelectInspect(f, d); } };
+        box.AddChild(_matrix);
+        var legend = new HBoxContainer();
+        foreach (var (t, c) in new[] { ("aprovado", UiTheme.Aprovado), ("variante", UiTheme.Variante), ("espelho", UiTheme.Espelho), ("faltando", UiTheme.Faltando) })
+            legend.AddChild(UiTheme.Label("■ " + t, 12, c));
+        box.AddChild(legend);
+        box.AddChild(UiTheme.Label($"{Catalog.TotalAvailable} de {Catalog.TotalSlots} disponíveis", 13, UiTheme.Marfim));
+
+        _help = UiTheme.Label("WASD/setas: andar · Shift: correr · Espaço: esquiva · J: ataque leve · K: ataque pesado · Tab: trocar modo · P: pausa · , . : quadro a quadro · Controle: analógico, A esquiva, X/Y ataques, RB correr", 12, new Color(UiTheme.Marfim, 0.7f));
+        box.AddChild(_help);
+
+        // ---- comparação 64 px × HD (canto inferior esquerdo) ----
+        _hdPanel = new PanelContainer { Visible = false };
+        _hdPanel.SetAnchorsPreset(Control.LayoutPreset.BottomLeft);
+        _hdPanel.OffsetLeft = 12; _hdPanel.OffsetTop = -300; _hdPanel.OffsetRight = 460; _hdPanel.OffsetBottom = -12;
+        root.AddChild(_hdPanel);
+        var hdBox = new VBoxContainer();
+        _hdPanel.AddChild(hdBox);
+        _hdLabel = UiTheme.Label("64 px (×3)                HD 128 px", 13, UiTheme.Ouro);
+        hdBox.AddChild(_hdLabel);
+        var stage = new Control { CustomMinimumSize = new Vector2(430, 250), MouseFilter = Control.MouseFilterEnum.Ignore, ClipContents = true };
+        hdBox.AddChild(stage);
+        _gameView = new ClipView { Position = new Vector2(110, 230), Scale = new Vector2(3, 3) };
+        _hdView = new ClipView { UseHd = true, Position = new Vector2(320, 236), Scale = new Vector2(1.6f, 1.6f) };
+        stage.AddChild(_gameView);
+        stage.AddChild(_hdView);
+    }
+
+    private static string FamilyName(string id) => id switch
+    {
+        "parado" => "Parado (DIR-002)",
+        "caminhada" => "Caminhada (DIR-003)",
+        "corrida" => "Corrida (DIR-004)",
+        "esquiva" => "Esquiva (DIR-005)",
+        "ataque_leve" => "Ataque leve (DIR-006)",
+        "ataque_pesado" => "Ataque pesado (DIR-007)",
+        _ => id,
+    };
+
+    private static CheckBox Check(string text, Action<bool> onToggle)
+    {
+        var c = new CheckBox { Text = text, FocusMode = Control.FocusModeEnum.None };
+        c.Toggled += on => onToggle(on);
+        return c;
+    }
+
+    private static Control SliderRow(string name, double min, double max, double value, Action<double> set, out HSlider slider, out Label valueLabel)
+    {
+        var row = new HBoxContainer();
+        var l = UiTheme.Label(name, 13); l.CustomMinimumSize = new Vector2(80, 0); l.AutowrapMode = TextServer.AutowrapMode.Off;
+        row.AddChild(l);
+        var s = new HSlider { MinValue = min, MaxValue = max, Step = 1, Value = value, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(150, 24) };
+        var v = UiTheme.Label($"{value:0}", 13, UiTheme.Ouro); v.CustomMinimumSize = new Vector2(70, 0); v.AutowrapMode = TextServer.AutowrapMode.Off;
+        s.ValueChanged += x => { set(x); v.Text = $"{x:0} px/s"; };
+        v.Text = $"{value:0} px/s";
+        row.AddChild(s); row.AddChild(v);
+        slider = s; valueLabel = v;
+        return row;
+    }
+
+    // ================= modos =================
+    public void SetMode(LabMode m)
+    {
+        Mode = m;
+        _playBox.Visible = m == LabMode.Play;
+        _inspectBox.Visible = m == LabMode.Inspect;
+        _modePlay.AddThemeColorOverride("font_color", m == LabMode.Play ? UiTheme.Ouro : UiTheme.Marfim);
+        _modeInspect.AddThemeColorOverride("font_color", m == LabMode.Inspect ? UiTheme.Ouro : UiTheme.Marfim);
+        if (m == LabMode.Inspect)
+        {
+            _fox.Position = new Vector2(Ground.Width / 2f, Ground.Height / 2f - 20);
+            SelectInspect(_insFamily, Loco.Facing);
+        }
+        else Loco.ForceState(LocomotionState.Idle, _insDir);
+    }
+
+    public void SelectInspect(string family, Direction8 d)
+    {
+        _insFamily = family; _insDir = d; _insTimeMs = 0;
+        _familyPick.Select(Catalog.Families.Keys.ToList().IndexOf(family));
+        _matrix.Select(family, d);
+    }
+
+    public void SetToggles(bool grid, bool feet, bool cell, bool hd)
+    {
+        _chkGrid.ButtonPressed = grid; _chkFeet.ButtonPressed = feet; _chkCell.ButtonPressed = cell; _chkHd.ButtonPressed = hd;
+    }
+
+    private void TogglePause() { _paused = !_paused; _pauseBtn.Text = _paused ? "Tocar" : "Pausar"; }
+
+    private void StepFrame(int delta)
+    {
+        if (Mode != LabMode.Inspect) return;
+        if (!_paused) TogglePause();
+        var clip = Catalog.Resolve(_insFamily, _insDir).Clip;
+        int f = (clip.FrameAt(_insTimeMs, true) + delta + clip.FrameCount) % clip.FrameCount;
+        _insTimeMs = clip.FrameDurationsMs.Take(f).Sum() + 1;
+    }
+
+    // ================= laço =================
+    public override void _Process(double delta)
+    {
+        if (Input.IsActionJustPressed("lab_toggle_mode")) SetMode(Mode == LabMode.Play ? LabMode.Inspect : LabMode.Play);
+        if (Input.IsActionJustPressed("lab_toggle_grid")) _chkGrid.ButtonPressed = !_chkGrid.ButtonPressed;
+        if (Input.IsActionJustPressed("lab_toggle_hd")) _chkHd.ButtonPressed = !_chkHd.ButtonPressed;
+
+        ResolvedClip resolved;
+        int frame;
+        string stateText;
+        if (Mode == LabMode.Play)
+        {
+            var input = SimulatedInput ?? new LocomotionInput(
+                Input.GetAxis("move_left", "move_right"), Input.GetAxis("move_up", "move_down"),
+                Input.IsActionPressed("run"), Input.IsActionJustPressed("dodge"),
+                Input.IsActionJustPressed("attack_light"), Input.IsActionJustPressed("attack_heavy"));
+            var (dx, dy) = Loco.Step(input, delta);
+            var p = _fox.Position + new Vector2(dx, dy);
+            _fox.Position = new Vector2(Mathf.Clamp(p.X, 16, Ground.Width - 16), Mathf.Clamp(p.Y, 40, Ground.Height - 6));
+            resolved = Loco.Clip;
+            frame = Loco.CurrentFrame;
+            stateText = $"{StateName(Loco.State)} · {Loco.Facing.DisplayName()}";
+        }
+        else
+        {
+            if (Input.IsActionJustPressed("lab_pause")) TogglePause();
+            if (Input.IsActionJustPressed("lab_prev_frame")) StepFrame(-1);
+            if (Input.IsActionJustPressed("lab_next_frame")) StepFrame(1);
+            if (!_paused) _insTimeMs += delta * 1000 * _speed;
+            resolved = Catalog.Resolve(_insFamily, _insDir);
+            frame = resolved.Clip.FrameAt(_insTimeMs, loop: true);
+            stateText = $"{FamilyName(_insFamily)} · {_insDir.DisplayName()}";
+        }
+
+        var fam = Catalog.Families[resolved.Clip.Family];
+        _fox.Show(fam, resolved.Clip, frame);
+        if (_hdPanel.Visible) { _gameView.Show(fam, resolved.Clip, frame); _hdView.Show(fam, resolved.Clip, frame); }
+        _cam.Position = _fox.Position;
+
+        _stateLabel.Text = stateText;
+        _clipLabel.Text = $"Animação: {resolved.Clip.Family} {resolved.Clip.Direction.Code()} — {UiTheme.StateName(resolved.Clip.State)}\nOrigem: {resolved.Clip.Source}";
+        _clipLabel.AddThemeColorOverride("font_color", UiTheme.StateColor(resolved.Clip.State));
+        _frameLabel.Text = $"Quadro {frame + 1}/{resolved.Clip.FrameCount} · {resolved.Clip.FrameDurationsMs[frame]} ms · ciclo {resolved.Clip.TotalMs} ms" + (Mode == LabMode.Inspect ? $" · {_speed}×" : "");
+
+        if (resolved.IsFallback)
+        {
+            _warn.Text = $"{FamilyLabel(resolved.Clip.Family)} {resolved.Requested.DisplayName()} ainda não existe — mostrando {resolved.Clip.Direction.DisplayName()}";
+            _warn.AddThemeColorOverride("font_color", UiTheme.Faltando);
+        }
+        else if (resolved.Clip.State == ClipState.MirroredTemporary)
+        {
+            _warn.Text = $"{FamilyLabel(resolved.Clip.Family)} {resolved.Clip.Direction.DisplayName()}: espelho provisório (espada e bolsinha trocadas de lado)";
+            _warn.AddThemeColorOverride("font_color", UiTheme.Espelho);
+        }
+        else _warn.Text = "";
+    }
+
+    private static string FamilyLabel(string id) => FamilyName(id).Split(" (")[0];
+
+    private static string StateName(LocomotionState s) => s switch
+    {
+        LocomotionState.Idle => "Parado",
+        LocomotionState.Walk => "Andando",
+        LocomotionState.Run => "Correndo",
+        LocomotionState.Dodge => "Esquivando",
+        LocomotionState.LightAttack => "Ataque leve",
+        LocomotionState.HeavyAttack => "Ataque pesado",
+        _ => s.ToString(),
+    };
+}

@@ -1,0 +1,85 @@
+using System;
+using System.IO;
+using System.Linq;
+using Rebirth.Domain.Animation;
+using Xunit;
+
+namespace Rebirth.Domain.Tests;
+
+public class CatalogTests
+{
+    private static AnimationCatalog Real() => AnimationCatalog.FromJson(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fox.json")));
+
+    [Fact]
+    public void CatalogoRealTemSeisFamilias()
+    {
+        var c = Real();
+        Assert.Equal(new[] { "parado", "caminhada", "corrida", "esquiva", "ataque_leve", "ataque_pesado" }, c.Families.Keys);
+        Assert.Equal(48, c.TotalSlots);
+        Assert.Equal(42, c.TotalAvailable);
+        Assert.Equal(64, c.BodyGamePx);
+    }
+
+    [Fact]
+    public void QuadrosEDuracoesConsistentes()
+    {
+        foreach (var f in Real().Families.Values)
+        foreach (var clip in f.Clips.Values.Where(c => c.State != ClipState.Missing))
+        {
+            Assert.Equal(clip.FrameCount, clip.FrameDurationsMs.Count);
+            Assert.True(clip.TotalMs > 0);
+            Assert.StartsWith("jogo_64/", clip.GameFile);
+            Assert.StartsWith("hd_128/", clip.HdFile);
+        }
+    }
+
+    [Fact]
+    public void PeDentroDoQuadro()
+    {
+        foreach (var f in Real().Families.Values)
+        {
+            Assert.InRange(f.PivotX, 1, f.CellWidth - 1);
+            Assert.InRange(f.PivotY, 1, f.CellHeight);
+            Assert.Equal(f.CellWidth * 2, f.HdCellWidth);
+        }
+    }
+
+    [Fact]
+    public void DirecaoFaltandoCaiNaVizinhaEAvisa()
+    {
+        var c = Real();
+        var r = c.Resolve("parado", Direction8.NE);           // parado Nordeste não existe
+        Assert.True(r.IsFallback);
+        Assert.Equal(Direction8.NE, r.Requested);
+        Assert.Equal(1, r.Clip.Direction.StepsTo(Direction8.NE)); // usa Leste ou Norte
+        var ok = c.Resolve("parado", Direction8.S);
+        Assert.False(ok.IsFallback);
+        Assert.Equal(ClipState.Approved, ok.Clip.State);
+    }
+
+    [Fact]
+    public void EstadosDoPacoteBatem()
+    {
+        var c = Real();
+        Assert.Equal(ClipState.MirroredTemporary, c.Families["esquiva"].Clips[Direction8.SO].State);
+        Assert.Equal(ClipState.Variant, c.Families["caminhada"].Clips[Direction8.S].State);
+        Assert.Equal(ClipState.Missing, c.Families["ataque_pesado"].Clips[Direction8.SE].State);
+    }
+
+    [Fact]
+    public void QuadroPorTempoComLoopESemLoop()
+    {
+        var clip = Real().Resolve("caminhada", Direction8.L).Clip;
+        Assert.Equal(0, clip.FrameAt(0, loop: true));
+        Assert.Equal(0, clip.FrameAt(clip.TotalMs, loop: true));             // volta ao início
+        Assert.Equal(clip.FrameCount - 1, clip.FrameAt(clip.TotalMs * 5, loop: false)); // para no último
+        Assert.Equal(clip.FrameCount - 1, clip.FrameAt(clip.TotalMs - 1, loop: true));
+    }
+
+    [Fact]
+    public void JsonInvalidoEhRecusado()
+    {
+        Assert.Throws<FormatException>(() => AnimationCatalog.FromJson("""{"familias":{"x":{"quadro_jogo":[0,10],"pe_jogo":[1,1],"direcoes":{}}}}"""));
+        Assert.Throws<FormatException>(() => AnimationCatalog.FromJson("""{"familias":{"x":{"quadro_jogo":[10,10],"pe_jogo":[1,1],"direcoes":{"S":{"estado":"aprovado","quadros":3,"duracoes_ms":[10],"arquivo_jogo":"a.png"}}}}}"""));
+    }
+}

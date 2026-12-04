@@ -1,0 +1,42 @@
+parado         S   DIR-002/Sul_69.gif                               quadros= 8 corpo= 410px area=76455 escala=0.624 pixels_soltos_removidos=0
+parado         SE  DIR-002/Sudeste_68.gif                           quadros= 8 corpo= 425px area=83097 escala=0.602 pixels_soltos_removidos=0
+parado         L   DIR-002/Leste_65.gif                             quadros= 8 corpo= 404px area=66942 escala=0.634 pixels_soltos_removidos=0
+parado         N   DIR-002/Norte_31.gif                             quadros= 8 corpo= 397px area=68466 escala=0.645 pixels_soltos_removidos=0
+parado         O   DIR-002/Oeste_27.gif                             quadros= 8 corpo= 408px area=67296 escala=0.627 pixels_soltos_removidos=0
+parado         SO  DIR-002/Sudoeste_candidato_61.gif                quadros= 8 corpo= 423px area=84961 escala=0.605 pixels_soltos_removidos=0
+caminhada      S   Revisao_e_variantes/38_a_clean_transparent_background_sprite_sheet_char.gif quadros= 8 corpo= 475px area=95344 escala=0.550 pixels_soltos_removidos=0
+caminhada      SE  DIR-003/Sudeste_25.gif                           quadros= 8 corpo= 409px area=72391 escala=0.631 pixels_soltos_removidos=0
+caminhada      L   DIR-003/Leste_52.gif                             quadros= 8 corpo= 387px area=68882 escala=0.647 pixels_soltos_removidos=0
+caminhada      NE  DIR-003/Nordeste_51.gif                          quadros= 8 corpo= 391px area=69592 escala=0.644 pixels_soltos_removidos=0
+caminhada      N   DIR-003/Norte_47.gif                             quadros= 8 corpo= 405px area=67255 escala=0.655 pixels_soltos_removidos=0
+caminhada      NO  Revisao_e_variantes/40_a_clean_transparent_background_sprite_sheet_illust.gif quadros= 8 corpo= 473px area=91405 escala=0.562 pixels_soltos_removidos=0
+caminhada      O   DIR-003/Oeste_48.gif                             quadros= 8 corpo= 393px area=70422 escala=0.640 pixels_soltos_removidos=0
+caminhada      SO  DIR-003/Sudoeste_60.gif                          quadros= 8 corpo= 407px area=78994 escala=0.604 pixels_soltos_removidos=0
+corrida        S   DIR-004/Sul_44.gif                               quadros=12 corpo= 339px area=47116 escala=0.782 pixels_soltos_removidos=0
+corrida        L   DIR-004/Leste_03.gif                             quadros=12 corpo= 313px area=44634 escala=0.804 pixels_soltos_removidos=0
+corrida        NE  DIR-004/Nordeste_32.gif                          quadros=12 corpo= 329px area=47157 escala=0.782 pixels_soltos_removidos=0
+corrida        NO  DIR-004/Noroeste_46.gif                          quadros=12 corpo= 328px area=49957 escala=0.760 pixels_soltos_removidos=0
+corrida        O   DIR-004/Oeste_19.gif                             quadros=12 corpo= 319px area=48678 escala=0.769 pixels_soltos_removidos=0
+corrida        SO  DIR-004/Sudoeste_21.gif                          quadros=12 corpo= 313px area=51947 escala=0.745 pixels_soltos_removidos=0
+corrida        SE  espelho de SO (provisório)
+esquiva        SE  DIR-005/Sudeste_V02_71.gif                       quadros=16 corpo= 285px area=36923 escala=0.883 pixels_soltos_removidos=0
+esquiva        NE  DIR-005/Nordeste_candidato_20.gif                quadros=16 corpo= 289px area=32270 escala=0.945 pixels_soltos_removidos=0
+esquiva        N   DIR-005/Norte_candidato_00.gif                   quadros=16 corpo= 292px area=34793 escala=0.910 pixels_soltos_removidos=0
+esquiva        NO  DIR-005/Noroeste_06.gif                          quadros=16 corpo= 286px area=37796 escala=0.873 pixels_soltos_removidos=0
+esquiva        O   DIR-005/Oeste_62.gif                             quadros=16 corpo= 289px area=35566 escala=0.900 pixels_soltos_removidos=0
+esquiva        L   espelho de O (provisório)
+esquiva        SO  espelho de SE (provisório)
+ataque_leve    S   Revisao_e_variantes/12_a_clean_4x4_spritesheet_on_a_transparent_backgroun.gif quadros=16 corpo= 288px area=43014 escala=0.819 pixels_soltos_removidos=0
+ataque_leve    SE  DIR-006/Sudeste_53.gif                           quadros=16 corpo= 290px area=41089 escala=0.837 pixels_soltos_removidos=0
+ataque_leve    L   DIR-006/Leste_V02_74.gif                         quadros=16 corpo= 278px area=35646 escala=0.899 pixels_soltos_removidos=0
+ataque_leve    NE  DIR-006/Nordeste_candidato_45.gif                quadros=16 corpo= 283px area=35085 escala=0.906 pixels_soltos_removidos=0
+ataque_leve    N   DIR-006/Norte_05.gif                             quadros=16 corpo= 285px area=40164 escala=0.847 pixels_soltos_removidos=0
+ataque_leve    NO  DIR-006/Noroeste_V02_01.gif                      quadros=16 corpo= 270px area=41757 escala=0.831 pixels_soltos_removidos=0
+ataque_leve    O   DIR-006/Oeste_04.gif                             quadros=16 corpo= 282px area=37973 escala=0.871 pixels_soltos_removidos=0
+ataque_leve    SO  espelho de SE (provisório)
+ataque_pesado  S   DIR-007/01_Sul_29.gif                            quadros=20 corpo= 250px area=32209 escala=0.946 pixels_soltos_removidos=16442
+ataque_pesado  L   DIR-007/03_Leste_50.gif                          quadros=20 corpo= 227px area=27696 escala=1.020 pixels_soltos_removidos=0
+ataque_pesado  N   DIR-007/02_Norte_63.gif                          quadros=20 corpo= 220px area=27326 escala=1.027 pixels_soltos_removidos=95
+ataque_pesado  NO  Revisao_e_variantes/14_a_clean_5x4_sprite_sheet_image_on_a_transparent_ch.gif quadros=20 corpo= 212px area=25505 escala=1.063 pixels_soltos_removidos=0
+ataque_pesado  O   DIR-007/04_Oeste_72.gif                          quadros=20 corpo= 226px area=28629 escala=1.003 pixels_soltos_removidos=0
+ataque_pesado  NE  espelho de NO (provisório)
