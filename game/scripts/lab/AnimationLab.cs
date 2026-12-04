@@ -178,7 +178,7 @@ public partial class AnimationLab : Node2D
         _hdPanel.AddChild(hdBox);
         _hdLabel = UiTheme.Label("64 px (×3)                HD 128 px", 13, UiTheme.Ouro);
         hdBox.AddChild(_hdLabel);
-        var stage = new Control { CustomMinimumSize = new Vector2(430, 250), MouseFilter = Control.MouseFilterEnum.Ignore, ClipContents = true };
+        var stage = new Control { CustomMinimumSize = new Vector2(430, 245), MouseFilter = Control.MouseFilterEnum.Ignore, ClipContents = true };
         hdBox.AddChild(stage);
         _gameView = new ClipView { Position = new Vector2(110, 230), Scale = new Vector2(3, 3) };
         _hdView = new ClipView { UseHd = true, Position = new Vector2(320, 236), Scale = new Vector2(1.6f, 1.6f) };
@@ -293,7 +293,20 @@ public partial class AnimationLab : Node2D
 
         var fam = Catalog.Families[resolved.Clip.Family];
         _fox.Show(fam, resolved.Clip, frame);
-        if (_hdPanel.Visible) { _gameView.Show(fam, resolved.Clip, frame); _hdView.Show(fam, resolved.Clip, frame); }
+        if (_hdPanel.Visible)
+        {
+            // cada lado ocupa metade do painel; escala inteira para o 64 px (pixel nítido), livre para o HD
+            const float boxW = 205, boxH = 225;
+            float gs = Mathf.Max(1, Mathf.Floor(Mathf.Min(boxW / fam.CellWidth, boxH / fam.CellHeight)));
+            float hs = Mathf.Min(boxW / fam.HdCellWidth, boxH / fam.HdCellHeight);
+            _gameView.Scale = new Vector2(gs, gs);
+            _gameView.Position = new Vector2(8 + (boxW - fam.CellWidth * gs) / 2 + fam.PivotX * gs, 8 + fam.PivotY * gs);
+            _hdView.Scale = new Vector2(hs, hs);
+            _hdView.Position = new Vector2(boxW + 18 + (boxW - fam.HdCellWidth * hs) / 2 + fam.HdPivotX * hs, 8 + fam.HdPivotY * hs);
+            _hdLabel.Text = $"64 px (×{gs:0})                         HD 128 px (×{hs:0.##})";
+            _gameView.Show(fam, resolved.Clip, frame);
+            _hdView.Show(fam, resolved.Clip, frame);
+        }
         _cam.Position = _fox.Position;
 
         _stateLabel.Text = stateText;

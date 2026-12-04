@@ -39,9 +39,12 @@ public partial class Smoke : Node
         else { _problems++; GD.PrintErr("SMOKE FALHA " + what); }
     }
 
+    private readonly System.Collections.Generic.HashSet<LocomotionState> _seen = new();
+
     private async Task Hold(AnimationLab lab, LocomotionInput input, double seconds, string? shotName = null, double shotAt = -1)
     {
         double t = 0; bool shot = false;
+        _seen.Clear();
         lab.SimulatedInput = input;
         await Wait(0.02);
         // depois do 1º quadro, botões "apertados" viram "segurados" (não repetem a ação)
@@ -49,9 +52,12 @@ public partial class Smoke : Node
         while (t < seconds)
         {
             await Wait(0.05); t += 0.05;
+            _seen.Add(lab.Loco.State);
             if (shotName != null && !shot && t >= shotAt) { shot = true; await Shot(shotName); }
         }
         lab.SimulatedInput = new LocomotionInput(0, 0, false, false, false, false);
+        // espera a ação terminar antes do próximo comando (até 3 s)
+        for (int i = 0; i < 60 && lab.Loco.InAction; i++) await Wait(0.05);
     }
 
     private async void Run()
@@ -84,9 +90,12 @@ public partial class Smoke : Node
             Check(lab.Loco.Facing == Direction8.SO, "virou para Sudoeste");
             await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.4);
             await Hold(lab, new LocomotionInput(0, 0, false, true, false, false), 0.9, "esquiva_norte", 0.25);
+            Check(_seen.Contains(LocomotionState.Dodge), "esquiva executada");
             await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 1.2, "ataque_leve_norte", 0.45);
+            Check(_seen.Contains(LocomotionState.LightAttack), "ataque leve executado");
             await Hold(lab, new LocomotionInput(1, 0, false, false, false, false), 0.3);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, true), 1.6, "ataque_pesado_leste", 0.9);
+            Check(_seen.Contains(LocomotionState.HeavyAttack), "ataque pesado executado");
             Check(lab.Loco.State == LocomotionState.Idle, "voltou a ficar parado depois do ataque");
 
             // ---- modo Inspecionar ----

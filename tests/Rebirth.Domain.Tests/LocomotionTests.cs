@@ -95,4 +95,27 @@ public class LocomotionTests
         l.Step(Move(1, 0), 0.25);
         Assert.NotEqual(f0, l.CurrentFrame);
     }
+
+    [Fact]
+    public void ComandoApertadoNoFimDaAcaoSaiLogoDepois()
+    {
+        var l = New();
+        l.Step(new LocomotionInput(0, 1, false, true, false, false), 0.016); // esquiva
+        int total = l.Clip.Clip.TotalMs;
+        double t = 0.016;
+        while (t < total / 1000.0 - 0.15) { l.Step(None, 0.02); t += 0.02; }
+        l.Step(new LocomotionInput(0, 0, false, false, true, false), 0.02);  // aperta ataque leve perto do fim
+        for (int i = 0; i < 30 && l.State == LocomotionState.Dodge; i++) l.Step(None, 0.02);
+        Assert.Equal(LocomotionState.LightAttack, l.State);
+    }
+
+    [Fact]
+    public void ComandoMuitoCedoExpira()
+    {
+        var l = New();
+        l.Step(new LocomotionInput(0, 1, false, true, false, false), 0.016);
+        l.Step(new LocomotionInput(0, 0, false, false, true, false), 0.02); // aperta logo no começo
+        for (int i = 0; i < 300 && l.State == LocomotionState.Dodge; i++) l.Step(None, 0.02);
+        Assert.Equal(LocomotionState.Idle, l.State);                         // esquiva longa: o comando expirou
+    }
 }

@@ -16,6 +16,8 @@ public sealed class LocomotionTuning
     public float DodgeDistance { get; set; } = 72f; // distância total da cambalhota
     public float AttackLunge { get; set; } = 6f;    // avanço pequeno durante o golpe
     public float DeadZone { get; set; } = 0.2f;
+    /// <summary>Janela em que um botão apertado durante outra ação fica guardado e sai logo depois (ms).</summary>
+    public double InputBufferMs { get; set; } = 300;
 }
 
 /// <summary>
@@ -35,6 +37,8 @@ public sealed class Locomotion
     public ResolvedClip Clip { get; private set; }
 
     private double _actionMs;
+    private LocomotionState? _buffered;
+    private double _bufferLeftMs;
     private (float x, float y) _actionDir;
 
     public Locomotion(AnimationCatalog catalog)
@@ -77,6 +81,10 @@ public sealed class Locomotion
         // ---- ação em andamento ----
         if (InAction)
         {
+            // guarda o comando apertado durante a ação (o mais recente vale)
+            var pressed = input.DodgePressed ? LocomotionState.Dodge : input.HeavyPressed ? LocomotionState.HeavyAttack : input.LightPressed ? LocomotionState.LightAttack : (LocomotionState?)null;
+            if (pressed.HasValue) { _buffered = pressed; _bufferLeftMs = Tuning.InputBufferMs; }
+            else if (_buffered.HasValue && (_bufferLeftMs -= dtMs) <= 0) _buffered = null;
             StateTimeMs += dtMs;
             double total = Clip.Clip.TotalMs;
             double prevProgress = Math.Clamp(_actionMs / total, 0, 1);
@@ -88,7 +96,16 @@ public sealed class Locomotion
                 _ => Tuning.AttackLunge * (float)(Lunge(progress) - Lunge(prevProgress)),
             };
             var move = (_actionDir.x * dist, _actionDir.y * dist);
-            if (_actionMs >= total) Enter(moving ? (input.RunHeld ? LocomotionState.Run : LocomotionState.Walk) : LocomotionState.Idle);
+            if (_actionMs >= total)
+            {
+                if (moving) Facing = DirectionResolver.FromVector(input.MoveX, input.MoveY, Facing, Tuning.DeadZone);
+                if (_buffered.HasValue)
+                {
+                    var queued = _buffered.Value; _buffered = null;
+                    StartAction(queued, queued == LocomotionState.Dodge && moving ? (nx, ny) : Facing.ToVector());
+                }
+                else Enter(moving ? (input.RunHeld ? LocomotionState.Run : LocomotionState.Walk) : LocomotionState.Idle);
+            }
             return move;
         }
 
@@ -119,6 +136,7 @@ public sealed class Locomotion
         _actionDir = l > 0.0001f ? (dir.x / l, dir.y / l) : Facing.ToVector();
         if (s == LocomotionState.Dodge) Facing = DirectionResolver.FromVector(_actionDir.x, _actionDir.y, Facing, 0.01f);
         _actionMs = 0;
+        _buffered = null;
         Enter(s);
     }
 
