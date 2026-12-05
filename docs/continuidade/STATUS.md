@@ -80,3 +80,6 @@ Igor autorizou geração; 7/31 produzidas e 6/31 aprovadas visualmente. GIF 8 qu
 
 ## DIR-003 Caminhada Leste V01 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.7 (commit b625fa9); só caminhada.L mudou, Sul intacta. Centro e pés estáveis e alinhados ao idle L. Observação para QA-LAB-002: a corrida L mantém o estilo antigo (contorno grosso, focinho curto), então o contraste agora aparece na passagem caminhada → corrida. Validação jogável pendente (Igor).
+
+## Caminhada Oeste V01 aprovada (05/12/2026)
+7/31 produzidas e aprovadas visualmente. Oeste padronizada na pasta art-source/characters/fox/candidatas/DIR-003_Caminhada_Oeste_V01/, redução 1,99% do alvo, sem recorte. Integração e validação pendentes. Correções de locomoção visualmente concluídas; revisar Lab QA-LAB-002 após integração de L/O e demais aprovadas; próxima produção proposta DIR-005 Esquiva Sul (16 quadros), após autorização. Preservar Sul, não ampliar escopo sem aprovação.
