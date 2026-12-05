@@ -113,14 +113,14 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
             // esquiva Sudeste V03 em jogo: Sul -> Sudeste -> Leste (começa longe das bordas do campo)
             lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.3f, Ground.Height * 0.3f));
-            foreach (var (x, y, nome) in new[] { (0f, 1f, "sul"), (0.7f, 0.7f, "sudeste"), (1f, 0f, "leste"), (0.7f, -0.7f, "nordeste"), (0f, -1f, "norte") })
+            foreach (var (x, y, nome) in new[] { (0f, 1f, "sul"), (0.7f, 0.7f, "sudeste"), (1f, 0f, "leste"), (0.7f, -0.7f, "nordeste"), (0f, -1f, "norte"), (-0.7f, -0.7f, "noroeste") })
             {
                 await Hold(lab, new LocomotionInput(x, y, false, false, false, false), 0.15);
                 await Hold(lab, new LocomotionInput(x, y, false, true, false, false), 0.05);
                 await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.75, $"esquiva_{nome}", 0.2);
             }
             Check(System.Math.Abs(lab.LastDodgeMs - 600) < 60 && System.Math.Abs(lab.LastDodgePx - 80) < 3,
-                  $"esquivas S/SE/L/NE/N em sequência: última {lab.LastDodgeMs:0} ms, {lab.LastDodgePx:0} px");
+                  $"esquivas S/SE/L/NE/N/NO em sequência: última {lab.LastDodgeMs:0} ms, {lab.LastDodgePx:0} px");
             // caminhada Noroeste (DIR-003 V02)
             await Hold(lab, new LocomotionInput(-0.7f, -0.7f, false, false, false, false), 0.8, "andando_noroeste", 0.5);
             Check(lab.Loco.Facing == Direction8.NO && lab.Loco.Clip.Clip.State == ClipState.Approved, "caminhada Noroeste usa a V02 (não o espelho)");
@@ -168,6 +168,14 @@ public partial class Smoke : Node
                 lab.ShowFrame(q);
                 await Wait(0.25);
                 await Shot($"inspecionar_esquiva_SE_quadro{q:00}");
+            }
+            // DIR-005 Esquiva Norte V02: cauda (7), fluidez (8–10), orientação (11–14), pés finais (16)
+            lab.SelectInspect("esquiva", Direction8.N);
+            foreach (var q in new[] { 1, 7, 8, 9, 10, 11, 12, 13, 14, 16 })
+            {
+                lab.ShowFrame(q);
+                await Wait(0.2);
+                await Shot($"inspecionar_esquiva_N_quadro{q:00}");
             }
             // DIR-005 Esquiva Nordeste V03: quadros 7 a 10 (fluidez da cambalhota)
             lab.SelectInspect("esquiva", Direction8.NE);

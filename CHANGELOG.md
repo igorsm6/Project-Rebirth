@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.11 — DIR-005 Esquiva Norte V02 (05/12/2026)
+- Arte: integrada a **esquiva Norte V02** (aprovada visualmente pelo Igor, commit b1ad20f), 16 quadros genuínos, [40, 40, 30, 40] × 4 = 600 ms, mesma escala de NE/L/SE, via `INTEGRADAS`. Substitui DIR-005/Norte_candidato_00.gif, preservada em `art-source/characters/fox/substituidas/esquiva_N_Norte_candidato_00/`.
+- Só esquiva.N mudou (conferido pixel a pixel); quadro da família intacto; catálogo idêntico ao `catalogo_patch.json`. Mecânica inalterada (600 ms, 80 px, saída a 80%).
+- Conferência técnica (64 px): 1 componente por quadro nas três escalas (zero pixels soltos), alfa duro, sem tocar bordas; quadros 3–4 com a bota no pivô; último quadro 2 px acima (como informado). **Tamanho:** 1º quadro com 59 px de altura e ≈ 1460 px² de área, contra 65 px/≈ 1730 px² da NE V03 e 63 px/≈ 2100 px² da NO (≈ 10% mais baixa) — conferir na troca NE/N/NO.
+- Teste da Godot: esquivas S → SE → L → NE → N → NO em sequência com medição; prints dos quadros 1, 7–14 e 16 no Inspecionar.
+
 ## 0.0.10 — DIR-005 Esquiva Nordeste V03 (05/12/2026)
 - Arte: integrada a **esquiva Nordeste V03** (aprovada visualmente pelo Igor, commit 048683d; corrige cauda duplicada, sentido da rotação e pernas esticadas), 16 quadros genuínos, [40, 40, 30, 40] × 4 = 600 ms, mesma escala de L V02 e SE V03, via `INTEGRADAS`. Substitui DIR-005/Nordeste_candidato_20.gif, preservada em `art-source/characters/fox/substituidas/esquiva_NE_Nordeste_candidato_20/`.
 - Só esquiva.NE mudou (conferido pixel a pixel); quadro da família intacto; catálogo idêntico ao `catalogo_patch.json`. Mecânica inalterada (600 ms, 80 px, saída a 80%).

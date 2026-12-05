@@ -122,3 +122,6 @@ Igor autorizou produção. 12/31 produzidas, 11/31 aprovadas visualmente. 16 qua
 
 ## Esquiva Norte V02 aprovada (05/12/2026)
 Igor solicitou refazer quadros 8–10 e aprovou V02 visualmente. 12/31 produzidas e aprovadas. Folhas em art-source/characters/fox/candidatas/DIR-005_Esquiva_Norte_V02/; escala 0,914474, 16 quadros/600ms, zero pixels desconectados, sem recorte. Ressalvas: orientação 11–14, cauda quadro 7 e pés 2px acima no último quadro em jogo. Integração Claude e validação jogável pendentes. Próxima Noroeste após autorização. Nenhum ativo alterado.
+
+## DIR-005 Esquiva Norte V02 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.11 (commit b1ad20f). Só esquiva.N mudou; anterior preservada. Mecânica inalterada. Pontos para o Lab: cauda no 7, fluidez 8–10, orientação 11–14, pés finais 2 px acima, e altura ≈ 10% menor que NE/NO no 1º quadro. Validação jogável pendente (Igor); QA-LAB-001/002 abertos.

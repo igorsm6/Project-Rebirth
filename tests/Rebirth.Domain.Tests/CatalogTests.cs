@@ -147,6 +147,18 @@ public class CatalogTests
     }
 
     [Fact]
+    public void EsquivaNorteV02Integrada()
+    {
+        var c = Real();
+        var r = c.Resolve("esquiva", Direction8.N);           // DIR-005 Esquiva Norte V02
+        Assert.False(r.IsFallback);
+        Assert.Equal(ClipState.Approved, r.Clip.State);
+        Assert.Equal("DIR-005/DIR-005_Esquiva_Norte_V02.gif", r.Clip.Source);
+        Assert.Equal(16, r.Clip.FrameCount);
+        Assert.Equal(600, r.Clip.TotalMs);
+    }
+
+    [Fact]
     public void EstadosDoPacoteBatem()
     {
         var c = Real();

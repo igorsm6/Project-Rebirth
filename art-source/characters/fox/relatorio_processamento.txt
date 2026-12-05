@@ -44,3 +44,4 @@ corrida        SE  DIR-004/DIR-004_Corrida_Sudeste_V01.gif          INTEGRADA (f
 esquiva        SE  DIR-005/DIR-005_Esquiva_Sudeste_V03.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)
 esquiva        L   DIR-005/DIR-005_Esquiva_Leste_V02.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
 esquiva        NE  DIR-005/DIR-005_Esquiva_Nordeste_V03.gif         INTEGRADA (folhas prontas, copiadas sem reprocessar)
+esquiva        N   DIR-005/DIR-005_Esquiva_Norte_V02.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
