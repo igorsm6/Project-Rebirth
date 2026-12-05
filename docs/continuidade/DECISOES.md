@@ -25,3 +25,5 @@
 - 05/12/2026 — Igor autorizou DIR-003 Caminhada Leste V01; candidato produzido seguindo QA-LAB-002, aprovação visual pendente.
 
 - 05/12/2026 — Igor aprovou visualmente Caminhada Leste V01; padronizada, entregue para integração. QA-LAB-002 permanece aberto; próxima Oeste.
+
+- 05/12/2026 — Igor autorizou Caminhada Oeste V01; candidato produzido, aprovação visual pendente.

@@ -74,3 +74,6 @@ Igor autorizou geração conforme QA-LAB-002. 6/31 produzidas, 5/31 aprovadas vi
 
 ## Caminhada Leste V01 aprovada (05/12/2026)
 6/31 produzidas e aprovadas visualmente. Leste padronizada, publicada em art-source/characters/fox/candidatas/DIR-003_Caminhada_Leste_V01/; redução 2,97% da escala calculada, um pixel solto removido, sem recorte. Integração e validação pendentes. Catálogo atual confirma Caminhada NO V02 integrada, validação jogável pendente. Próxima produção após autorização: Caminhada Oeste V01, 8 quadros, Idle Oeste e Model Sheet V02 obrigatórios. Preservar Sul. QA-LAB-002 aberto.
+
+## Caminhada Oeste V01 candidata (05/12/2026)
+Igor autorizou geração; 7/31 produzidas e 6/31 aprovadas visualmente. GIF 8 quadros 120ms, loop 960ms; pasta art-source/characters/fox/candidatas/DIR-003_Caminhada_Oeste_V01/. Referências Model Sheet V02, Idle Oeste e movimento antigo; transparência corrigida. Aguarda avaliação visual e integração. Após aprovação, revisar locomoção no Lab (QA-LAB-002) antes de esquiva Sul. Preservar Sul.
