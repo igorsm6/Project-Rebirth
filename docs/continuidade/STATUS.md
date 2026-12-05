@@ -104,3 +104,6 @@ Igor autorizou produção. 10/31 produzidas, 9/31 aprovadas visualmente. 16 quad
 
 ## Esquiva Leste V02 aprovada (05/12/2026)
 Igor detectou cauda duplicada no quadro 8 da V01, corrigida na V02 e aprovada visualmente. 10/31 produzidas e aprovadas. Folhas e histórico em art-source/characters/fox/candidatas/DIR-005_Esquiva_Leste_V02/; escala 0,914474, 16 quadros/600ms, zero pixels desconectados, sem recorte mestre. Integração Claude e validação jogável pendentes. Próxima Nordeste após autorização. Nenhum ativo alterado.
+
+## DIR-005 Esquiva Leste V02 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.9 (commit 4a8f286). Só esquiva.L mudou; espelho anterior preservado. Mecânica inalterada. Pontos para o Lab: quadro 8 (cauda única), tamanho do perfil vs SE V03, transições SE/L/NE. Validação jogável pendente (Igor); QA-LAB-001/002 abertos.

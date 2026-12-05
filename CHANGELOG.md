@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.9 — DIR-005 Esquiva Leste V02 (05/12/2026)
+- Arte: integrada a **esquiva Leste V02** (aprovada visualmente pelo Igor, commit 4a8f286; corrige a cauda duplicada do quadro 8 da V01), 16 quadros genuínos, [40, 40, 30, 40] × 4 = 600 ms, mesma escala da SE V03, via `INTEGRADAS`. Substitui o espelho provisório do Oeste, preservado em `art-source/characters/fox/substituidas/esquiva_L_espelho_O/`.
+- Só esquiva.L mudou (conferido pixel a pixel); quadro da família intacto; catálogo idêntico ao `catalogo_patch.json`. Mecânica inalterada (600 ms, 80 px, saída a 80%).
+- Conferência técnica (64 px): 1 componente por quadro nas três escalas (zero pixels soltos), alfa duro, sem tocar bordas; pés do 1º quadro no pivô, último 1 px acima. Silhueta lateral ≈ 4% mais baixa e ≈ 20% menor em área que o 1º quadro da SE V03 (vista de perfil é mais estreita) — conferir no Lab.
+- Teste da Godot: esquivas S → SE → L → NE em sequência com medição; prints dos quadros 1, 8 e 16 no Inspecionar.
+
 ## 0.0.8 — DIR-005 Esquiva Sudeste V03 (05/12/2026)
 - Arte: integrada a **esquiva Sudeste V03** (aprovada visualmente pelo Igor, commit 1766a0a), 16 quadros genuínos, durações [40, 40, 30, 40] × 4 = 600 ms, via `INTEGRADAS`. Substitui DIR-005/Sudeste_V02_71.gif, preservada em `art-source/characters/fox/substituidas/esquiva_SE_Sudeste_V02_71/`.
 - O **Sudoeste continua espelho provisório do Sudeste antigo** (pixel a pixel igual); demais sprites e quadro da família intactos. Entrada do catálogo = `catalogo_patch.json` + `pixels_soltos_removidos: 0` (medido).
