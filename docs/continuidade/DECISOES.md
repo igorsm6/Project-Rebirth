@@ -23,3 +23,5 @@
 - 05/12/2026 — Igor aprovou visualmente Caminhada NO V02. Padronização concluída em branch de revisão; integração pendente. Comparativo visual recebido para QA-LAB-002, escopo vigente 31 mantido.
 
 - 05/12/2026 — Igor autorizou DIR-003 Caminhada Leste V01; candidato produzido seguindo QA-LAB-002, aprovação visual pendente.
+
+- 05/12/2026 — Igor aprovou visualmente Caminhada Leste V01; padronizada, entregue para integração. QA-LAB-002 permanece aberto; próxima Oeste.
