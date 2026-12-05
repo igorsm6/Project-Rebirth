@@ -128,3 +128,6 @@ Integrada conforme CHANGELOG 0.0.11 (commit b1ad20f). Só esquiva.N mudou; anter
 
 ## Esquiva Noroeste V01 candidata (05/12/2026)
 Igor autorizou produção. 13/31 produzidas, 12/31 aprovadas visualmente. Duas tentativas preservadas em art-source/characters/fox/candidatas/DIR-005_Esquiva_Noroeste_V01/. Primeira descartada por orientação NE em 7–15; segunda orientada NO, porém pixel art mais grossa e limites de células 11/12/15/16 tocados, possível recorte. GIF 16 quadros distintos/600ms, revisão necessária antes de integração. Não alterar ativos. Próxima Oeste após aprovação e autorização.
+
+## QA-LAB-002 — diagonais e Esquiva NO V05 (05/12/2026)
+Igor apontou discrepância das caminhadas diagonais direita/esquerda; proposta SE/SO (31→33) aguarda aprovação e confirmação no Lab. Restante preservado. Esquiva NO V04 ainda não aprovada: cauda dos quadros 8/9 não acompanha quadril e rosto frontal indevido. V05 gerada para avaliação, publicação da folha pendente. 12/31 aprovações mantidas.

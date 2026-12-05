@@ -14,3 +14,6 @@ Observações técnicas (avaliação artística é do Igor): caminhada V01 próx
 
 ## Entrega visual — 05/12/2026
 Leste V01 e Oeste V01 foram aprovadas visualmente e padronizadas. Integração e comparação humana ainda pendentes; testar alternância L/O, idle→walk→run, 64/128px, focinho/olhos/corpo/contornos, pés e fluidez; preservar Sul. Não fechar QA até Igor validar.
+
+## Novo teste humano — diagonais (05/12/2026)
+Igor relatou discre­pância forte nas caminhadas diagonais direita/esquerda, demais direções podem permanecer. Gravação privada 36,5s revisada; amostras mostram caminhada frontal diagonal com focinho curto, olhos grandes e contorno grosso. Hipótese prioritária SE/SO; confirmar direção exata no Lab, sem ampliar escopo automaticamente. Proposta Adendo 003: adicionar caminhada SE e SO genuínas, 8 quadros cada, Model Sheet V02 e idle correspondente, DIR-R01 31→33 somente após aprovação. Preservar demais ativos, não publicar vídeo privado. Em paralelo NO esquiva V05 solicitada: quadros 8/9 cauda acompanhar quadril superior, rosto frontal não visível, anatomia compacta.
