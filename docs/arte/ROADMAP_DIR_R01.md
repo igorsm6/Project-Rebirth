@@ -5,7 +5,7 @@ Aprovado 05/12/2026 por Igor. 36 combinações únicas; 37 entregas planejadas (
 |---|---|---|---|---|
 | 1 | DIR-002 Idle | NE | 8 | Aprovada |
 | 2 | DIR-002 Idle | NO | 8 | Aprovada |
-| 3 | DIR-004 Corrida | N | 12 | Aprovada V01; revisão V02 pendente |
+| 3 | DIR-004 Corrida | N | 12 | Aprovada V01; revisão V02 candidata — avaliação visual |
 | 4 | DIR-004 Corrida | SE | 12 | Aprovada |
 | 5 | DIR-003 Caminhada | NO | 8 | Aprovada V02 |
 | 6 | DIR-003 Caminhada | L | 8 | Aprovada V01 |
@@ -41,7 +41,7 @@ Aprovado 05/12/2026 por Igor. 36 combinações únicas; 37 entregas planejadas (
 | 36 | DIR-007 Ataque pesado | O | 20 | Pendente |
 | 37 | DIR-007 Ataque pesado | SO | 20 | Pendente |
 
-Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 20 entregas produzidas e aprovadas visualmente de 37; 17 aprovações pendentes (16 direções e 1 revisão extraordinária); integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: Corrida Norte V02 após autorização; depois ataques, nessa ordem proposta; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
+Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 21 entregas produzidas, 20 aprovadas visualmente de 37; 17 aprovações pendentes (16 direções e 1 revisão extraordinária); integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: avaliar Corrida Norte V02 candidata; depois ataques, nessa ordem proposta; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
 
 ## Adendo 005 — 05/12/2026
 Aprovado por Igor. Corrida Norte V01 permanece ativa até V02 aprovada e integrada. Referência: Model Sheet V02, idle N e corridas NE/NO; 12 quadros genuínos, sem espelho. Área média V01 1425 px² vs mediana 1800 (−21%); alerta acima de 15% em área média ou 8% em altura do primeiro quadro (ci-prints/comparativo/alertas.md). Pequenas diferenças naturais aceitas; alertas são investigação, não reprovação automática. V02 deve preservar corpo robusto, mochila, traço e escala coerentes. Sem alterar mecânica. N V01 aprovada; caminhada S aprovada; oito caminhadas aprovadas visualmente.
@@ -49,3 +49,7 @@ Aprovado por Igor. Corrida Norte V01 permanece ativa até V02 aprovada e integra
 
 ## Reteste Corrida Norte V01 — 05/12/2026
 05/12/2026 — Igor testou após a integração da Caminhada Norte V01 e relatou que a Corrida Norte V01 ainda está um pouco diferente. Gravação privada de 22,37s revisada por amostragem: percebe-se alteração de desenho da mochila/capa, textura e largura aparente na transição; sem nova medição de escala no vídeo. Mantém-se a revisão extraordinária V02 do Adendo 005, sem aumento do escopo. Acrescentar Caminhada Norte V01 integrada como referência de identidade e continuidade junto de Model Sheet V02, Idle N e corridas NE/NO. Preservar mecânica, 12 quadros genuínos, sem espelho, comparar transição idle/caminhada/corrida e alertas. V01 permanece ativa; produção V02 após autorização individual, caminhada S já aprovada visualmente. Não publicar vídeo privado. QA-LAB-002 aberto.
+
+
+## Corrida Norte V02 — produção
+Igor autorizou Corrida Norte V02, etapa 21/37 (revisão extraordinária Adendo 005, reteste 6250782). Candidata 12 quadros 60ms, ciclo 720ms preservado, original RGBA 1536×1024 4×3, 70,18% alfa zero, um componente por quadro, margens livres, pixels quase pretos 1792–1999, verde/branco sem retângulo evidente. GIF com máscaras/duração conferidas. Alternância visível (Q3–7 esquerda, Q8–12 e Q1–2 direita em fases diferentes); conferir continuidade Q12→Q1 e postura Q12 mais compacta. Simulação não definitiva com escala uniforme 0,89 e ancoragem inferior: área média 1571px² vs referência histórica 1800 (−12,72%), melhora sobre 1425 da V01; validar com sete direções ativas na padronização, não confundir com QA final. 21/37 produzidas, 20 aprovadas visualmente; V01 permanece ativa. Aguardar aprovação visual, depois padronizar e integrar somente corrida.N. Próxima DIR-006 ataque leve Sul após autorização. Sul caminhada aprovada, integração ainda não confirmada no head consultado.

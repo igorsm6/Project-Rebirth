@@ -1,0 +1,17 @@
+# DIR-004 Corrida Norte V02 — candidata
+05/12/2026 | ChatGPT | Etapa 21/37
+
+Igor autorizou Corrida Norte V02, etapa 21/37 (revisão extraordinária Adendo 005, reteste 6250782). Candidata 12 quadros 60ms, ciclo 720ms preservado, original RGBA 1536×1024 4×3, 70,18% alfa zero, um componente por quadro, margens livres, pixels quase pretos 1792–1999, verde/branco sem retângulo evidente. GIF com máscaras/duração conferidas. Alternância visível (Q3–7 esquerda, Q8–12 e Q1–2 direita em fases diferentes); conferir continuidade Q12→Q1 e postura Q12 mais compacta. Simulação não definitiva com escala uniforme 0,89 e ancoragem inferior: área média 1571px² vs referência histórica 1800 (−12,72%), melhora sobre 1425 da V01; validar com sete direções ativas na padronização, não confundir com QA final. 21/37 produzidas, 20 aprovadas visualmente; V01 permanece ativa. Aguardar aprovação visual, depois padronizar e integrar somente corrida.N. Próxima DIR-006 ataque leve Sul após autorização. Sul caminhada aprovada, integração ainda não confirmada no head consultado.
+
+## Referências
+- Model Sheet V02: art-source/characters/fox/backup_original_2026-12-04/DIR-001/Model_sheet_V02_candidato_70.png (traseira superior esquerda).
+- Idle N: art-source/characters/fox/mestre/parado/parado_N.png (Q1).
+- Caminhada N V01: art-source/characters/fox/candidatas/DIR-003_Caminhada_Norte_V01/QA_verde.png.
+- Corridas N/NE/NO ativas comparadas visualmente em HD; V01 referência histórica, sem alteração.
+- PR-CONT-001, QA-LAB-002, Adendo 005, reteste 6250782. Base 2918561.
+
+## Arquivos
+Original preservado; GIF recortes 384×341 (última linha da fonte vazia), alfa binário ≥128, ordem linha a linha, 12×60ms, máscaras conferidas, loop infinito. QA_original.json e evidências em verde/branco. Simulação de escala não constitui entrega padronizada. Não alterar mecanismo de corrida nem ativos antes da aprovação.
+
+## Prompt completo (geração integrada)
+Create original Project Rebirth fox RPG sprite sheet DIR-004 Corrida Norte V02, exactly TWELVE full-body poses in a 4-column by 3-row grid, row-major. Reference 1 approved Model Sheet V02 top-left rear view, reference 2 actual Idle North, reference 3 approved Walking North V01. Match precisely the rear identity: broad robust torso, two tall orange ears and layered orange hair tufts, broad brown cylindrical bedroll and rectangular backpack with central gold buckle, charcoal gray rounded cape with ochre gold edge, cream sleeve bandages, brown gloves, gray trousers, brown boots with gold cuffs, exactly one orange tail with white tip. Correct the earlier run's thin backpack/body and inconsistent texture; keep proportions and restrained warm colors, dark fine pixel-art outlines. Fixed direct rear view running UP screen, no face or diagonal. Dynamic RUN cycle, more pronounced bent knees, longer strides, arms pumping oppositely, light flight phase and cape/tail follow-through, not walking. Frames 1–6 right leg pushes off then swings back toward viewer, left supports then advances, frames 7–12 opposite leg clearly lifted with left sole visible and right supporting, alternate arms, smooth cyclic progression. Independently drawn poses, never copy or mirror. All 12 cells evenly spaced, no touching or cut off, generous gutters, transparent RGBA background (no haze, floor, shadow, black rectangle, text or borders). Keep ears, head width, backpack and cape consistent throughout. Landscape 1536x1024, 4 columns 3 rows, exactly 12 sprites.
