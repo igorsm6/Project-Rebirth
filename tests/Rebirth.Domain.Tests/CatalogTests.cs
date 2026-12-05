@@ -16,7 +16,7 @@ public class CatalogTests
         var c = Real();
         Assert.Equal(new[] { "parado", "caminhada", "corrida", "esquiva", "ataque_leve", "ataque_pesado" }, c.Families.Keys);
         Assert.Equal(48, c.TotalSlots);
-        Assert.Equal(42, c.TotalAvailable);
+        Assert.Equal(43, c.TotalAvailable);
         Assert.Equal(64, c.BodyGamePx);
     }
 
@@ -48,13 +48,27 @@ public class CatalogTests
     public void DirecaoFaltandoCaiNaVizinhaEAvisa()
     {
         var c = Real();
-        var r = c.Resolve("parado", Direction8.NE);           // parado Nordeste não existe
+        var r = c.Resolve("parado", Direction8.NO);           // parado Noroeste não existe
         Assert.True(r.IsFallback);
-        Assert.Equal(Direction8.NE, r.Requested);
-        Assert.Equal(1, r.Clip.Direction.StepsTo(Direction8.NE)); // usa Leste ou Norte
+        Assert.Equal(Direction8.NO, r.Requested);
+        Assert.Equal(1, r.Clip.Direction.StepsTo(Direction8.NO)); // usa Norte ou Oeste
         var ok = c.Resolve("parado", Direction8.S);
         Assert.False(ok.IsFallback);
         Assert.Equal(ClipState.Approved, ok.Clip.State);
+    }
+
+    [Fact]
+    public void ParadoNordesteIntegradoSemFallback()
+    {
+        var c = Real();
+        var r = c.Resolve("parado", Direction8.NE);           // DIR-002 Idle Nordeste V01
+        Assert.False(r.IsFallback);
+        Assert.Equal(ClipState.Approved, r.Clip.State);
+        Assert.Equal(8, r.Clip.FrameCount);
+        Assert.All(r.Clip.FrameDurationsMs, d => Assert.Equal(150, d));
+        Assert.Equal(1200, r.Clip.TotalMs);
+        Assert.Equal("jogo_64/parado/parado_NE.png", r.Clip.GameFile);
+        Assert.Equal("hd_128/parado/parado_NE.png", r.Clip.HdFile);
     }
 
     [Fact]

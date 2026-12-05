@@ -70,7 +70,7 @@ public partial class Smoke : Node
             if (lab == null) { Finish(); return; }
 
             var cat = lab.Catalog;
-            Check(cat.Families.Count == 6 && cat.TotalAvailable == 42, $"catálogo: {cat.Families.Count} famílias, {cat.TotalAvailable}/48 animações");
+            Check(cat.Families.Count == 6 && cat.TotalAvailable == 43, $"catálogo: {cat.Families.Count} famílias, {cat.TotalAvailable}/48 animações");
             int missingTex = 0;
             foreach (var f in cat.Families.Values)
             foreach (var c in f.Clips.Values.Where(c => c.State != ClipState.Missing))
@@ -97,6 +97,11 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, true), 1.6, "ataque_pesado_leste", 0.9);
             Check(_seen.Contains(LocomotionState.HeavyAttack), "ataque pesado executado");
             Check(lab.Loco.State == LocomotionState.Idle, "voltou a ficar parado depois do ataque");
+            // caminhada Nordeste -> parado Nordeste (DIR-002 Idle Nordeste V01)
+            await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.8, "andando_nordeste", 0.5);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.6, "parado_nordeste", 0.5);
+            Check(lab.Loco.State == LocomotionState.Idle && lab.Loco.Facing == Direction8.NE && !lab.Loco.Clip.IsFallback,
+                  "caminhada NE termina no parado NE sem fallback");
 
             // ---- modo Inspecionar ----
             lab.SetMode(AnimationLab.LabMode.Inspect);
@@ -107,9 +112,15 @@ public partial class Smoke : Node
                 await Wait(0.45);
                 await Shot($"inspecionar_{fam}_SE");
             }
-            lab.SelectInspect("parado", Direction8.NE);
+            foreach (var d in new[] { Direction8.N, Direction8.NE, Direction8.L })
+            {
+                lab.SelectInspect("parado", d);
+                await Wait(0.45);
+                await Shot($"inspecionar_parado_{d.Code()}");
+            }
+            lab.SelectInspect("parado", Direction8.NO);
             await Wait(0.3);
-            await Shot("inspecionar_parado_NE_faltando");
+            await Shot("inspecionar_parado_NO_faltando");
             lab.SelectInspect("esquiva", Direction8.SO);
             await Wait(0.6);
             await Shot("inspecionar_esquiva_SO_espelho");

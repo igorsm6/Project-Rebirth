@@ -1,5 +1,12 @@
 # Registro de mudanças
 
+## 0.0.2 — DIR-002 Idle Nordeste V01 (05/12/2026)
+- Arte: integrado o **parado Nordeste** (DIR-002 Idle Nordeste V01, DIR-R01), 8 quadros de 150 ms (loop de 1200 ms), no quadro e pivô atuais da família (mestre 192×280, jogo 48×70, HD 96×140). Aprovado visualmente; **validação jogável no Animation Lab pendente** (`validacao_jogavel: "pendente"` no `fox.json`).
+- Os demais 42 sprites e o restante do catálogo ficaram idênticos (conferido pixel a pixel).
+- `processar_sprites.py`: novo bloco `INTEGRADAS` — direções que chegam já padronizadas são copiadas sem reprocessar, com conferência de tamanho do quadro e alfa duro, e não alteram o quadro comum nem a escala das outras famílias. GIF original, folhas e LEIA-ME guardados em `art-source/characters/fox/integradas/DIR-002_Idle_Nordeste_V01/`.
+- Testes: catálogo com 43/48; parado NE sem fallback; transição caminhada NE → parado NE; fallback agora verificado no parado Noroeste.
+- Lab/CI: prints do parado N, NE e L; teste do jogo **exportado** (não só do projeto); LEIA-ME junto do .exe.
+
 ## 0.0.1 — Animation Lab (04/12/2026)
 - Fundação mínima: solução com `Rebirth.Domain` (sem Godot) e testes xUnit; projeto Godot `Rebirth.Game`; CI com testes, Lab rodando com prints e .exe para Windows.
 - Domínio: oito direções, catálogo de animações com fallback para a direção vizinha, máquina de estados de locomoção (parado, caminhada, corrida, esquiva, ataque leve e pesado).

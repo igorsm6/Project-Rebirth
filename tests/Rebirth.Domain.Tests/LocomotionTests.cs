@@ -79,11 +79,25 @@ public class LocomotionTests
     public void DirecaoFaltandoUsaVizinhaSemQuebrar()
     {
         var l = New();
-        l.Step(Move(1, -1), 0.05); // Nordeste: andar existe
-        l.Step(None, 0.05);         // parado Nordeste não existe
+        l.Step(Move(-1, -1), 0.05); // Noroeste: andar existe (variante)
+        l.Step(None, 0.05);          // parado Noroeste não existe
+        Assert.Equal(LocomotionState.Idle, l.State);
+        Assert.Equal(Direction8.NO, l.Facing);
+        Assert.True(l.Clip.IsFallback);
+    }
+
+    [Fact]
+    public void CaminhadaNordesteParaNoParadoNordeste()
+    {
+        var l = New();
+        l.Step(Move(1, -1), 0.05);
+        Assert.Equal(LocomotionState.Walk, l.State);
+        Assert.False(l.Clip.IsFallback);
+        l.Step(None, 0.05);
         Assert.Equal(LocomotionState.Idle, l.State);
         Assert.Equal(Direction8.NE, l.Facing);
-        Assert.True(l.Clip.IsFallback);
+        Assert.False(l.Clip.IsFallback);             // agora usa o Idle Nordeste de verdade
+        Assert.Equal(Direction8.NE, l.Clip.Clip.Direction);
     }
 
     [Fact]

@@ -68,11 +68,28 @@ jobs:
       - name: Falhar se o teste do jogo falhou
         run: test "$SMOKE_CODE" = "0"
 
+      # O teste acima roda o projeto; este roda o JOGO EXPORTADO (mesmo processo de exportação do .exe)
+      - name: Teste do jogo exportado (Linux, mesmo pipeline do .exe)
+        working-directory: game
+        run: |
+          mkdir -p ../build/linux ../ci-export
+          godot --headless --export-release "Linux" ../build/linux/ProjectRebirth_AnimationLab.x86_64
+          ls -la ../build/linux
+          set +e
+          timeout 240 xvfb-run -a -s "-screen 0 1280x720x24" \
+            ../build/linux/ProjectRebirth_AnimationLab.x86_64 --rendering-driver opengl3 --resolution 1280x720 -- --smoke=$GITHUB_WORKSPACE/ci-export 2>&1 | tee ../export.log
+          code=${PIPESTATUS[0]}
+          set -e
+          grep -E "SMOKE RESULTADO|ERROR|Exception" ../export.log || true
+          test "$code" = "0"
+
       - name: Exportar para Windows
         working-directory: game
         run: |
           mkdir -p ../build/windows
           godot --headless --export-release "Windows" ../build/windows/ProjectRebirth_AnimationLab.exe
+          cp ../tools/build/LEIA-ME_Windows.txt ../build/windows/LEIA-ME.txt
+          ls -la ../build/windows
 
       - uses: actions/upload-artifact@v4
         with:

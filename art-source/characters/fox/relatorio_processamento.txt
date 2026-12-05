@@ -40,3 +40,4 @@ ataque_pesado  N   DIR-007/02_Norte_63.gif                          quadros=20 c
 ataque_pesado  NO  Revisao_e_variantes/14_a_clean_5x4_sprite_sheet_image_on_a_transparent_ch.gif quadros=20 corpo= 212px area=25505 escala=1.063 pixels_soltos_removidos=0
 ataque_pesado  O   DIR-007/04_Oeste_72.gif                          quadros=20 corpo= 226px area=28629 escala=1.003 pixels_soltos_removidos=0
 ataque_pesado  NE  espelho de NO (provisório)
+parado         NE  DIR-002/DIR-002_Idle_Nordeste_V01.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)

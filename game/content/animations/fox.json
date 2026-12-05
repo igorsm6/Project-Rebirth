@@ -98,7 +98,25 @@
      "pixels_soltos_removidos": 0
     },
     "NE": {
-     "estado": "faltando"
+     "estado": "aprovado",
+     "origem": "DIR-002/DIR-002_Idle_Nordeste_V01.gif",
+     "quadros": 8,
+     "duracoes_ms": [
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150
+     ],
+     "arquivo_mestre": "mestre/parado/parado_NE.png",
+     "arquivo_jogo": "jogo_64/parado/parado_NE.png",
+     "arquivo_hd": "hd_128/parado/parado_NE.png",
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "N": {
      "estado": "aprovado",

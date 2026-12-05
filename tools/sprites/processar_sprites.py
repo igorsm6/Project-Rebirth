@@ -8,6 +8,11 @@
 
 O movimento interno de cada animação é preservado: o alinhamento é um único deslocamento
 por arquivo (calculado no 1º quadro), não por quadro.
+
+Direções INTEGRADAS chegam já padronizadas (folhas mestre/jogo/HD prontas, no quadro e pivô
+da família). O script não as reprocessa: copia as folhas como estão, confere o tamanho do quadro
+e não as usa para calcular o quadro comum nem a escala de referência — assim uma direção nova
+nunca mexe nos sprites já aprovados.
 """
 import json, os, sys, glob, math
 import numpy as np
@@ -46,6 +51,17 @@ FAMILIES = {
 # fator de pose do 1º quadro (o 1º quadro de corrida/ataque já é agachado); ajustado por inspeção visual
 POSE = {'parado': 1.0, 'caminhada': 1.0, 'corrida': 1.0, 'esquiva': 1.0, 'ataque_leve': 1.0, 'ataque_pesado': 1.0}
 REF_AREA = []
+
+# família -> direção -> folhas já padronizadas (caminho relativo à raiz do repositório)
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+INTEGRADAS = {
+    'parado': {
+        # DIR-R01 — aprovado visualmente em 05/12/2026; validação jogável no Animation Lab pendente
+        'NE': {'origem': 'DIR-002/DIR-002_Idle_Nordeste_V01.gif',
+               'pasta': 'art-source/characters/fox/integradas/DIR-002_Idle_Nordeste_V01',
+               'quadros': 8, 'duracoes_ms': [150] * 8, 'validacao_jogavel': 'pendente'},
+    },
+}
 
 
 def load(path):
@@ -108,6 +124,34 @@ def scale_frames(frames, s):
     return out
 
 
+def copiar_integrada(fam, d, integ, fam_meta):
+    """Copia as folhas já padronizadas de uma direção integrada e confere o quadro da família."""
+    base = f'{fam}_{d}'
+    n = integ['quadros']
+    for sub, key in [('mestre', 'quadro_mestre'), ('jogo_64', 'quadro_jogo'), ('hd_128', 'quadro_hd')]:
+        src = os.path.join(REPO, integ['pasta'], sub, fam, base + '.png')
+        im = Image.open(src).convert('RGBA')
+        w, h = fam_meta[key]
+        if im.size != (w * n, h):
+            raise SystemExit(f'{src}: tamanho {im.size}, esperado {(w * n, h)} ({n} quadros de {w}x{h})')
+        alpha = np.unique(np.array(im)[:, :, 3])
+        if not set(alpha.tolist()) <= {0, 255}:
+            raise SystemExit(f'{src}: alfa precisa ser duro (0/255)')
+        os.makedirs(f'{OUT}/{sub}/{fam}', exist_ok=True)
+        im.save(f'{OUT}/{sub}/{fam}/{base}.png')
+        if sub == 'mestre':
+            W, H = w, h
+            prev = []
+            for i in range(n):
+                c = im.crop((i * W, 0, (i + 1) * W, H)).resize((W // 2, H // 2), Image.LANCZOS)
+                arr = np.array(c); arr[:, :, 3] = np.where(arr[:, :, 3] >= 128, 255, 0); prev.append(Image.fromarray(arr))
+            os.makedirs(f'{OUT}/previa_gif/{fam}', exist_ok=True)
+            prev[0].save(f'{OUT}/previa_gif/{fam}/{base}.gif', save_all=True, append_images=prev[1:], duration=integ['duracoes_ms'], loop=0, disposal=2)
+    return {'estado': 'aprovado', 'origem': integ['origem'], 'quadros': n, 'duracoes_ms': integ['duracoes_ms'],
+            'arquivo_mestre': f'mestre/{fam}/{base}.png', 'arquivo_jogo': f'jogo_64/{fam}/{base}.png', 'arquivo_hd': f'hd_128/{fam}/{base}.png',
+            'pixels_soltos_removidos': 0, 'integrada': True, 'validacao_jogavel': integ['validacao_jogavel']}
+
+
 def process():
     os.makedirs(OUT, exist_ok=True)
     meta = {'versao': 2, 'corpo_mestre_px': MASTER_BODY, 'corpo_jogo_px': GAME_BODY, 'corpo_hd_px': HD_BODY, 'direcoes': DIRS, 'familias': {}}
@@ -168,6 +212,11 @@ def process():
                     'quadro_hd': [W * HD_BODY // MASTER_BODY, H * HD_BODY // MASTER_BODY],
                     'pe_hd': [piv[0] * HD_BODY // MASTER_BODY, piv[1] * HD_BODY // MASTER_BODY], 'direcoes': {}}
         for d in DIRS:
+            integ = INTEGRADAS.get(fam, {}).get(d)
+            if integ is not None:
+                fam_meta['direcoes'][d] = copiar_integrada(fam, d, integ, fam_meta)
+                report.append(f'{fam:14s} {d:3s} {integ["origem"]:48s} INTEGRADA (folhas prontas, copiadas sem reprocessar)')
+                continue
             e = data[fam].get(d)
             if e is None:
                 fam_meta['direcoes'][d] = {'estado': 'faltando'}

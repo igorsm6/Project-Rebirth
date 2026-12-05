@@ -51,7 +51,8 @@ docs/                        GDD e material de arte (comparativo de estilo, prom
 1. Gere o GIF com o ChatGPT usando `docs/arte/PROMPTS_REGENERACAO.md` e aprove pelo checklist.
 2. Coloque o GIF na pasta do backup com o nome da direção e rode a padronização:
    `python3 tools/sprites/processar_sprites.py saida/ caminho/do/backup/`
-3. Copie `saida/jogo_64`, `saida/hd_128` e `saida/sprites.json` (renomeado para `fox.json`) para `game/`. Os testes e o Lab mostram na hora se ficou tudo certo.
+3. Direções que chegam já padronizadas (ex.: DIR-002 Idle Nordeste V01) entram no bloco `INTEGRADAS` do script: as folhas ficam em `art-source/characters/fox/integradas/` e são copiadas como estão.
+4. Copie `saida/jogo_64`, `saida/hd_128` e `saida/sprites.json` (renomeado para `fox.json`) para `game/`. Os testes e o Lab mostram na hora se ficou tudo certo.
 
 ## Código anterior
 
