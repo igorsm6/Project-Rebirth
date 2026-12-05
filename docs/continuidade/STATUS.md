@@ -41,3 +41,6 @@ Teste humano do Igor: andando para NO a raposa deslizava sem animação (corrend
 
 ## DIR-004 Corrida Sudeste V01 — candidata (05/12/2026)
 Igor autorizou produção; 12 quadros de 60ms, 720ms experimental, sem espelho. GIF e ficha em art-source/characters/fox/candidatas/DIR-004_Corrida_Sudeste_V01/. 4/28 produzidas, 3/28 aprovadas visualmente no plano original; catálogo observado 43/48. Sudeste aguarda avaliação; conferir perspectiva frontal diagonal versus Leste e contorno. Após aprovação padronizar e integrar com Claude. Não substituir espelho provisório antes disso.
+
+## DIR-R01 — Adendo 001 (05/12/2026)
+Igor aprovou incluir DIR-003 Caminhada Noroeste genuína (8 quadros, sem espelho, Model Sheet V02). Total vigente 29: idle 2, caminhada 1, corrida 2, esquiva 8, ataque leve 8, ataque pesado 8. 4/29 produzidas, 3/29 aprovadas visualmente; corrida SE V01 aguarda aprovação. Próxima produção após finalizar avaliação e entrega da corrida SE: caminhada NO. Substituir espelho provisório só após aprovação e integração; validar no Lab. O total 28 acima é histórico, não vigente. Não altera catálogo ativo.

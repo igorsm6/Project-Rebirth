@@ -39,14 +39,15 @@ REGRAS FIXAS — PROJECT REBIRTH
 
 ## Ordem sugerida (do que mais aparece no jogo para o que menos aparece)
 
-### 1. Direções que não existem (o jogo fica sem elas)
+### 1. Direções ausentes ou espelhadas provisoriamente
 
 | # | Animação | Direção | Quadros | Observação |
 |---|---|---|---|---|
 | 1 | Parado (DIR-002) | Nordeste ↗ | 8 | Costas em 3/4, olhando para cima e para a direita. Use parado Norte + Leste como referência. |
-| 2 | Parado (DIR-002) | Noroeste ↖ | 8 | Espelho do anterior, mas a bolsinha continua no lado esquerdo DELA. |
+| 2 | Parado (DIR-002) | Noroeste ↖ | 8 | Vista traseira esquerda genuína, sem espelhar; bolsinha no lado esquerdo anatômico. |
 | 3 | Corrida (DIR-004) | Norte ↑ | 12 | De costas, correndo para cima. Use corrida Nordeste/Noroeste como referência de movimento. |
 | 3b | Corrida (DIR-004) | Sudeste ↘ | 12 | Hoje é o Sudoeste espelhado (bolsinha do lado errado). Use corrida Sudoeste + parado Sudeste como referência. |
+| 3c | Caminhada (DIR-003) | Noroeste ↖ | 8 | Novo desenho genuíno; a direção atual é espelho de NE. Usar Model Sheet V02, Idle NO e caminhada NE apenas como referência de movimento. Produzir após corrida SE. |
 | 4 | Esquiva (DIR-005) | Sul ↓ | 16 | Cambalhota contínua vindo na direção da câmera, no estilo da DIR-001 V02. |
 | 5 | Ataque pesado (DIR-007) | Sudeste ↘ | 20 | É a DIR-007.05 que estava na fila. Especificação completa no GDD, seção 18.3. |
 | 6 | Ataque pesado (DIR-007) | Sudoeste ↙ | 20 | DIR-007.06. |
@@ -81,17 +82,18 @@ focinho branco saliente, rosto de raposa, sem topete grande, mesma proporção d
 
 ## Depois de gerar
 
-Mande os GIFs novos para o Claude. Ele roda o mesmo processo deste pacote (limpeza, escala, pés alinhados e folhas para a Godot) e atualiza o `sprites.json`. As versões espelhadas provisórias e as variantes são substituídas automaticamente.
+Publique os GIFs candidatos no GitHub, registre aprovação visual de Igor e encaminhe ao Claude. Ele roda o mesmo processo deste pacote (limpeza, escala, pés alinhados e folhas para a Godot) e atualiza o `sprites.json`. As versões espelhadas provisórias e as variantes são substituídas automaticamente.
 
 ## Conta rápida (sem repetir)
 
 | Família | Gerações | Motivo |
 |---|---|---|
 | Parado | 2 | NE e NO não existem |
+| Caminhada | 1 | NO é espelho provisório de NE, variante 40 rejeitada |
 | Corrida | 2 | N não existe + SE hoje é espelho provisório do SO |
 | Esquiva | 8 | 7 fora do estilo + S que não existe |
 | Ataque leve | 8 | todas fora do estilo |
 | Ataque pesado | 8 | 4 fora do estilo + 4 diagonais que não existem no estilo certo |
-| **Total** | **28** | para fechar as 6 famílias nas 8 direções, todas no estilo da DIR-001 V02 e sem nenhum espelho |
+| **Total** | **29** | para fechar as 6 famílias nas 8 direções, todas no estilo da DIR-001 V02 e sem nenhum espelho |
 
-Caminhada não precisa de nada: as 8 direções existem e estão no estilo certo (S e NO vieram das variantes).
+Adendo DIR-R01-001 (05/12/2026): Igor aprovou acrescentar caminhada NO. A variante 40 não era caminhada; o espelho atual é provisório. A contagem anterior de 28 fica preservada no histórico Git. A nova fila tem 29 direções únicas; não conta revisões V02 como novas direções.
