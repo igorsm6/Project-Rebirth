@@ -170,3 +170,6 @@ Igor autorizou produção. 16/36 produzidas, 15/36 aprovadas visualmente. Primei
 
 ## Caminhada Sudeste V02 aprovada (05/12/2026)
 Igor aprovou V02 após revisão de alternância. 16/36 produzidas e aprovadas; folhas em art-source/characters/fox/candidatas/DIR-003_Caminhada_Sudeste_V02/, 8 quadros 110ms, escala 0,6006, zero pixels desconectados, sem recorte. Conferir alternância e loop, variação vertical 2px jogo. Integração Claude e validação pendentes. Próxima SO após autorização. Nenhum ativo alterado.
+
+## Caminhada Sudoeste V01 candidata (05/12/2026)
+Igor autorizou produção. 17/36 produzidas, 16/36 aprovadas visualmente. 8 quadros distintos, 110ms cada, 880ms; original e GIF em art-source/characters/fox/candidatas/DIR-003_Caminhada_Sudoeste_V01/. Conferir alternância real e continuidade, poses semelhantes entre fileiras. Não integrar antes da aprovação. Próxima NE.
