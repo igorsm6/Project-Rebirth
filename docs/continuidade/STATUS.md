@@ -212,3 +212,6 @@ Integrada conforme CHANGELOG 0.0.18. Caminhadas no traço novo: L, NO, O, SE, SO
 
 ## Teste do Igor e alertas de tamanho (Claude, 05/12/2026)
 No teste do .exe, Igor apontou como "muito diferentes do resto": caminhada NE (backup, já no Adendo 004) e **corrida N V01** (integrada na auditoria; área ≈ 21% menor que as outras corridas, corpo e mochila mais finos). Critério dele: pequenas diferenças aceitáveis, grandes refazer. Sugerida ao ChatGPT uma **Corrida Norte V02** — aguarda aprovação do Igor. Comparativo automático agora gera alertas de tamanho (CHANGELOG 0.0.19, `ci-prints/comparativo/alertas.md`); usar antes de aprovar novas direções.
+
+## Adendo 005 aprovado (05/12/2026)
+Igor aprovou oficialmente revisão extraordinária DIR-004 Corrida Norte V02 e critério de consistência artística/alertas automáticos. 36 combinações únicas, 37 entregas planejadas, 17 aprovadas visualmente, 20 pendentes. Ordem: Caminhada NE, N, S; Corrida Norte V02; ataques leves e pesados. V01 ativa até substituição aprovada/integrada. Área média 1425 vs 1800 px² (−21%), corpo/mochila finos; comparar NE/NO, Model Sheet V02. Próxima NE após autorização individual; sem alteração de assets ou jogabilidade.
