@@ -50,3 +50,6 @@ Igor aprovou incluir DIR-003 Caminhada Noroeste genuína (8 quadros, sem espelho
 
 ## DIR-004 Corrida Sudeste V01 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.5 a partir do commit c265746; espelho provisório substituído e preservado em `substituidas/`. Só corrida.SE mudou (conferido pixel a pixel). Validação jogável pendente (Igor): escala ≈ 7% menor em área, distinção L × SE, pernas/braços, transições.
+
+## Ideias futuras (05/12/2026)
+Igor apresentou propostas de itens narrativos, registros históricos reais, ficha de identidade, XP e árvores profissionais com três missões de mestre e mistério da fusão humana/animal com decisão final. Registradas como propostas não canônicas em docs/game-design/propostas/GD-021-023_IDEIAS_FUTURAS.md. Não alterar escopo atual nem roadmap DIR-R01. Caminhada NO V01 candidata preservada em branch arte/caminhada-noroeste-v01; main ainda não incorporou o candidato. Amadurecer ideias antes de qualquer aprovação.
