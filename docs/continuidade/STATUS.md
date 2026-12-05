@@ -164,3 +164,6 @@ Integrada conforme CHANGELOG 0.0.15. Só caminhada.O mudou; Sul intacta. Ponto p
 
 ## Adendo 004 — uniformização das oito caminhadas (05/12/2026)
 Decisão de Igor registrada por Claude no commit 5014e14 e confirmada pelo encaminhamento de Igor: todas as caminhadas no mesmo traço. DIR-R01 33→36, acrescentar NE, N e S (8 quadros cada), além de SE/SO do Adendo 003. Revogada preservação intacta da caminhada S. Preservar L/NO/O aprovadas. 15/36 produzidas e aprovadas visualmente; 21 restantes. Ordem proposta SE, SO, NE, N, S, ataques leves e pesados. Model Sheet V02 e idle correspondente obrigatórios, sem espelho. Comparativo ci-prints/comparativo/caminhada.png. Nenhum ativo alterado neste adendo. Esquivas Sul/SO visualmente aprovadas, verificar integração atual; QA-LAB-001 A/B pendente.
+
+## Caminhada Sudeste V01 candidata (05/12/2026)
+Igor autorizou produção. 16/36 produzidas, 15/36 aprovadas visualmente. Primeira tentativa descartada por perfil Leste; segunda preservada em art-source/characters/fox/candidatas/DIR-003_Caminhada_Sudeste_V01/. 8 quadros distintos, 110ms cada, 880ms; alfa binário. Conferir alternância real dos apoios e continuidade do ciclo, poses semelhantes 2–5 e 1/8. Não integrar antes de aprovação. Próxima SO.

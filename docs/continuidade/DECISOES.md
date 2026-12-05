@@ -65,3 +65,5 @@
 - 05/12/2026 — Igor aprovou visualmente Esquiva SO V01; padronizada para integração. QA-LAB-001: testar ambos comportamentos de altura antes de decidir, autoriza integrar Sul e caminhada Oeste se pendentes, aprova comparativos CI. Validação jogável pendente.
 
 - 05/12/2026 — Adendo 004: decisão de Igor registrada por Claude (5014e14) de uniformizar todas as caminhadas. Acrescentadas NE/N/S, total 33→36. Revogada preservação da caminhada S; preservar L/NO/O aprovadas. Não autoriza produção individual nem validação jogável.
+
+- 05/12/2026 — Igor autorizou Caminhada Sudeste V01; duas tentativas preservadas, candidata para revisão de ciclo, aprovação visual pendente.
