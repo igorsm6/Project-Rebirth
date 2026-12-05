@@ -11,7 +11,6 @@ caminhada      NE  DIR-003/Nordeste_51.gif                          quadros= 8 c
 caminhada      N   DIR-003/Norte_47.gif                             quadros= 8 corpo= 405px area=67255 escala=0.655 pixels_soltos_removidos=0
 caminhada      O   DIR-003/Oeste_48.gif                             quadros= 8 corpo= 393px area=70422 escala=0.640 pixels_soltos_removidos=0
 caminhada      SO  DIR-003/Sudoeste_60.gif                          quadros= 8 corpo= 407px area=78994 escala=0.604 pixels_soltos_removidos=0
-caminhada      NO  espelho de NE (provisório)
 corrida        S   DIR-004/Sul_44.gif                               quadros=12 corpo= 339px area=47116 escala=0.782 pixels_soltos_removidos=0
 corrida        L   DIR-004/Leste_03.gif                             quadros=12 corpo= 313px area=44634 escala=0.804 pixels_soltos_removidos=0
 corrida        NE  DIR-004/Nordeste_32.gif                          quadros=12 corpo= 329px area=47157 escala=0.782 pixels_soltos_removidos=0
@@ -40,4 +39,5 @@ ataque_pesado  NO  Revisao_e_variantes/14_a_clean_5x4_sprite_sheet_image_on_a_tr
 ataque_pesado  O   DIR-007/04_Oeste_72.gif                          quadros=20 corpo= 226px area=28629 escala=1.003 pixels_soltos_removidos=0
 ataque_pesado  NE  espelho de NO (provisório)
 parado         NE  DIR-002/DIR-002_Idle_Nordeste_V01.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
+caminhada      NO  DIR-003/DIR-003_Caminhada_Noroeste_V02.gif       INTEGRADA (folhas prontas, copiadas sem reprocessar)
 corrida        SE  DIR-004/DIR-004_Corrida_Sudeste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)

@@ -65,3 +65,6 @@ Igor aprovou Leste e Oeste da caminhada (8 quadros cada), total vigente 31: idle
 
 ## Caminhada NO V02 aprovada (05/12/2026)
 5/31 produzidas e aprovadas visualmente. V02 padronizada em branch arte/caminhada-noroeste-v01, commit eafa22cc54d4f60d103b40adbdac0e9718e31525; Claude deve copiar somente pasta candidata V02 (e preservar V01 no histórico), sem sobrescrever documentação posterior da main. Integração e validação pendentes. Próxima produção após autorização: Caminhada Leste, 8 quadros; depois Oeste. Evidência visual adicional QA-LAB-002 em docs/qualidade/evidencias/QA-LAB-002_comparativo.webp mostra diferenças também em diagonais, não autoriza expansão; preservar Sul.
+
+## DIR-003 Caminhada Noroeste V02 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.6 (só a pasta da branch arte/caminhada-noroeste-v01). Só caminhada.NO mudou; Sul intacta. Ponto de atenção medido: centro horizontal varia ≈ 10 px entre quadros em 64 px (NE ≈ 2 px) e pés ≈ 2 px abaixo do pivô. Validação jogável pendente (Igor).

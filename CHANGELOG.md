@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.6 — DIR-003 Caminhada Noroeste V02 (05/12/2026)
+- Arte: integrada a **caminhada Noroeste V02** (aprovada visualmente pelo Igor), 8 quadros de 120 ms (960 ms), no quadro e pivô atuais da caminhada. Substitui o espelho provisório do NE (0.0.4). Validação jogável pendente.
+- Trazida da branch `arte/caminhada-noroeste-v01` (commit eafa22c) **só a pasta** `candidatas/DIR-003_Caminhada_Noroeste_V02/`; documentos da branch não foram mesclados. Entrada do catálogo idêntica ao `catalogo_NO.patch.json`; demais sprites e Sul intactos (conferido pixel a pixel).
+- Medição (jogo 64 px): o centro horizontal da silhueta varia **≈ 10 px entre quadros** (21–31; na caminhada NE varia ≈ 2 px) e a base dos pés fica ≈ 2 px abaixo do pivô. Pode aparecer como balanço lateral/afundar no Lab — conferir.
+- Espelho antigo preservado em `art-source/characters/fox/substituidas/caminhada_NO_espelho_NE/`.
+
 ## 0.0.5 — DIR-004 Corrida Sudeste V01 (05/12/2026)
 - Arte: integrada a **corrida Sudeste** (DIR-004 V01, aprovada visualmente pelo Igor), 12 quadros de 60 ms (loop experimental de 720 ms), no quadro e pivô atuais da corrida (mestre 280×296, jogo 70×74, HD 140×148). Substitui o espelho provisório do Sudoeste. Validação jogável pendente.
 - Escala 3,94% abaixo do alvo (definida pelo ChatGPT para não recortar); no jogo, área da silhueta ≈ 7% menor que as outras corridas — conferir no Lab.

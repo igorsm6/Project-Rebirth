@@ -36,9 +36,8 @@ FAMILIES = {
     'parado': {'S': 'DIR-002/Sul_69.gif', 'N': 'DIR-002/Norte_31.gif', 'L': 'DIR-002/Leste_65.gif', 'O': 'DIR-002/Oeste_27.gif',
                'SE': 'DIR-002/Sudeste_68.gif', 'SO': 'DIR-002/Sudoeste_candidato_61.gif'},
     'caminhada': {'L': 'DIR-003/Leste_52.gif', 'NE': 'DIR-003/Nordeste_51.gif', 'N': 'DIR-003/Norte_47.gif', 'O': 'DIR-003/Oeste_48.gif',
-                  'SE': 'DIR-003/Sudeste_25.gif', 'SO': 'DIR-003/Sudoeste_60.gif', 'S': var('38'),
-                  # var('40') não é caminhada (pose quase parada, 300 ms/quadro): espelho provisório do NE até a regeneração
-                  'NO': 'espelho:NE'},
+                  'SE': 'DIR-003/Sudeste_25.gif', 'SO': 'DIR-003/Sudoeste_60.gif', 'S': var('38')},
+                  # NO: INTEGRADAS (DIR-003 V02). Histórico: var('40') era pose quase parada; depois espelho provisório do NE
     'corrida': {'L': 'DIR-004/Leste_03.gif', 'NE': 'DIR-004/Nordeste_32.gif', 'NO': 'DIR-004/Noroeste_46.gif', 'O': 'DIR-004/Oeste_19.gif',
                 'SO': 'DIR-004/Sudoeste_21.gif', 'S': 'DIR-004/Sul_44.gif'},   # SE: INTEGRADAS (antes espelho:SO)
     'esquiva': {'NE': 'DIR-005/Nordeste_candidato_20.gif', 'NO': 'DIR-005/Noroeste_06.gif', 'N': 'DIR-005/Norte_candidato_00.gif',
@@ -62,6 +61,13 @@ INTEGRADAS = {
         'NE': {'origem': 'DIR-002/DIR-002_Idle_Nordeste_V01.gif',
                'pasta': 'art-source/characters/fox/integradas/DIR-002_Idle_Nordeste_V01',
                'quadros': 8, 'duracoes_ms': [150] * 8, 'validacao_jogavel': 'pendente'},
+    },
+    'caminhada': {
+        # DIR-003 Caminhada Noroeste V02 — aprovada visualmente em 05/12/2026; substitui o espelho provisório do NE.
+        # Escala 1,99% abaixo do alvo para margem sem recorte (LEIA-ME da pasta).
+        'NO': {'origem': 'DIR-003/DIR-003_Caminhada_Noroeste_V02.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-003_Caminhada_Noroeste_V02',
+               'quadros': 8, 'duracoes_ms': [120] * 8, 'validacao_jogavel': 'pendente'},
     },
     'corrida': {
         # DIR-004 Corrida Sudeste V01 — aprovada visualmente em 05/12/2026; substitui o espelho provisório do SO.

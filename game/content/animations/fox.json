@@ -302,8 +302,8 @@
      "pixels_soltos_removidos": 0
     },
     "NO": {
-     "estado": "espelhado_provisorio",
-     "origem": "DIR-003/Nordeste_51.gif (espelhado)",
+     "estado": "aprovado",
+     "origem": "DIR-003/DIR-003_Caminhada_Noroeste_V02.gif",
      "quadros": 8,
      "duracoes_ms": [
       120,
@@ -318,7 +318,9 @@
      "arquivo_mestre": "mestre/caminhada/caminhada_NO.png",
      "arquivo_jogo": "jogo_64/caminhada/caminhada_NO.png",
      "arquivo_hd": "hd_128/caminhada/caminhada_NO.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "O": {
      "estado": "aprovado",

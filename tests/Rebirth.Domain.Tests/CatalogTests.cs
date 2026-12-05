@@ -84,6 +84,18 @@ public class CatalogTests
     }
 
     [Fact]
+    public void CaminhadaNoroesteV02Integrada()
+    {
+        var c = Real();
+        var r = c.Resolve("caminhada", Direction8.NO);        // DIR-003 Caminhada Noroeste V02
+        Assert.False(r.IsFallback);
+        Assert.Equal(ClipState.Approved, r.Clip.State);      // antes: espelho provisório do NE
+        Assert.Equal(8, r.Clip.FrameCount);
+        Assert.Equal(960, r.Clip.TotalMs);
+        Assert.Equal(ClipState.Variant, c.Families["caminhada"].Clips[Direction8.S].State); // Sul intacta
+    }
+
+    [Fact]
     public void EstadosDoPacoteBatem()
     {
         var c = Real();
