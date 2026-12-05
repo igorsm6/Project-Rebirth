@@ -77,3 +77,5 @@
 - 05/12/2026 — Igor reaprova visualmente DIR-003 Caminhada Sudoeste V05 após correção de alfa e autoriza padronização/publicação para integração por Claude. Novo QA de transparência aplicado; sem aprovação jogável.
 
 - 05/12/2026 — Igor aprova Adendo 005 DIR-R01: Corrida Norte V02 como revisão extraordinária (37 entregas, 36 combinações), pequenas diferenças artesanais aceitáveis, divergências grandes investigar/refazer; alertas automáticos mantidos. V01 preservada até V02 aprovada e integrada. Não autoriza produção individual.
+
+- 05/12/2026 — Igor autorizou DIR-003 Caminhada Nordeste V01 (Adendo 005), candidata produzida; avaliação visual pendente.

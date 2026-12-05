@@ -1,0 +1,50 @@
+[
+  {
+    "quadro": 1,
+    "area": 68692,
+    "pretos": 9022,
+    "sha256_rgba": "b03945d3f9cbd485796512c61b8b56662a36de807dc66ca4ad4019d12f29092b"
+  },
+  {
+    "quadro": 2,
+    "area": 66398,
+    "pretos": 8556,
+    "sha256_rgba": "bda43166c55c17893747f5e517aa030639051c33612d8d424158aa490e5f2667"
+  },
+  {
+    "quadro": 3,
+    "area": 63696,
+    "pretos": 8484,
+    "sha256_rgba": "a98cbef9778a7d4b2c737ba715849eb94fb396477f49f1b77d37202ef6fd399e"
+  },
+  {
+    "quadro": 4,
+    "area": 63919,
+    "pretos": 8497,
+    "sha256_rgba": "67919b1e166032d9b6c4a83fede226a030b65d5209cd0b21963550b7d073d55a"
+  },
+  {
+    "quadro": 5,
+    "area": 67979,
+    "pretos": 8884,
+    "sha256_rgba": "92e32f2f1c6b3f65037ba9dd7840b003a0682d6a247531947dcae31b5551ba8b"
+  },
+  {
+    "quadro": 6,
+    "area": 63357,
+    "pretos": 8477,
+    "sha256_rgba": "445fa41d4df9c5ac967e780c93b56579c66e17bbbebb467ef68e5a6acf7bfdca"
+  },
+  {
+    "quadro": 7,
+    "area": 61877,
+    "pretos": 8506,
+    "sha256_rgba": "dae6ab845062ddf13864432ddd3b02bb0059db12dc04bf3ccfd25f58ff55ad4a"
+  },
+  {
+    "quadro": 8,
+    "area": 63908,
+    "pretos": 8636,
+    "sha256_rgba": "84dc47fc35c1ceb67f0357fdb066e266983f17f32dae0768923680516cca219f"
+  }
+]
