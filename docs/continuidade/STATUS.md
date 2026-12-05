@@ -20,3 +20,6 @@ GDD Master, backup artístico 75 arquivos (62 GIF/13 PNG), 13 referências, inve
 
 ## Atualização DIR-002 — Idle Noroeste V01 (05/12/2026)
 Produção autorizada por Igor e candidato gerado sem espelhamento; aguarda aprovação visual. GIF 8 quadros, 150 ms, loop 1200 ms, ficha e prompt em `art-source/characters/fox/candidatas/DIR-002_Idle_Noroeste_V01/`. Ainda não integrado; 1/28 aprovadas visualmente, 0/28 jogáveis. Próximo passo: avaliação visual Noroeste, preparar integração após aprovação; testar Nordeste no Lab. Não considerar a proposta anterior de início pendente.
+
+## Aprovação visual Idle Noroeste (05/12/2026)
+Igor aprovou V01; 2/28 aprovadas visualmente, 1/28 integrada, 0/28 validadas jogavelmente; 43/48 no catálogo ativo. Folhas mestre, HD e jogo e patch NO publicados na pasta candidata indicada acima. Claude deve integrar apenas NO, testar 44/48 e exportar build. Próxima produção após autorização: corrida Norte (12 quadros); validar NE e NO no Lab.

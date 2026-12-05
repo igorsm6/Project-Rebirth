@@ -1,0 +1,21 @@
+{
+  "estado": "aprovado",
+  "origem": "DIR-002/DIR-002_Idle_Noroeste_V01.gif",
+  "quadros": 8,
+  "duracoes_ms": [
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150
+  ],
+  "arquivo_mestre": "mestre/parado/parado_NO.png",
+  "arquivo_jogo": "jogo_64/parado/parado_NO.png",
+  "arquivo_hd": "hd_128/parado/parado_NO.png",
+  "pixels_soltos_removidos": 0,
+  "integrada": true,
+  "validacao_jogavel": "pendente"
+}
