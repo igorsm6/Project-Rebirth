@@ -176,3 +176,7 @@ Igor autorizou produção. 17/36 produzidas, 16/36 aprovadas visualmente. 8 quad
 
 ## DIR-003 Caminhada Sudeste V02 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.16 (commit ac6d874). Só caminhada.SE mudou. Caminhadas no traço novo: L, NO, O, SE; faltam SO, NE, N, S (Adendos 003/004). Observação para QA-LAB-002: caminhada SE V02 combina com o idle SE; a corrida SE V01 tem focinho mais longo e ângulo mais lateral — conferir na transição caminhada → corrida. Validação jogável pendente (Igor).
+
+
+## Retomada — Caminhada Sudoeste V03 candidata (05/12/2026)
+Igor pediu corrigir exclusivamente a bota do quadro 8 da V02 transparente, sem regenerar a folha. Tentativas de regeneração integral rejeitadas por alteração dos demais quadros. ChatGPT gerou somente a bota isolada (marrom, dois detalhes dourados, ponta orientada sudoeste), montou localmente na região x=1211–1322, y=847–958 da folha RGBA 1536×1024; comparação RGBA comprovou quadros 1–7 idênticos e nenhuma alteração fora dessa região, 8 componentes conectados com alfa≥128. Candidata DIR-003_Caminhada_Sudoeste_V03.png, SHA256 7b49d5ec19bedad1337ca5abc2a9d4a1a4b7af096bcebcd65e07b4dbde9824b5; arquivo preservado privadamente, publicação binária e padronização pendentes. Aguardando aprovação visual de Igor; 17/36 produzidas, 16/36 aprovadas, sem alterar catálogo ativo. Timing alvo 8×110ms (880ms), ainda não testado em movimento. Sem avanço para NE antes de aprovação. QA-LAB-002 e PR-CONT-001 vigentes.
