@@ -30,3 +30,6 @@ Padronizada e aprovada por Igor. Conferir identidade Idle SE / caminhada / corri
 ## Integração técnica da Caminhada Sudeste V02 — Claude, 05/12/2026
 Integrada (CHANGELOG 0.0.16). ![Idle, caminhada V02, caminhada antiga e corrida SE](evidencias/QA-LAB-002_sudeste_quadros_hd.png)
 Observações técnicas (avaliação artística é do Igor): V02 próxima do idle SE em cabeça, pelo, capa e proporção; centro estável e pés sobre a linha. A corrida SE V01 lê-se mais lateral, com focinho mais longo — o contraste passa para caminhada → corrida. Prints no `ci-prints`: transicao_SE_*, caminhada_giro_* e comparativo/caminhada*.png. Validação jogável pendente.
+
+## Caminhada SO V04 — aprovação visual (05/12/2026)
+Igor aprovou V04. 5/8 caminhadas aprovadas no Adendo 004. Folhas padronizadas, um componente por quadro, sem recorte, escala SE V02. Conferir apoios, loop e transições S–SO–O, idle/caminhada/corrida; integrar somente SO. QA aberto.

@@ -184,3 +184,7 @@ Igor pediu corrigir exclusivamente a bota do quadro 8 da V02 transparente, sem r
 
 ## Caminhada Sudoeste V04 candidata (05/12/2026)
 Igor pediu novo refinamento apenas da bota do quadro 8 da V03. ChatGPT gerou bota isolada tomando quadros 1 e 5 como referência, ponta arredondada orientada sudoeste, calcanhar levemente elevado, couro marrom e tiras douradas, sem regenerar personagem ou folha. Montagem localizada; comparação RGBA V03→V04: 7864 pixels diferentes, todos em x1211–1322/y839–952, quadros 1–7 idênticos, 8 componentes alfa≥128. PNG 1536×1024, candidata DIR-003_Caminhada_Sudoeste_V04.png SHA256 402beb3be63f4532739afa2b09943b6a67b06c0f5ddff077ece6a3bfd6c40313, arquivo preservado privadamente; publicação binária, padronização e validação de movimento pendentes. 17/36 produzidas, 16/36 aprovadas. Aguardar aprovação visual de Igor, nenhuma alteração de ativos. PR-CONT-001/QA-LAB-002.
+
+
+## Caminhada Sudoeste V04 aprovada visualmente (05/12/2026)
+Igor aprovou V04. 17/36 produzidas e aprovadas visualmente; 5/8 caminhadas. Candidata padronizada em art-source/characters/fox/candidatas/DIR-003_Caminhada_Sudoeste_V04/; escala 0,6006, 8×110 ms, 880 ms, zero pixels soltos removidos, sem recorte, um componente por quadro em três escalas. Quadros 1–7 da fonte preservados pixel a pixel na revisão localizada. Integração Claude via INTEGRADAS somente caminhada.SO; validação jogável pendente. Próxima NE após autorização. Nenhum ativo do motor alterado.
