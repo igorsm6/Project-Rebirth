@@ -37,3 +37,5 @@
 - 05/12/2026 — Igor autorizou DIR-005 Esquiva Sudeste V01; candidata produzida 16 quadros, 600ms experimental, sem espelho. Aprovação visual pendente.
 
 - 05/12/2026 — Igor rejeitou defeito anatômico quadro 11 da Esquiva SE V01, pediu revisão do quadro 10 da V02 e aprovou visualmente V03. Padronizada para integração, validação jogável pendente.
+
+- 05/12/2026 — Igor autorizou DIR-005 Esquiva Leste V01; candidata produzida com 16 quadros, sem espelho, aguarda aprovação visual.
