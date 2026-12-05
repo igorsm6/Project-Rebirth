@@ -70,7 +70,7 @@ public partial class Smoke : Node
             if (lab == null) { Finish(); return; }
 
             var cat = lab.Catalog;
-            Check(cat.Families.Count == 6 && cat.TotalAvailable == 43, $"catálogo: {cat.Families.Count} famílias, {cat.TotalAvailable}/48 animações");
+            Check(cat.Families.Count == 6 && cat.TotalAvailable == 46, $"catálogo: {cat.Families.Count} famílias, {cat.TotalAvailable}/48 animações");
             int missingTex = 0;
             foreach (var f in cat.Families.Values)
             foreach (var c in f.Clips.Values.Where(c => c.State != ClipState.Missing))
@@ -177,9 +177,17 @@ public partial class Smoke : Node
                 await Wait(0.45);
                 await Shot($"inspecionar_corrida_{d.Code()}");
             }
-            lab.SelectInspect("parado", Direction8.NO);
+            // aprovadas integradas na auditoria: parado NO, corrida N, esquiva S e SO
+            foreach (var (fam, d) in new[] { ("parado", Direction8.NO), ("corrida", Direction8.N), ("esquiva", Direction8.S), ("esquiva", Direction8.SO) })
+            {
+                lab.SelectInspect(fam, d);
+                await Wait(0.45);
+                await Shot($"inspecionar_{fam}_{d.Code()}");
+                Check(!lab.Catalog.Resolve(fam, d).IsFallback, $"{fam} {d.Code()} integrada (sem fallback)");
+            }
+            lab.SelectInspect("ataque_pesado", Direction8.SE);
             await Wait(0.3);
-            await Shot("inspecionar_parado_NO_faltando");
+            await Shot("inspecionar_ataque_pesado_SE_faltando");
             // DIR-005 Esquiva Sudeste V03: quadros 10 e 11 (correções da V02/V03)
             lab.SelectInspect("esquiva", Direction8.SE);
             foreach (var q in new[] { 10, 11, 16 })

@@ -1,0 +1,8 @@
+PROJECT REBIRTH — Backup de recuperação artística
+04/12/2026
+
+75 arquivos recuperados (GIFs e PNGs). Os bytes originais foram preservados. Alguns GIFs estavam nomeados .png; a extensão no ZIP foi corrigida conforme o formato real.
+As pastas DIR agrupam correspondências prováveis por imagem e ordem da conversa. Não constituem certificação de aprovação individual. Nomes originais repetidos em gerações diferentes podem ter sido sobrescritos na montagem disponível; por isso não é possível garantir todas as versões aprovadas. Variantes e arquivos sem identificação segura ficam em Revisao_e_variantes, para não perder material.
+Catálogo visual: os números correspondem ao índice nos nomes do ZIP. Inventário: formato, dimensões, número de quadros, nome original e hash.
+Roadmap: DIR-001 model sheet; DIR-002 idle; DIR-003 caminhada; DIR-004 corrida; DIR-005 esquiva; DIR-006 ataque leve; DIR-007 ataque pesado (Sul, Norte, Leste, Oeste aprovados na conversa). Próximo: DIR-007.05 Sudeste, ainda não produzido.
+Nenhum asset foi redesenhado, nenhum GIF foi reanimado, nenhuma validação Godot realizada.

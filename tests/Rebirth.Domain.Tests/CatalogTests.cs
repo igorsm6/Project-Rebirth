@@ -16,7 +16,7 @@ public class CatalogTests
         var c = Real();
         Assert.Equal(new[] { "parado", "caminhada", "corrida", "esquiva", "ataque_leve", "ataque_pesado" }, c.Families.Keys);
         Assert.Equal(48, c.TotalSlots);
-        Assert.Equal(43, c.TotalAvailable);
+        Assert.Equal(46, c.TotalAvailable);
         Assert.Equal(64, c.BodyGamePx);
     }
 
@@ -48,10 +48,10 @@ public class CatalogTests
     public void DirecaoFaltandoCaiNaVizinhaEAvisa()
     {
         var c = Real();
-        var r = c.Resolve("parado", Direction8.NO);           // parado Noroeste não existe
+        var r = c.Resolve("ataque_pesado", Direction8.SE);    // ataque pesado Sudeste ainda não existe
         Assert.True(r.IsFallback);
-        Assert.Equal(Direction8.NO, r.Requested);
-        Assert.Equal(1, r.Clip.Direction.StepsTo(Direction8.NO)); // usa Norte ou Oeste
+        Assert.Equal(Direction8.SE, r.Requested);
+        Assert.Equal(1, r.Clip.Direction.StepsTo(Direction8.SE)); // usa Sul ou Leste
         var ok = c.Resolve("parado", Direction8.S);
         Assert.False(ok.IsFallback);
         Assert.Equal(ClipState.Approved, ok.Clip.State);
@@ -118,8 +118,6 @@ public class CatalogTests
         Assert.Equal("DIR-005/DIR-005_Esquiva_Sudeste_V03.gif", r.Clip.Source);
         Assert.Equal(16, r.Clip.FrameCount);
         Assert.Equal(600, r.Clip.TotalMs);
-        // o Sudoeste continua espelho provisório do Sudeste antigo
-        Assert.Equal(ClipState.MirroredTemporary, c.Families["esquiva"].Clips[Direction8.SO].State);
     }
 
     [Fact]
@@ -206,11 +204,35 @@ public class CatalogTests
         Assert.Equal(880, r.Clip.TotalMs);
     }
 
+    [Theory]   // aprovadas que estavam fora do jogo, integradas na auditoria de 05/12/2026
+    [InlineData("parado", Direction8.NO, "DIR-002/DIR-002_Idle_Noroeste_V01.gif", 8, 1200)]
+    [InlineData("corrida", Direction8.N, "DIR-004/DIR-004_Corrida_Norte_V01.gif", 12, 720)]
+    [InlineData("esquiva", Direction8.S, "DIR-005/DIR-005_Esquiva_Sul_V01.gif", 16, 600)]
+    [InlineData("esquiva", Direction8.SO, "DIR-005/DIR-005_Esquiva_Sudoeste_V01.gif", 16, 600)]
+    public void AprovadasDaAuditoriaIntegradas(string fam, Direction8 d, string origem, int quadros, int totalMs)
+    {
+        var r = Real().Resolve(fam, d);
+        Assert.False(r.IsFallback);
+        Assert.Equal(ClipState.Approved, r.Clip.State);
+        Assert.Equal(origem, r.Clip.Source);
+        Assert.Equal(quadros, r.Clip.FrameCount);
+        Assert.Equal(totalMs, r.Clip.TotalMs);
+    }
+
+    [Fact]
+    public void FamiliasLocomocaoCompletasNasOitoDirecoes()
+    {
+        var c = Real();
+        foreach (var fam in new[] { "parado", "caminhada", "corrida", "esquiva" })
+            foreach (var d in Direction8Extensions.All())
+                Assert.False(c.Resolve(fam, d).IsFallback, $"{fam} {d}");
+    }
+
     [Fact]
     public void EstadosDoPacoteBatem()
     {
         var c = Real();
-        Assert.Equal(ClipState.MirroredTemporary, c.Families["esquiva"].Clips[Direction8.SO].State);
+        Assert.Equal(ClipState.MirroredTemporary, c.Families["ataque_leve"].Clips[Direction8.SO].State);
         Assert.Equal(ClipState.Variant, c.Families["caminhada"].Clips[Direction8.S].State);
         Assert.Equal(ClipState.Missing, c.Families["ataque_pesado"].Clips[Direction8.SE].State);
     }

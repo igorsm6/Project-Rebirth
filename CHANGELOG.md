@@ -1,5 +1,17 @@
 # Registro de mudanças
 
+## 0.0.17 — Auditoria do repositório: aprovadas pendentes e backup original (05/12/2026)
+- Auditoria completa pedida pelo Igor (3 branches, 78 commits, todos os documentos e artes). Encontradas 4 artes aprovadas que nunca tinham sido integradas; agora no jogo via `INTEGRADAS`, catálogo idêntico aos patches:
+  - **Idle Noroeste V01** (parado.NO, antes faltando), 8 × 150 ms;
+  - **Corrida Norte V01** (corrida.N, antes faltando), 12 × 60 ms;
+  - **Esquiva Sul V01** (esquiva.S, antes faltando), 16 quadros, 600 ms;
+  - **Esquiva Sudoeste V01** (esquiva.SO, antes espelho do Sudeste antigo, preservado em `substituidas/esquiva_SO_espelho_SE_antigo/`), 16 quadros, 600 ms.
+- Catálogo: 46/48 animações. **Parado, caminhada, corrida e esquiva completos nas 8 direções** (sem fallback). Faltam só ataque_pesado SE e SO.
+- Conferência técnica das 4: alfa duro, 1 componente por quadro, sem bordas, sem retângulos opacos (nova checagem de pixels escuros por quadro; os picos da esquiva S/SO são botas e mochila, conferido visualmente).
+- **Backup original no Git:** `art-source/characters/fox/backup_original_2026-12-04/` = `Project_Rebirth_Backup_Sprites.zip` byte a byte (75 arquivos + inventário; SHA256 conferidos), incluindo o **Model Sheet V02** (DIR-001). Reprocessar a partir dessa pasta reproduz exatamente todos os sprites e o catálogo atuais.
+- **Caminhada Noroeste V01** (candidata) trazida da branch `arte/caminhada-noroeste-v01` para a main; a branch pode ser mantida ou apagada sem perda.
+- Testes: 56 (fallback agora verificado no ataque pesado SE; esquiva a 2× com duração de 300 ms; famílias de locomoção completas). Teste da Godot: prints das 4 integradas e do ataque pesado SE faltando.
+
 ## 0.0.16 — DIR-003 Caminhada Sudeste V02 (05/12/2026)
 - Arte: integrada a **caminhada Sudeste V02** (aprovada visualmente pelo Igor, commit ac6d874, Adendo 003), 8 quadros de 110 ms (880 ms), escala da caminhada L V01, via `INTEGRADAS`. Substitui DIR-003/Sudeste_25.gif, preservada em `art-source/characters/fox/substituidas/caminhada_SE_Sudeste25/`. Só caminhada.SE mudou (conferido pixel a pixel); catálogo idêntico ao `catalogo_patch.json`.
 - Conferência técnica (64 px): 1 componente por quadro nas três escalas, alfa duro, sem tocar bordas; base 64–66 (pivô 67); centro horizontal estável (27,9–29,4). Quadros q e q+4 diferem 14–28% dos pixels (pernas 19–28%): há alternância, a confirmar no Lab.

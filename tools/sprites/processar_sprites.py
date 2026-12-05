@@ -64,6 +64,10 @@ INTEGRADAS = {
         'NE': {'origem': 'DIR-002/DIR-002_Idle_Nordeste_V01.gif',
                'pasta': 'art-source/characters/fox/integradas/DIR-002_Idle_Nordeste_V01',
                'quadros': 8, 'duracoes_ms': [150] * 8, 'validacao_jogavel': 'pendente'},
+        # DIR-002 Idle Noroeste V01 — aprovada visualmente em 05/12/2026; integrada na auditoria (antes: faltando)
+        'NO': {'origem': 'DIR-002/DIR-002_Idle_Noroeste_V01.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-002_Idle_Noroeste_V01',
+               'quadros': 8, 'duracoes_ms': [150] * 8, 'validacao_jogavel': 'pendente'},
     },
     'caminhada': {
         # DIR-003 Caminhada Noroeste V02 — aprovada visualmente em 05/12/2026; substitui o espelho provisório do NE.
@@ -119,8 +123,20 @@ INTEGRADAS = {
         'O': {'origem': 'DIR-005/DIR-005_Esquiva_Oeste_V01.gif',
               'pasta': 'art-source/characters/fox/candidatas/DIR-005_Esquiva_Oeste_V01',
               'quadros': 16, 'duracoes_ms': [40, 40, 30, 40] * 4, 'validacao_jogavel': 'pendente'},
+        # DIR-005 Esquiva Sul V01 — aprovada visualmente em 05/12/2026; integrada na auditoria (antes: faltando)
+        'S': {'origem': 'DIR-005/DIR-005_Esquiva_Sul_V01.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-005_Esquiva_Sul_V01',
+              'quadros': 16, 'duracoes_ms': [40, 40, 30, 40] * 4, 'validacao_jogavel': 'pendente'},
+        # DIR-005 Esquiva Sudoeste V01 — aprovada visualmente em 05/12/2026; substitui o espelho do Sudeste antigo
+        'SO': {'origem': 'DIR-005/DIR-005_Esquiva_Sudoeste_V01.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-005_Esquiva_Sudoeste_V01',
+               'quadros': 16, 'duracoes_ms': [40, 40, 30, 40] * 4, 'validacao_jogavel': 'pendente'},
     },
     'corrida': {
+        # DIR-004 Corrida Norte V01 — aprovada visualmente em 05/12/2026; integrada na auditoria (antes: faltando)
+        'N': {'origem': 'DIR-004/DIR-004_Corrida_Norte_V01.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Norte_V01',
+              'quadros': 12, 'duracoes_ms': [60] * 12, 'validacao_jogavel': 'pendente'},
         # DIR-004 Corrida Sudeste V01 — aprovada visualmente em 05/12/2026; substitui o espelho provisório do SO.
         # Escala 3,94% abaixo do alvo para caber no quadro/pivô existentes sem recorte (LEIA-ME da pasta).
         'SE': {'origem': 'DIR-004/DIR-004_Corrida_Sudeste_V01.gif',

@@ -79,10 +79,10 @@ public class LocomotionTests
     public void DirecaoFaltandoUsaVizinhaSemQuebrar()
     {
         var l = New();
-        l.Step(Move(-1, -1), 0.05); // Noroeste: andar existe (variante)
-        l.Step(None, 0.05);          // parado Noroeste não existe
-        Assert.Equal(LocomotionState.Idle, l.State);
-        Assert.Equal(Direction8.NO, l.Facing);
+        l.Step(Move(1, 1), 0.05);   // vira para o Sudeste
+        l.Step(new LocomotionInput(0, 0, false, false, false, true), 0.0); // ataque pesado Sudeste ainda não existe
+        Assert.Equal(LocomotionState.HeavyAttack, l.State);
+        Assert.Equal(Direction8.SE, l.Facing);
         Assert.True(l.Clip.IsFallback);
     }
 
@@ -105,16 +105,17 @@ public class LocomotionTests
     {
         var l = New();
         l.Tuning.DodgeCancelAt = 1.0;                         // sem cancelamento: mede a esquiva inteira
-        // Sudoeste: espelho provisório do GIF antigo do Sudeste (1440 ms), tocado acelerado. As esquivas novas já têm 600 ms.
+        // Todas as esquivas têm 600 ms; com a duração em 300 ms a animação toca a 2×, sem pular quadros.
+        l.Tuning.DodgeDurationMs = 300;
         l.Step(new LocomotionInput(-0.7f, 0.7f, false, true, false, false), 0.0);
         Assert.Equal(LocomotionState.Dodge, l.State);
-        Assert.True(l.Clip.Clip.TotalMs > 1000);                // GIF original é lento
+        Assert.Equal(2.0, l.PlaybackRate, 3);
         var seen = new System.Collections.Generic.HashSet<int>();
         double t = 0;
         while (l.State == LocomotionState.Dodge && t < 5)
         {
             seen.Add(l.CurrentFrame);
-            l.Step(Move(-0.7f, 0.7f), 0.008); t += 0.008;
+            l.Step(Move(-0.7f, 0.7f), 0.004); t += 0.004;
         }
         Assert.InRange(t * 1000, l.Tuning.DodgeDurationMs - 20, l.Tuning.DodgeDurationMs + 20);
         Assert.True(seen.Count >= 15, $"quadros vistos: {seen.Count}");
