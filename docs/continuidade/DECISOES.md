@@ -41,3 +41,5 @@
 - 05/12/2026 — Igor autorizou DIR-005 Esquiva Leste V01; candidata produzida com 16 quadros, sem espelho, aguarda aprovação visual.
 
 - 05/12/2026 — Igor solicitou correção da cauda duplicada no quadro 8 da Esquiva Leste V01; aprovou visualmente V02, padronizada para integração. Validação jogável pendente.
+
+- 05/12/2026 — Igor autorizou Esquiva Nordeste V01, candidata produzida; aprovação visual pendente, atenção quadro 6.

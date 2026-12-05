@@ -107,3 +107,6 @@ Igor detectou cauda duplicada no quadro 8 da V01, corrigida na V02 e aprovada vi
 
 ## DIR-005 Esquiva Leste V02 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.9 (commit 4a8f286). Só esquiva.L mudou; espelho anterior preservado. Mecânica inalterada. Pontos para o Lab: quadro 8 (cauda única), tamanho do perfil vs SE V03, transições SE/L/NE. Validação jogável pendente (Igor); QA-LAB-001/002 abertos.
+
+## Esquiva Nordeste V01 candidata (05/12/2026)
+Igor autorizou produção. 11/31 produzidas, 10/31 aprovadas visualmente. 16 quadros distintos, 600ms experimental, original e GIF em art-source/characters/fox/candidatas/DIR-005_Esquiva_Nordeste_V01/. Revisar possível cauda duplicada quadro 6, orientação 8–10 e contornos. Não integrar antes da aprovação. Próxima Norte após autorização.
