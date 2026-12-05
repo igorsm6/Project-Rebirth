@@ -96,6 +96,19 @@ public class CatalogTests
     }
 
     [Fact]
+    public void CaminhadaLesteV01Integrada()
+    {
+        var c = Real();
+        var r = c.Resolve("caminhada", Direction8.L);         // DIR-003 Caminhada Leste V01 (QA-LAB-002)
+        Assert.False(r.IsFallback);
+        Assert.Equal(ClipState.Approved, r.Clip.State);
+        Assert.Equal("DIR-003/DIR-003_Caminhada_Leste_V01.gif", r.Clip.Source);
+        Assert.Equal(8, r.Clip.FrameCount);
+        Assert.All(r.Clip.FrameDurationsMs, d => Assert.Equal(110, d));
+        Assert.Equal(880, r.Clip.TotalMs);
+    }
+
+    [Fact]
     public void EstadosDoPacoteBatem()
     {
         var c = Real();

@@ -7,3 +7,7 @@ Igor aprovou Adendo 002 (31 direções). Corrigir L/O, preservar Sul, Model Shee
 ## Evidência adicional — quadro comparativo enviado por Igor
 ![Comparativo idle, caminhada e corrida](evidencias/QA-LAB-002_comparativo.webp)
 Quadro evidencia mudança de focinho, olhos, contorno e textura principalmente L/O e também diferenças em diagonais. Não é catálogo atual (NO idle e N corrida ausentes na imagem); usar como evidência histórica. Preservar Sul; outras direções apenas observar, sem ampliar escopo sem aprovação. Comparar o novo L/O com o idle correspondente e Model Sheet V02.
+
+## Integração técnica da Caminhada Leste V01 — Claude, 05/12/2026
+Integrada (CHANGELOG 0.0.7). Quadro comparativo HD, mesma linha de chão: ![Idle, caminhada V01, caminhada antiga e corrida L](evidencias/QA-LAB-002_leste_quadros_hd.png)
+Observações técnicas (avaliação artística é do Igor): caminhada V01 próxima do idle L em focinho longo, contorno fino, mangas brancas e proporção; centro horizontal estável (variação ≈ 1 px em 64 px) e alinhado ao idle; pés no pivô. A corrida L segue no estilo antigo (contorno grosso, focinho curto, cabeça maior), então a mudança de identidade passou para a transição caminhada → corrida. Prints da sequência Idle → Caminhada → Corrida no ramo `ci-prints` (transicao_L_*). Validação jogável pendente.

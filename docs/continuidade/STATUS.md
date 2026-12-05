@@ -77,3 +77,6 @@ Igor autorizou geração conforme QA-LAB-002. 6/31 produzidas, 5/31 aprovadas vi
 
 ## Caminhada Oeste V01 candidata (05/12/2026)
 Igor autorizou geração; 7/31 produzidas e 6/31 aprovadas visualmente. GIF 8 quadros 120ms, loop 960ms; pasta art-source/characters/fox/candidatas/DIR-003_Caminhada_Oeste_V01/. Referências Model Sheet V02, Idle Oeste e movimento antigo; transparência corrigida. Aguarda avaliação visual e integração. Após aprovação, revisar locomoção no Lab (QA-LAB-002) antes de esquiva Sul. Preservar Sul.
+
+## DIR-003 Caminhada Leste V01 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.7 (commit b625fa9); só caminhada.L mudou, Sul intacta. Centro e pés estáveis e alinhados ao idle L. Observação para QA-LAB-002: a corrida L mantém o estilo antigo (contorno grosso, focinho curto), então o contraste agora aparece na passagem caminhada → corrida. Validação jogável pendente (Igor).

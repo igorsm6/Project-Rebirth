@@ -103,6 +103,14 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(0.7f, 0.7f, true, false, false, false), 0.9, "correndo_sudeste", 0.5);
             Check(lab.Loco.Facing == Direction8.SE && lab.Loco.Clip.Clip.State == ClipState.Approved, "corrida Sudeste usa a animação nova (não o espelho)");
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+            // QA-LAB-002: transição Idle Leste -> Caminhada Leste (V01) -> Corrida Leste
+            await Hold(lab, new LocomotionInput(-1, 0, false, false, false, false), 0.2);
+            await Hold(lab, new LocomotionInput(1, 0, false, false, false, false), 0.1);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.6, "transicao_L_1_parado", 0.5);
+            await Hold(lab, new LocomotionInput(1, 0, false, false, false, false), 0.7, "transicao_L_2_caminhada", 0.5);
+            Check(lab.Loco.State == LocomotionState.Walk && lab.Loco.Clip.Clip.Source.Contains("Caminhada_Leste_V01"), "caminhada Leste usa a V01");
+            await Hold(lab, new LocomotionInput(1, 0, true, false, false, false), 0.6, "transicao_L_3_corrida", 0.4);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
             // caminhada Noroeste (DIR-003 V02)
             await Hold(lab, new LocomotionInput(-0.7f, -0.7f, false, false, false, false), 0.8, "andando_noroeste", 0.5);
             Check(lab.Loco.Facing == Direction8.NO && lab.Loco.Clip.Clip.State == ClipState.Approved, "caminhada Noroeste usa a V02 (não o espelho)");
@@ -122,13 +130,13 @@ public partial class Smoke : Node
                 await Wait(0.45);
                 await Shot($"inspecionar_{fam}_SE");
             }
-            foreach (var d in new[] { Direction8.N, Direction8.NE, Direction8.L })
+            foreach (var d in new[] { Direction8.N, Direction8.NE, Direction8.L, Direction8.O })
             {
                 lab.SelectInspect("parado", d);
                 await Wait(0.45);
                 await Shot($"inspecionar_parado_{d.Code()}");
             }
-            foreach (var d in new[] { Direction8.NE, Direction8.NO })
+            foreach (var d in new[] { Direction8.NE, Direction8.NO, Direction8.L })
             {
                 lab.SelectInspect("caminhada", d);
                 await Wait(0.45);

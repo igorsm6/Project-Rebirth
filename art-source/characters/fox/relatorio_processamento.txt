@@ -6,7 +6,6 @@ parado         O   DIR-002/Oeste_27.gif                             quadros= 8 c
 parado         SO  DIR-002/Sudoeste_candidato_61.gif                quadros= 8 corpo= 423px area=84961 escala=0.605 pixels_soltos_removidos=0
 caminhada      S   Revisao_e_variantes/38_a_clean_transparent_background_sprite_sheet_char.gif quadros= 8 corpo= 475px area=95344 escala=0.550 pixels_soltos_removidos=0
 caminhada      SE  DIR-003/Sudeste_25.gif                           quadros= 8 corpo= 409px area=72391 escala=0.631 pixels_soltos_removidos=0
-caminhada      L   DIR-003/Leste_52.gif                             quadros= 8 corpo= 387px area=68882 escala=0.647 pixels_soltos_removidos=0
 caminhada      NE  DIR-003/Nordeste_51.gif                          quadros= 8 corpo= 391px area=69592 escala=0.644 pixels_soltos_removidos=0
 caminhada      N   DIR-003/Norte_47.gif                             quadros= 8 corpo= 405px area=67255 escala=0.655 pixels_soltos_removidos=0
 caminhada      O   DIR-003/Oeste_48.gif                             quadros= 8 corpo= 393px area=70422 escala=0.640 pixels_soltos_removidos=0
@@ -39,5 +38,6 @@ ataque_pesado  NO  Revisao_e_variantes/14_a_clean_5x4_sprite_sheet_image_on_a_tr
 ataque_pesado  O   DIR-007/04_Oeste_72.gif                          quadros=20 corpo= 226px area=28629 escala=1.003 pixels_soltos_removidos=0
 ataque_pesado  NE  espelho de NO (provisório)
 parado         NE  DIR-002/DIR-002_Idle_Nordeste_V01.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
+caminhada      L   DIR-003/DIR-003_Caminhada_Leste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      NO  DIR-003/DIR-003_Caminhada_Noroeste_V02.gif       INTEGRADA (folhas prontas, copiadas sem reprocessar)
 corrida        SE  DIR-004/DIR-004_Corrida_Sudeste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)

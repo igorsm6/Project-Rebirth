@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.7 — DIR-003 Caminhada Leste V01 (05/12/2026)
+- Arte: integrada a **caminhada Leste V01** (aprovada visualmente pelo Igor, QA-LAB-002), 8 quadros de 110 ms (880 ms), via `INTEGRADAS`, a partir do commit b625fa9. Substitui DIR-003/Leste_52.gif, preservada em `art-source/characters/fox/substituidas/caminhada_L_Leste52/`. Caminhada Sul e demais sprites intactos (conferido pixel a pixel); entrada do catálogo idêntica ao `catalogo_L.patch.json`.
+- Script: `INTEGRADAS` aceita `pixels_soltos_removidos` informado na padronização (aqui 1).
+- Medição (jogo 64 px): centro horizontal estável entre quadros (24,9–26,0) e alinhado ao idle L (24,7); pés no pivô. Topo da cabeça a 1–3 px da borda do quadro (sem recorte).
+- Teste da Godot: sequência Idle L → Caminhada L → Corrida L com prints; inspeção da caminhada L e do idle O. Quadro comparativo em `docs/qualidade/evidencias/QA-LAB-002_leste_quadros_hd.png`.
+
 ## 0.0.6 — DIR-003 Caminhada Noroeste V02 (05/12/2026)
 - Arte: integrada a **caminhada Noroeste V02** (aprovada visualmente pelo Igor), 8 quadros de 120 ms (960 ms), no quadro e pivô atuais da caminhada. Substitui o espelho provisório do NE (0.0.4). Validação jogável pendente.
 - Trazida da branch `arte/caminhada-noroeste-v01` (commit eafa22c) **só a pasta** `candidatas/DIR-003_Caminhada_Noroeste_V02/`; documentos da branch não foram mesclados. Entrada do catálogo idêntica ao `catalogo_NO.patch.json`; demais sprites e Sul intactos (conferido pixel a pixel).
