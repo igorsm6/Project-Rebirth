@@ -19,3 +19,6 @@ Igor: visão, aprovações, teste visual/jogável. ChatGPT: design, documentaç�
 
 ## Modelo de ficha
 ID/versão | data | status (proposta, aprovada conceitualmente, produzida, aprovada visualmente, integrada, testada automaticamente, aprovada jogavelmente) | objetivo | fontes/referências | decisões | arquivos | testes | limitações | dependências | próxima ação.
+
+## QA de transparência — reforço 05/12/2026
+Antes de publicar cada candidata padronizada, contar pixels quase pretos opacos por quadro (RGB máximo <10, alfa≥128), investigar discrepâncias, inspecionar original e três escalas em fundos contrastantes claros e coloridos; conectividade sozinha não detecta fundo opaco conectado. Verificar componentes após cada redução, margens e preservação dos quadros não alterados; registrar métricas, evidências e qualquer limpeza. Contagens são sinal de investigação, não limiar universal de aprovação.

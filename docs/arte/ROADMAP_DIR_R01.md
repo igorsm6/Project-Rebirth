@@ -19,7 +19,7 @@ Aprovado 05/12/2026 por Igor. 36 direções únicas; revisões não elevam total
 | 14 | DIR-005 Esquiva | O | 16 | Aprovada V01 |
 | 15 | DIR-005 Esquiva | SO | 16 | Aprovada V01 |
 | 16 | DIR-003 Caminhada | SE | 8 | Aprovada V02 |
-| 17 | DIR-003 Caminhada | SO | 8 | Aprovada V04 |
+| 17 | DIR-003 Caminhada | SO | 8 | Aprovada V05 |
 | 18 | DIR-003 Caminhada | NE | 8 | Pendente |
 | 19 | DIR-003 Caminhada | N | 8 | Pendente |
 | 20 | DIR-003 Caminhada | S | 8 | Pendente |

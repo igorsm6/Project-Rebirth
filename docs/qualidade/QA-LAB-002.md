@@ -33,3 +33,6 @@ Observações técnicas (avaliação artística é do Igor): V02 próxima do idl
 
 ## Caminhada SO V04 — aprovação visual (05/12/2026)
 Igor aprovou V04. 5/8 caminhadas aprovadas no Adendo 004. Folhas padronizadas, um componente por quadro, sem recorte, escala SE V02. Conferir apoios, loop e transições S–SO–O, idle/caminhada/corrida; integrar somente SO. QA aberto.
+
+## Caminhada SO V05 — correção técnica e reaprovação (05/12/2026)
+V04 bloqueada por retângulo opaco conectado. V05 reaprova a arte com alfa corrigido; RGB da fonte e quadros 1–7 preservados. Novo checklist: contagem de pixels RGB máximo <10, alfa≥128, por quadro; inspeção em verde/branco nas três escalas; comparação pixel a pixel dos não alterados; componentes e margens. Evidências QA_transparencia.json e PNGs na pasta candidata V05. Q8 mestre 3844→2356, HD 974→600, jogo 244→149. Um pixel isolado removido pós-redução jogo; sem recorte. Claude deve rever e integrar apenas SO. QA aberto.

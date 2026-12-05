@@ -73,3 +73,5 @@
 - 05/12/2026 — Igor autorizou Caminhada Sudoeste V01, candidata produzida; avaliação visual pendente.
 
 - 05/12/2026 — Igor aprovou visualmente DIR-003 Caminhada Sudoeste V04 e autorizou padronização/publicação para integração por Claude. Sem aprovação jogável; preservar demais ativos.
+
+- 05/12/2026 — Igor reaprova visualmente DIR-003 Caminhada Sudoeste V05 após correção de alfa e autoriza padronização/publicação para integração por Claude. Novo QA de transparência aplicado; sem aprovação jogável.
