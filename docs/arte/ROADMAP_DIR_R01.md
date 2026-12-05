@@ -8,7 +8,7 @@ Aprovado 05/12/2026 por Igor. 31 direções únicas; revisões não elevam total
 | 3 | DIR-004 Corrida | N | 12 | Aprovada |
 | 4 | DIR-004 Corrida | SE | 12 | Aprovada |
 | 5 | DIR-003 Caminhada | NO | 8 | Aprovada V02 |
-| 6 | DIR-003 Caminhada | L | 8 | Pendente |
+| 6 | DIR-003 Caminhada | L | 8 | Candidata V01 |
 | 7 | DIR-003 Caminhada | O | 8 | Pendente |
 | 8 | DIR-005 Esquiva | S | 16 | Pendente |
 | 9 | DIR-005 Esquiva | SE | 16 | Pendente |
@@ -35,4 +35,4 @@ Aprovado 05/12/2026 por Igor. 31 direções únicas; revisões não elevam total
 | 30 | DIR-007 Ataque pesado | O | 20 | Pendente |
 | 31 | DIR-007 Ataque pesado | SO | 20 | Pendente |
 
-Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 5 produzidas, 5 aprovadas visualmente; integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: caminhada L e O individualmente; integrar NO V02 da branch de revisão, preservar Sul e validar transições no Lab. Não espelhar arte final.
+Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 6 produzidas, 5 aprovadas visualmente; integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: avaliar caminhada L V01, depois O individualmente; integrar NO V02 da branch de revisão, preservar Sul e validar transições no Lab. Não espelhar arte final.

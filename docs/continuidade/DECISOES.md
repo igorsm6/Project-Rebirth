@@ -21,3 +21,5 @@
 - 05/12/2026 — DIR-R01 Adendo 002: Igor aprovou regenerar caminhadas Leste e Oeste (8 quadros genuínos cada), preservar Sul, usar Model Sheet V02 obrigatório; total 29→31. Ordem após NO V02 e antes de esquiva. QA-LAB-002 pendente de validação. Não implica aprovação visual da NO V02.
 
 - 05/12/2026 — Igor aprovou visualmente Caminhada NO V02. Padronização concluída em branch de revisão; integração pendente. Comparativo visual recebido para QA-LAB-002, escopo vigente 31 mantido.
+
+- 05/12/2026 — Igor autorizou DIR-003 Caminhada Leste V01; candidato produzido seguindo QA-LAB-002, aprovação visual pendente.

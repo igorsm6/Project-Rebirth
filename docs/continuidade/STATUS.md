@@ -68,3 +68,6 @@ Igor aprovou Leste e Oeste da caminhada (8 quadros cada), total vigente 31: idle
 
 ## DIR-003 Caminhada Noroeste V02 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.6 (só a pasta da branch arte/caminhada-noroeste-v01). Só caminhada.NO mudou; Sul intacta. Ponto de atenção medido: centro horizontal varia ≈ 10 px entre quadros em 64 px (NE ≈ 2 px) e pés ≈ 2 px abaixo do pivô. Validação jogável pendente (Igor).
+
+## Caminhada Leste V01 — candidata (05/12/2026)
+Igor autorizou geração conforme QA-LAB-002. 6/31 produzidas, 5/31 aprovadas visualmente. GIF 8 quadros 110ms, loop 880ms; referência Idle Leste e Model Sheet V02. Pasta art-source/characters/fox/candidatas/DIR-003_Caminhada_Leste_V01/. Aguardar avaliação visual, depois padronizar; próxima Oeste. Não alterar Sul nem ativo.
