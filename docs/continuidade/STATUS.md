@@ -209,3 +209,6 @@ A pedido do Igor, após o limite de conversas do ChatGPT. Resultado: nada regist
 
 ## DIR-003 Caminhada Sudoeste V05 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.18. Caminhadas no traço novo: L, NO, O, SE, SO. Faltam NE, N e S (Adendo 004); Igor notou no teste jogável a diferença da NE e da SO (SO resolvida). Próxima produção (ChatGPT): caminhada NE, aguardando autorização do Igor. Validação jogável pendente; QA-LAB-002 aberto.
+
+## Teste do Igor e alertas de tamanho (Claude, 05/12/2026)
+No teste do .exe, Igor apontou como "muito diferentes do resto": caminhada NE (backup, já no Adendo 004) e **corrida N V01** (integrada na auditoria; área ≈ 21% menor que as outras corridas, corpo e mochila mais finos). Critério dele: pequenas diferenças aceitáveis, grandes refazer. Sugerida ao ChatGPT uma **Corrida Norte V02** — aguarda aprovação do Igor. Comparativo automático agora gera alertas de tamanho (CHANGELOG 0.0.19, `ci-prints/comparativo/alertas.md`); usar antes de aprovar novas direções.

@@ -1,5 +1,9 @@
 # Registro de mudanças
 
+## 0.0.19 — Alertas de tamanho nos comparativos (05/12/2026)
+- Ideia aprovada pelo Igor: pequenas diferenças entre direções são aceitáveis ("parece feito à mão"); as que destoam muito devem ser refeitas. O comparativo automático agora marca com **moldura amarela** a direção que foge da mediana das outras da mesma família: **área média da silhueta > 15%** (todos os quadros, tamanho do jogo; 15% porque vistas de frente têm capa/mochila mais abertas) ou **altura do 1º quadro > 8%**. Lista em `ci-prints/comparativo/alertas.md`.
+- Alertas atuais: corrida N V01 (área −21%), esquiva SE V03 (área +21%), esquiva N V02 (área −19%, altura −9%), esquiva SO V01 (área +16%), ataque leve NO do backup (altura −8%). Só sinalização: nenhum sprite alterado.
+
 ## 0.0.18 — DIR-003 Caminhada Sudoeste V05 (05/12/2026)
 - Arte: integrada a **caminhada Sudoeste V05** (reaprovada pelo Igor; corrige o retângulo preto do quadro 8 que bloqueou a V04 em 5be6f39), 8 quadros de 110 ms (880 ms), via `INTEGRADAS`. Substitui DIR-003/Sudoeste_60.gif, preservada em `art-source/characters/fox/substituidas/caminhada_SO_Sudoeste60/`. Só caminhada.SO mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo idêntico ao `catalogo_patch.json`.
 - Conferência técnica: pixels escuros por quadro sem anomalia (mestre 5433–5677; quadro 8 = 5653), alfa duro, 1 componente por quadro, sem bordas, base 66 em todos os quadros (jogo). Inspeção sobre fundo verde: retângulo ausente.
