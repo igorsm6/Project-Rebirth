@@ -101,3 +101,6 @@ Integrada conforme CHANGELOG 0.0.8 (commit 1766a0a). Só esquiva.SE mudou; SO se
 
 ## Esquiva Leste V01 candidata (05/12/2026)
 Igor autorizou produção. 10/31 produzidas, 9/31 aprovadas visualmente. 16 quadros distintos, 600ms experimental, folha original e GIF em art-source/characters/fox/candidatas/DIR-005_Esquiva_Leste_V01/. Avaliar perfil, transição 7–11 e contornos; padronizar após aprovação. Próxima NE mediante autorização. Não alterar ativos nem gameplay.
+
+## Esquiva Leste V02 aprovada (05/12/2026)
+Igor detectou cauda duplicada no quadro 8 da V01, corrigida na V02 e aprovada visualmente. 10/31 produzidas e aprovadas. Folhas e histórico em art-source/characters/fox/candidatas/DIR-005_Esquiva_Leste_V02/; escala 0,914474, 16 quadros/600ms, zero pixels desconectados, sem recorte mestre. Integração Claude e validação jogável pendentes. Próxima Nordeste após autorização. Nenhum ativo alterado.
