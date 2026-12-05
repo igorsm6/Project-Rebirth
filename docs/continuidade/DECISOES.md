@@ -43,3 +43,5 @@
 - 05/12/2026 — Igor solicitou correção da cauda duplicada no quadro 8 da Esquiva Leste V01; aprovou visualmente V02, padronizada para integração. Validação jogável pendente.
 
 - 05/12/2026 — Igor autorizou Esquiva Nordeste V01, candidata produzida; aprovação visual pendente, atenção quadro 6.
+
+- 05/12/2026 — Igor solicitou revisão de cauda e direção da Esquiva NE V01, pernas esticadas V02, aprovou visualmente V03 com joelhos recolhidos. Padronizada para integração; validação jogável pendente.

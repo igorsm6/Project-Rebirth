@@ -110,3 +110,6 @@ Integrada conforme CHANGELOG 0.0.9 (commit 4a8f286). Só esquiva.L mudou; espelh
 
 ## Esquiva Nordeste V01 candidata (05/12/2026)
 Igor autorizou produção. 11/31 produzidas, 10/31 aprovadas visualmente. 16 quadros distintos, 600ms experimental, original e GIF em art-source/characters/fox/candidatas/DIR-005_Esquiva_Nordeste_V01/. Revisar possível cauda duplicada quadro 6, orientação 8–10 e contornos. Não integrar antes da aprovação. Próxima Norte após autorização.
+
+## Esquiva Nordeste V03 aprovada (05/12/2026)
+Igor solicitou correções de cauda quadro 6, orientação 8–9 e pernas flexionadas 8–9. V03 aprovada visualmente. 11/31 produzidas e aprovadas. Folhas e histórico em art-source/characters/fox/candidatas/DIR-005_Esquiva_Nordeste_V03/; escala 0,914474, 16 quadros/600ms, zero pixels desconectados, sem recorte nas três resoluções. Integração Claude e validação jogável pendentes. Próxima Norte após autorização. Nenhum ativo alterado.
