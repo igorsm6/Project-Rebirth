@@ -39,3 +39,6 @@ V04 bloqueada por retângulo opaco conectado. V05 reaprova a arte com alfa corri
 
 ## Adendo 005 — consistência de proporções (05/12/2026)
 Igor aprovou Corrida Norte V02 após teste jogável e comparativo (área média −21%, 1425 vs 1800 px²). Manter V01 ativa até revisão. Comparar silhueta, mochila, traço, altura, ancoragem e transições com corridas NE/NO; alertas >15% área média ou >8% altura inicial, sempre investigar visualmente. Pequenas diferenças naturais aceitáveis. QA permanece aberto.
+
+## Caminhada NE V01 — aprovação visual (05/12/2026)
+Igor aprova V01; seis caminhadas aprovadas. Área média 1662,375 vs 1733 (−4,08%), altura 65 vs 66 (−1,52%); sem alertas; fundo verde/branco inspecionado, sem recorte, zero pixels soltos. Validar alternância, loop e transições N–NE–L, idle/caminhada/corrida no Lab. Integrar somente NE; QA aberto.

@@ -218,3 +218,6 @@ Igor aprovou oficialmente revisão extraordinária DIR-004 Corrida Norte V02 e c
 
 ## Caminhada Nordeste V01 candidata (05/12/2026)
 Igor autorizou produção individual. Candidata 8 poses distintas, GIF 8×110ms, 880ms; Model Sheet V02/Idle NE/Nordeste_51 como referências. Original, GIF e evidência em art-source/characters/fox/candidatas/DIR-003_Caminhada_Nordeste_V01/. 8 componentes alfa≥128, sem retângulo visível em verde; alternância de membros entre fileiras precisa avaliação. 18/37 produzidas, 17 aprovadas visualmente. Padronização/alertas de proporção no tamanho do jogo e integração pendentes. Não alterar ativos; próxima N somente após aprovação e autorização.
+
+## Caminhada Nordeste V01 aprovada (05/12/2026)
+Igor aprovou visualmente. 18/37 entregas aprovadas (6/8 caminhadas). Padronizada escala 0,64, 8×110ms, 880ms, três escalas sem recortes ou pixels soltos. Área média jogo 1662,375 vs mediana 1733 (−4,08%); altura 65 vs 66 (−1,52%). QA verde/branco e métricas publicados na pasta candidata. Claude integra exclusivamente caminhada.NE; validação jogável pendente. Próxima caminhada N após autorização.
