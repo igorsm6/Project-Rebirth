@@ -237,3 +237,7 @@ Pasta: art-source/characters/fox/candidatas/DIR-003_Caminhada_Norte_V01/
 
 ## DIR-003 Caminhada Norte V01 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.21 (commit b05a803). Caminhadas no traço novo: 7/8 (falta S). Corrida N V01 não alterada (V02 planejada). Observação para o Igor antes da V02: a nova caminhada N tem o mesmo porte da corrida N V01; o contraste que ele viu pode ter vindo em parte da caminhada N antiga. Validação jogável pendente; QA-LAB-002 aberto.
+
+
+## Reteste Corrida Norte V01 — 05/12/2026
+05/12/2026 — Igor testou após a integração da Caminhada Norte V01 e relatou que a Corrida Norte V01 ainda está um pouco diferente. Gravação privada de 22,37s revisada por amostragem: percebe-se alteração de desenho da mochila/capa, textura e largura aparente na transição; sem nova medição de escala no vídeo. Mantém-se a revisão extraordinária V02 do Adendo 005, sem aumento do escopo. Acrescentar Caminhada Norte V01 integrada como referência de identidade e continuidade junto de Model Sheet V02, Idle N e corridas NE/NO. Preservar mecânica, 12 quadros genuínos, sem espelho, comparar transição idle/caminhada/corrida e alertas. V01 permanece ativa; produção V02 após autorização individual, após caminhada S na ordem atual. Não publicar vídeo privado. QA-LAB-002 aberto.

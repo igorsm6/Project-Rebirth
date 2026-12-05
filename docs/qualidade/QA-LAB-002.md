@@ -55,3 +55,7 @@ QA aberto.
 ## Integração técnica da Caminhada Norte V01 — Claude, 05/12/2026
 Integrada (CHANGELOG 0.0.21). ![Idle, caminhada V01, caminhada antiga e corrida N](evidencias/QA-LAB-002_norte_quadros_hd.png)
 Observações técnicas (avaliação artística é do Igor): V01 com pés na linha em todos os quadros, centro estável (< 1 px), pernas alternando, sem alertas. Traço e porte iguais aos da corrida N V01; ambos mais estreitos que o idle N (backup). Prints no `ci-prints`: transicao_N_*, caminhada_giro_N_*. Validação jogável pendente.
+
+
+## Reteste Corrida Norte V01 — 05/12/2026
+05/12/2026 — Igor testou após a integração da Caminhada Norte V01 e relatou que a Corrida Norte V01 ainda está um pouco diferente. Gravação privada de 22,37s revisada por amostragem: percebe-se alteração de desenho da mochila/capa, textura e largura aparente na transição; sem nova medição de escala no vídeo. Mantém-se a revisão extraordinária V02 do Adendo 005, sem aumento do escopo. Acrescentar Caminhada Norte V01 integrada como referência de identidade e continuidade junto de Model Sheet V02, Idle N e corridas NE/NO. Preservar mecânica, 12 quadros genuínos, sem espelho, comparar transição idle/caminhada/corrida e alertas. V01 permanece ativa; produção V02 após autorização individual, após caminhada S na ordem atual. Não publicar vídeo privado. QA-LAB-002 aberto.
