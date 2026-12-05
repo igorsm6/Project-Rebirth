@@ -44,3 +44,6 @@ Igor autorizou produção; 12 quadros de 60ms, 720ms experimental, sem espelho. 
 
 ## DIR-R01 — Adendo 001 (05/12/2026)
 Igor aprovou incluir DIR-003 Caminhada Noroeste genuína (8 quadros, sem espelho, Model Sheet V02). Total vigente 29: idle 2, caminhada 1, corrida 2, esquiva 8, ataque leve 8, ataque pesado 8. 4/29 produzidas, 3/29 aprovadas visualmente; corrida SE V01 aguarda aprovação. Próxima produção após finalizar avaliação e entrega da corrida SE: caminhada NO. Substituir espelho provisório só após aprovação e integração; validar no Lab. O total 28 acima é histórico, não vigente. Não altera catálogo ativo.
+
+## Corrida Sudeste V01 — aprovação visual (05/12/2026)
+4/29 produzidas e aprovadas visualmente. Sudeste padronizada e publicada na pasta candidata, aguardando integração Claude e validação humana. Escala reduzida 3,94% do alvo para manter quadro/pivô. Próxima produção após autorização: DIR-003 Caminhada Noroeste V01, 8 quadros genuínos, sem espelho; depois DIR-005. Não afirmar integração de SE até catálogo ativo confirmar.
