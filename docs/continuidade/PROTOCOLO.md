@@ -1,0 +1,21 @@
+# Protocolo permanente de preservação — PR-CONT-001
+Aprovado pelo diretor criativo em 05/12/2026.
+
+## Fonte oficial e responsabilidades
+Igor: visão, aprovações, teste visual/jogável. ChatGPT: design, documentação, arte candidata, análise técnica e checkpoints. Claude: integração e engenharia, CI e correções; ambos podem trabalhar no repo após consultar o estado atual. A comunicação se dá por documentos, commits e mensagens encaminhadas por Igor; não há canal direto garantido entre assistentes.
+
+## Registro de cada etapa
+- ID, versão, data, fase e responsável; objetivo e escopo.
+- Requisitos e contexto, decisões aprovadas, rejeitadas e alternativas (não confundir sugestões com decisões).
+- Referências com caminho, origem e licença/permita publicação; anexar imagens próprias autorizadas, preservar originais e variantes.
+- Prompt completo quando aplicável, arquivos produzidos, hash/commit, dimensões, quadros, timings, pivôs e formato.
+- Checklist de qualidade, testes executados e evidências, falhas conhecidas, aprovação visual separada da jogável.
+- Próximas tarefas em ordem, bloqueios e dependências.
+- Atualizar GDD/roadmap/changelog quando mudar seu conteúdo; atualizar STATUS e DECISOES sempre que ocorrer decisão.
+- Commits pequenos e descritivos; conferir estado antes de editar e depois de publicar; evitar force push, apagar histórico ou sobrescrever alterações de outro colaborador. Usar PR para mudanças de risco e seguir CI. 
+- Ao fim de sessões importantes registrar um checkpoint legível sem qualquer conversa anterior. Preferir novo chat antes de longas acumulações; não há indicador confiável do limite exato.
+- Git público não é backup privado: guardar documentos de conversa, originais volumosos e materiais com dados pessoais separadamente; não publicar sem autorização específica. Backups locais independentes são recomendados. Artefatos de Actions expiram; preservar releases/arquivos necessários quando autorizados.
+- Se uma fonte estiver ausente, marcar não recuperado; jamais completar lacunas por invenção.
+
+## Modelo de ficha
+ID/versão | data | status (proposta, aprovada conceitualmente, produzida, aprovada visualmente, integrada, testada automaticamente, aprovada jogavelmente) | objetivo | fontes/referências | decisões | arquivos | testes | limitações | dependências | próxima ação.
