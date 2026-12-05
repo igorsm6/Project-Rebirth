@@ -36,7 +36,9 @@ FAMILIES = {
     'parado': {'S': 'DIR-002/Sul_69.gif', 'N': 'DIR-002/Norte_31.gif', 'L': 'DIR-002/Leste_65.gif', 'O': 'DIR-002/Oeste_27.gif',
                'SE': 'DIR-002/Sudeste_68.gif', 'SO': 'DIR-002/Sudoeste_candidato_61.gif'},
     'caminhada': {'L': 'DIR-003/Leste_52.gif', 'NE': 'DIR-003/Nordeste_51.gif', 'N': 'DIR-003/Norte_47.gif', 'O': 'DIR-003/Oeste_48.gif',
-                  'SE': 'DIR-003/Sudeste_25.gif', 'SO': 'DIR-003/Sudoeste_60.gif', 'S': var('38'), 'NO': var('40')},
+                  'SE': 'DIR-003/Sudeste_25.gif', 'SO': 'DIR-003/Sudoeste_60.gif', 'S': var('38'),
+                  # var('40') não é caminhada (pose quase parada, 300 ms/quadro): espelho provisório do NE até a regeneração
+                  'NO': 'espelho:NE'},
     'corrida': {'L': 'DIR-004/Leste_03.gif', 'NE': 'DIR-004/Nordeste_32.gif', 'NO': 'DIR-004/Noroeste_46.gif', 'O': 'DIR-004/Oeste_19.gif',
                 'SO': 'DIR-004/Sudoeste_21.gif', 'S': 'DIR-004/Sul_44.gif', 'SE': 'espelho:SO'},
     'esquiva': {'NE': 'DIR-005/Nordeste_candidato_20.gif', 'NO': 'DIR-005/Noroeste_06.gif', 'N': 'DIR-005/Norte_candidato_00.gif',

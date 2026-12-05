@@ -9,9 +9,9 @@ caminhada      SE  DIR-003/Sudeste_25.gif                           quadros= 8 c
 caminhada      L   DIR-003/Leste_52.gif                             quadros= 8 corpo= 387px area=68882 escala=0.647 pixels_soltos_removidos=0
 caminhada      NE  DIR-003/Nordeste_51.gif                          quadros= 8 corpo= 391px area=69592 escala=0.644 pixels_soltos_removidos=0
 caminhada      N   DIR-003/Norte_47.gif                             quadros= 8 corpo= 405px area=67255 escala=0.655 pixels_soltos_removidos=0
-caminhada      NO  Revisao_e_variantes/40_a_clean_transparent_background_sprite_sheet_illust.gif quadros= 8 corpo= 473px area=91405 escala=0.562 pixels_soltos_removidos=0
 caminhada      O   DIR-003/Oeste_48.gif                             quadros= 8 corpo= 393px area=70422 escala=0.640 pixels_soltos_removidos=0
 caminhada      SO  DIR-003/Sudoeste_60.gif                          quadros= 8 corpo= 407px area=78994 escala=0.604 pixels_soltos_removidos=0
+caminhada      NO  espelho de NE (provisório)
 corrida        S   DIR-004/Sul_44.gif                               quadros=12 corpo= 339px area=47116 escala=0.782 pixels_soltos_removidos=0
 corrida        L   DIR-004/Leste_03.gif                             quadros=12 corpo= 313px area=44634 escala=0.804 pixels_soltos_removidos=0
 corrida        NE  DIR-004/Nordeste_32.gif                          quadros=12 corpo= 329px area=47157 escala=0.782 pixels_soltos_removidos=0

@@ -302,18 +302,18 @@
      "pixels_soltos_removidos": 0
     },
     "NO": {
-     "estado": "variante",
-     "origem": "Revisao_e_variantes/40_a_clean_transparent_background_sprite_sheet_illust.gif",
+     "estado": "espelhado_provisorio",
+     "origem": "DIR-003/Nordeste_51.gif (espelhado)",
      "quadros": 8,
      "duracoes_ms": [
-      300,
-      300,
-      300,
-      300,
-      300,
-      300,
-      300,
-      300
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
      ],
      "arquivo_mestre": "mestre/caminhada/caminhada_NO.png",
      "arquivo_jogo": "jogo_64/caminhada/caminhada_NO.png",

@@ -1,5 +1,10 @@
 # Registro de mudanças
 
+## 0.0.4 — Caminhada Noroeste (05/12/2026)
+- Igor viu a raposa subir em diagonal para a esquerda "sem animação" ao andar (correndo não acontecia). Causa: a caminhada NO usava a variante 40 do backup, que não é uma caminhada (pose quase parada, 300 ms por quadro), então parecia deslizar.
+- Troca provisória: caminhada NO = espelho da caminhada NE (DIR-003/Nordeste_51), 8 quadros de 120 ms, marcada como espelho provisório no Lab (bolsinha troca de lado). Demais sprites idênticos. Folhas antigas preservadas em `art-source/characters/fox/substituidas/caminhada_NO_variante40/`.
+- Pendência de arte: a caminhada NO verdadeira precisa ser gerada (não estava na lista das 28 do DIR-R01).
+
 ## 0.0.3 — Esquiva: investigação QA-LAB-001 (05/12/2026)
 - Causa da esquiva lenta/travada: o estado durava o GIF inteiro (16 quadros, 1280–1600 ms) e travava comando e direção do início ao fim.
 - Esquiva agora com duração configurável, padrão **600 ms**: a animação toca acelerada, com todos os quadros e sem alterar os GIFs. Distância 80 px (antes 72), deslocamento preso ao progresso da animação.

@@ -32,3 +32,6 @@ Igor autorizou produção enquanto Claude investiga QA-LAB-001. GIF 12 quadros 6
 
 ## QA-LAB-001 (esquiva) — 05/12/2026
 Investigação técnica concluída por Claude (ver docs/qualidade/QA-LAB-001.md). Esquiva padrão 600 ms (antes o GIF inteiro, 1,3–1,6 s), 80 px, recuperação a partir de 80%. CI 47484596652 passou e mediu 603 ms/80 px na Godot. Lab com teste A/B nas teclas 1/2/3 (0,50/0,60/0,70 s). Aguardando teste jogável do Igor para fixar a duração.
+
+## Caminhada Noroeste — 05/12/2026
+Teste humano do Igor: andando para NO a raposa deslizava sem animação (correndo, não). A variante 40 do backup não é caminhada. Substituída por espelho provisório da caminhada NE (CHANGELOG 0.0.4); folhas antigas preservadas. **Nova pendência de arte: caminhada NO genuína**, fora da lista das 28 do DIR-R01 — decisão de incluí-la cabe ao Igor.
