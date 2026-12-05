@@ -183,6 +183,18 @@ public class CatalogTests
     }
 
     [Fact]
+    public void CaminhadaOesteV01Integrada()
+    {
+        var c = Real();
+        var r = c.Resolve("caminhada", Direction8.O);         // DIR-003 Caminhada Oeste V01
+        Assert.False(r.IsFallback);
+        Assert.Equal(ClipState.Approved, r.Clip.State);
+        Assert.Equal("DIR-003/DIR-003_Caminhada_Oeste_V01.gif", r.Clip.Source);
+        Assert.Equal(8, r.Clip.FrameCount);
+        Assert.Equal(960, r.Clip.TotalMs);
+    }
+
+    [Fact]
     public void EstadosDoPacoteBatem()
     {
         var c = Real();

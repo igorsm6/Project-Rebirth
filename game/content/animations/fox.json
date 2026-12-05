@@ -326,7 +326,7 @@
     },
     "O": {
      "estado": "aprovado",
-     "origem": "DIR-003/Oeste_48.gif",
+     "origem": "DIR-003/DIR-003_Caminhada_Oeste_V01.gif",
      "quadros": 8,
      "duracoes_ms": [
       120,
@@ -341,7 +341,9 @@
      "arquivo_mestre": "mestre/caminhada/caminhada_O.png",
      "arquivo_jogo": "jogo_64/caminhada/caminhada_O.png",
      "arquivo_hd": "hd_128/caminhada/caminhada_O.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "SO": {
      "estado": "aprovado",

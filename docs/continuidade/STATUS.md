@@ -155,3 +155,9 @@ Igor autorizou produção. 15/33 produzidas, 14/33 aprovadas visualmente. 16 com
 
 ## Esquiva Sudoeste V01 e decisões QA aprovadas (05/12/2026)
 Igor aprovou visualmente SO V01, padronizada em art-source/characters/fox/candidatas/DIR-005_Esquiva_Sudoeste_V01/; 15/33 produzidas e aprovadas, 8/8 esquivas visualmente aprovadas. Integração e validação jogável independentes. Igor quer testar rolagem rente ao chão vs elevada antes de fixar padrão; autorizou integração Sul e caminhada Oeste se pendentes, aprovou comparativos automáticos. Claude deve verificar catálogo, preparar A/B mantendo 600ms/80px/saída 80% e preservar originais, não substituir padrão até decisão. Próxima caminhada SE após autorização. Nenhum ativo alterado por ChatGPT.
+
+## Decisão do Igor: caminhadas no mesmo traço (05/12/2026, registrado por Claude)
+Igor, ao ver `ci-prints/comparativo/caminhada.png`: "quero que as caminhadas fiquem todas no mesmo traço". Situação: L V01, NO V02 e O V01 novas e integradas; SE e SO no Adendo 003 (a produzir); **NE (Nordeste_51), N (Norte_47) e S (variante 38) seguem no estilo antigo e não estão no roadmap**. A S tinha instrução de ficar intacta; pela decisão do Igor ela também deve entrar. Próximo passo (ChatGPT): registrar o adendo em DIR-R01/DECISOES e produzir NE, N e S. Claude não alterou nenhum documento de roadmap.
+
+## DIR-003 Caminhada Oeste V01 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.15. Só caminhada.O mudou; Sul intacta. Ponto para o Lab: centro alterna ≈ 6 px entre pares de quadros. Validação jogável pendente (Igor); QA-LAB-002 aberto.

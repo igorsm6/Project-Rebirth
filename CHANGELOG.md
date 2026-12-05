@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.15 — DIR-003 Caminhada Oeste V01 (05/12/2026)
+- Arte: integrada a **caminhada Oeste V01** (aprovada visualmente pelo Igor), 8 quadros de 120 ms (960 ms), via `INTEGRADAS`. Substitui DIR-003/Oeste_48.gif, preservada em `art-source/characters/fox/substituidas/caminhada_O_Oeste48/`. Só caminhada.O mudou (conferido pixel a pixel); Sul intacta; catálogo idêntico ao `catalogo_O.patch.json`.
+- Conferência técnica (64 px): 1 componente por quadro nas três escalas, alfa duro, sem tocar bordas; pés no pivô (67–68). Centro horizontal alterna entre ≈ 26,5 e ≈ 32 a cada par de quadros (≈ 6 px; caminhada L V01 varia ≈ 1 px) — conferir balanço no Lab.
+- Teste da Godot: sequência parado O → caminhada O → corrida O com prints; inspeção da caminhada O.
+- Decisão do Igor (05/12/2026, via chat com Claude): **todas as caminhadas no mesmo traço**. Situação: L, NO e O novas; SE e SO no Adendo 003; **NE, N e S ainda no estilo antigo e fora do roadmap** — a incluir pelo ChatGPT (S, antes "preservar intacta", entra pela decisão do Igor).
+
 ## 0.0.14 — Comparativos automáticos das 8 direções (05/12/2026)
 - Proposta combinada com o ChatGPT: todo build gera `comparativo/<família>.png` (1º quadro das 8 direções em HD 1:1, linha de chão comum, estado, versão/origem, quadros × duração, altura e área no tamanho do jogo, pivô dos pés) e `comparativo/<família>_quadros.png` (todos os quadros por direção) no ramo `ci-prints`.
 - Script `tools/sprites/comparativo_direcoes.py`, só leitura: não altera sprites nem catálogo. Roda também localmente: `python3 tools/sprites/comparativo_direcoes.py SAIDA`.
