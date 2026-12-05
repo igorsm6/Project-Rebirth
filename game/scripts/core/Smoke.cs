@@ -111,7 +111,8 @@ public partial class Smoke : Node
             Check(lab.Loco.State == LocomotionState.Walk && lab.Loco.Clip.Clip.Source.Contains("Caminhada_Leste_V01"), "caminhada Leste usa a V01");
             await Hold(lab, new LocomotionInput(1, 0, true, false, false, false), 0.6, "transicao_L_3_corrida", 0.4);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
-            // esquiva Sudeste V03 em jogo: Sul -> Sudeste -> Leste
+            // esquiva Sudeste V03 em jogo: Sul -> Sudeste -> Leste (começa longe das bordas do campo)
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.3f, Ground.Height * 0.3f));
             foreach (var (x, y, nome) in new[] { (0f, 1f, "sul"), (0.7f, 0.7f, "sudeste"), (1f, 0f, "leste") })
             {
                 await Hold(lab, new LocomotionInput(x, y, false, false, false, false), 0.15);

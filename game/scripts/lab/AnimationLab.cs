@@ -19,6 +19,8 @@ public partial class AnimationLab : Node2D
     public Locomotion Loco { get; private set; } = null!;
     public LabMode Mode { get; private set; } = LabMode.Play;
     public Vector2 FoxPosition => _fox.Position;
+    /// <summary>Teste automático: recoloca a raposa num ponto do campo.</summary>
+    public void PlaceFox(Vector2 p) => _fox.Position = p;
 
     private Ground _ground = null!;
     private Node2D _foxRoot = null!;
