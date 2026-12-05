@@ -50,3 +50,6 @@ Igor aprovou incluir DIR-003 Caminhada Noroeste genuína (8 quadros, sem espelho
 
 ## DIR-004 Corrida Sudeste V01 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.5 a partir do commit c265746; espelho provisório substituído e preservado em `substituidas/`. Só corrida.SE mudou (conferido pixel a pixel). Validação jogável pendente (Igor): escala ≈ 7% menor em área, distinção L × SE, pernas/braços, transições.
+
+## Caminhada Noroeste V01 — candidata (05/12/2026)
+5/29 produzidas e 4/29 aprovadas visualmente. Igor autorizou geração genuína; GIF 8 quadros 120ms, 960ms loop. Ficha e candidato em art-source/characters/fox/candidatas/DIR-003_Caminhada_Noroeste_V01/. Avaliar orientação da cabeça (possível focinho duplicado), fluidez e peso antes de integrar; espelho ativo não alterado. Igor mencionou nova ideia a discutir após produção, conteúdo ainda não informado.

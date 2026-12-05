@@ -17,3 +17,5 @@
 - 05/12/2026 — DIR-R01 Adendo 001: Igor aprovou acrescentar DIR-003 Caminhada Noroeste (8 quadros genuínos), corrigindo total de 28 para 29. Ordem: após corrida SE, antes de esquivas. Motivação: variante 40 não era caminhada; catálogo ativo usa espelho NE. Não autoriza produção ainda nem validação definitiva.
 
 - 05/12/2026 — Igor aprovou visualmente Corrida Sudeste V01; folhas padronizadas e entregues para integração, sem substituir ativo. Próxima produção proposta Caminhada Noroeste.
+
+- 05/12/2026 — Igor autorizou produção DIR-003 Caminhada Noroeste V01 conforme Adendo 001. Candidato preservado, aprovação visual pendente.
