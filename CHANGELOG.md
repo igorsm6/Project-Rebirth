@@ -1,5 +1,12 @@
 # Registro de mudanças
 
+## 0.0.5 — DIR-004 Corrida Sudeste V01 (05/12/2026)
+- Arte: integrada a **corrida Sudeste** (DIR-004 V01, aprovada visualmente pelo Igor), 12 quadros de 60 ms (loop experimental de 720 ms), no quadro e pivô atuais da corrida (mestre 280×296, jogo 70×74, HD 140×148). Substitui o espelho provisório do Sudoeste. Validação jogável pendente.
+- Escala 3,94% abaixo do alvo (definida pelo ChatGPT para não recortar); no jogo, área da silhueta ≈ 7% menor que as outras corridas — conferir no Lab.
+- Integração pelo bloco `INTEGRADAS` do script, lendo direto de `art-source/characters/fox/candidatas/DIR-004_Corrida_Sudeste_V01/`; entrada do catálogo idêntica ao `catalogo_SE.patch.json`. Demais sprites e quadro da família idênticos (conferido pixel a pixel).
+- Espelho antigo preservado em `art-source/characters/fox/substituidas/corrida_SE_espelho_SO/`.
+- Testes: corrida SE aprovada, 12 × 60 ms; teste da Godot corre para Sudeste e tira prints da corrida L, SE e S.
+
 ## 0.0.4 — Caminhada Noroeste (05/12/2026)
 - Igor viu a raposa subir em diagonal para a esquerda "sem animação" ao andar (correndo não acontecia). Causa: a caminhada NO usava a variante 40 do backup, que não é uma caminhada (pose quase parada, 300 ms por quadro), então parecia deslizar.
 - Troca provisória: caminhada NO = espelho da caminhada NE (DIR-003/Nordeste_51), 8 quadros de 120 ms, marcada como espelho provisório no Lab (bolsinha troca de lado). Demais sprites idênticos. Folhas antigas preservadas em `art-source/characters/fox/substituidas/caminhada_NO_variante40/`.

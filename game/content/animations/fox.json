@@ -410,27 +410,29 @@
      "pixels_soltos_removidos": 0
     },
     "SE": {
-     "estado": "espelhado_provisorio",
-     "origem": "DIR-004/Sudoeste_21.gif (espelhado)",
+     "estado": "aprovado",
+     "origem": "DIR-004/DIR-004_Corrida_Sudeste_V01.gif",
      "quadros": 12,
      "duracoes_ms": [
-      80,
-      80,
-      80,
-      80,
-      80,
-      80,
-      80,
-      80,
-      80,
-      80,
-      80,
-      80
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
      ],
      "arquivo_mestre": "mestre/corrida/corrida_SE.png",
      "arquivo_jogo": "jogo_64/corrida/corrida_SE.png",
      "arquivo_hd": "hd_128/corrida/corrida_SE.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "L": {
      "estado": "aprovado",

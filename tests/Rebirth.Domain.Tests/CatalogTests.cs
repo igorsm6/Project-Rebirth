@@ -72,6 +72,18 @@ public class CatalogTests
     }
 
     [Fact]
+    public void CorridaSudesteIntegradaSubstituiOEspelho()
+    {
+        var c = Real();
+        var r = c.Resolve("corrida", Direction8.SE);          // DIR-004 Corrida Sudeste V01
+        Assert.False(r.IsFallback);
+        Assert.Equal(ClipState.Approved, r.Clip.State);      // antes: espelho provisório do SO
+        Assert.Equal(12, r.Clip.FrameCount);
+        Assert.All(r.Clip.FrameDurationsMs, d => Assert.Equal(60, d));
+        Assert.Equal(720, r.Clip.TotalMs);
+    }
+
+    [Fact]
     public void EstadosDoPacoteBatem()
     {
         var c = Real();

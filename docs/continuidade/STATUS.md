@@ -47,3 +47,6 @@ Igor aprovou incluir DIR-003 Caminhada Noroeste genuína (8 quadros, sem espelho
 
 ## Corrida Sudeste V01 — aprovação visual (05/12/2026)
 4/29 produzidas e aprovadas visualmente. Sudeste padronizada e publicada na pasta candidata, aguardando integração Claude e validação humana. Escala reduzida 3,94% do alvo para manter quadro/pivô. Próxima produção após autorização: DIR-003 Caminhada Noroeste V01, 8 quadros genuínos, sem espelho; depois DIR-005. Não afirmar integração de SE até catálogo ativo confirmar.
+
+## DIR-004 Corrida Sudeste V01 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.5 a partir do commit c265746; espelho provisório substituído e preservado em `substituidas/`. Só corrida.SE mudou (conferido pixel a pixel). Validação jogável pendente (Igor): escala ≈ 7% menor em área, distinção L × SE, pernas/braços, transições.

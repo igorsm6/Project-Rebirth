@@ -18,7 +18,6 @@ corrida        NE  DIR-004/Nordeste_32.gif                          quadros=12 c
 corrida        NO  DIR-004/Noroeste_46.gif                          quadros=12 corpo= 328px area=49957 escala=0.760 pixels_soltos_removidos=0
 corrida        O   DIR-004/Oeste_19.gif                             quadros=12 corpo= 319px area=48678 escala=0.769 pixels_soltos_removidos=0
 corrida        SO  DIR-004/Sudoeste_21.gif                          quadros=12 corpo= 313px area=51947 escala=0.745 pixels_soltos_removidos=0
-corrida        SE  espelho de SO (provisório)
 esquiva        SE  DIR-005/Sudeste_V02_71.gif                       quadros=16 corpo= 285px area=36923 escala=0.883 pixels_soltos_removidos=0
 esquiva        NE  DIR-005/Nordeste_candidato_20.gif                quadros=16 corpo= 289px area=32270 escala=0.945 pixels_soltos_removidos=0
 esquiva        N   DIR-005/Norte_candidato_00.gif                   quadros=16 corpo= 292px area=34793 escala=0.910 pixels_soltos_removidos=0
@@ -41,3 +40,4 @@ ataque_pesado  NO  Revisao_e_variantes/14_a_clean_5x4_sprite_sheet_image_on_a_tr
 ataque_pesado  O   DIR-007/04_Oeste_72.gif                          quadros=20 corpo= 226px area=28629 escala=1.003 pixels_soltos_removidos=0
 ataque_pesado  NE  espelho de NO (provisório)
 parado         NE  DIR-002/DIR-002_Idle_Nordeste_V01.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
+corrida        SE  DIR-004/DIR-004_Corrida_Sudeste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)

@@ -99,6 +99,10 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, true), 1.6, "ataque_pesado_leste", 0.9);
             Check(_seen.Contains(LocomotionState.HeavyAttack), "ataque pesado executado");
             Check(lab.Loco.State == LocomotionState.Idle, "voltou a ficar parado depois do ataque");
+            // corrida Sudeste (DIR-004 V01) -> parado
+            await Hold(lab, new LocomotionInput(0.7f, 0.7f, true, false, false, false), 0.9, "correndo_sudeste", 0.5);
+            Check(lab.Loco.Facing == Direction8.SE && lab.Loco.Clip.Clip.State == ClipState.Approved, "corrida Sudeste usa a animação nova (não o espelho)");
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
             // caminhada Nordeste -> parado Nordeste (DIR-002 Idle Nordeste V01)
             await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.8, "andando_nordeste", 0.5);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.6, "parado_nordeste", 0.5);
@@ -119,6 +123,12 @@ public partial class Smoke : Node
                 lab.SelectInspect("parado", d);
                 await Wait(0.45);
                 await Shot($"inspecionar_parado_{d.Code()}");
+            }
+            foreach (var d in new[] { Direction8.L, Direction8.SE, Direction8.S })
+            {
+                lab.SelectInspect("corrida", d);
+                await Wait(0.45);
+                await Shot($"inspecionar_corrida_{d.Code()}");
             }
             lab.SelectInspect("parado", Direction8.NO);
             await Wait(0.3);
