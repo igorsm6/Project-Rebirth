@@ -57,3 +57,5 @@
 - 05/12/2026 — Igor aprovou Adendo 003 DIR-R01 (31→33, caminhada SE/SO), preservar demais direções; aprovou visualmente Esquiva NO V05, padronizada para integração. Validação jogável pendente.
 
 - 05/12/2026 — Igor autorizou Esquiva Oeste V01, candidata produzida; aprovação visual e correção de separação pendentes.
+
+- 05/12/2026 — Igor aprovou Esquiva Oeste V01 e autorizou corrigir separação; padronizada para integração. Validação jogável pendente.

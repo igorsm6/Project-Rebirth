@@ -140,3 +140,6 @@ Integrada conforme CHANGELOG 0.0.12 (commit 9a33763). Só esquiva.NO mudou; ante
 
 ## Esquiva Oeste V01 candidata (05/12/2026)
 Igor autorizou produção. 14/33 produzidas, 13/33 aprovadas visualmente. 16 quadros distintos, GIF 600ms, original em art-source/characters/fox/candidatas/DIR-005_Esquiva_Oeste_V01/. Grade uniforme toca limites nos quadros 6,14,15,16; revisar separação de poses antes de padronizar. Conferir anatomia e orientação 8–9. Não integrar antes de aprovação. Próxima SO.
+
+## Esquiva Oeste V01 aprovada (05/12/2026)
+Igor aprovou visualmente. Separação corrigida por 16 componentes conectados da folha original, sem recorte nas três resoluções. 14/33 produzidas e aprovadas. Escala 0,914474, 16 quadros/600ms, pés inicial/final 70/70 jogo. Integração Claude e validação jogável pendentes. Próxima SO após autorização. Nenhum ativo alterado.

@@ -1,0 +1,29 @@
+{
+  "estado": "aprovado",
+  "origem": "DIR-005/DIR-005_Esquiva_Oeste_V01.gif",
+  "quadros": 16,
+  "duracoes_ms": [
+    40,
+    40,
+    30,
+    40,
+    40,
+    40,
+    30,
+    40,
+    40,
+    40,
+    30,
+    40,
+    40,
+    40,
+    30,
+    40
+  ],
+  "arquivo_mestre": "mestre/esquiva/esquiva_O.png",
+  "arquivo_jogo": "jogo_64/esquiva/esquiva_O.png",
+  "arquivo_hd": "hd_128/esquiva/esquiva_O.png",
+  "pixels_soltos_removidos": 0,
+  "integrada": true,
+  "validacao_jogavel": "pendente"
+}
