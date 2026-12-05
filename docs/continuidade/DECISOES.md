@@ -59,3 +59,5 @@
 - 05/12/2026 — Igor autorizou Esquiva Oeste V01, candidata produzida; aprovação visual e correção de separação pendentes.
 
 - 05/12/2026 — Igor aprovou Esquiva Oeste V01 e autorizou corrigir separação; padronizada para integração. Validação jogável pendente.
+
+- 05/12/2026 — Igor autorizou Esquiva SO V01, candidata produzida. Feedback Claude sobre altura, escala N, fluidez NO e comparativos CI registrado; padrão de contato com chão ainda não aprovado.

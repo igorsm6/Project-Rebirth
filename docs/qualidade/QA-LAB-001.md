@@ -23,3 +23,6 @@ Próximo passo: Igor testa 1/2/3 e escolhe a duração; registrar a decisão em 
 
 ## Retorno de Claude (relato encaminhado por Igor, 05/12/2026)
 Causa relatada: bloqueio durante GIF 1,3–1,6s, distância 72px. Implementação relatada: 0,60s padrão, opções 0,50/0,60/0,70s, 16 quadros, avanço 80px com aceleração inicial e desaceleração, retorno de movimento a partir de 80%, ataque em buffer executado conforme transição. Medição relatada 603ms/80px e 39 testes passaram. Aguardar verificação humana de Igor; não encerrar QA. Não afirmar validação Windows do novo build.
+
+## Feedback Claude — consistência da esquiva (05/12/2026)
+SE/L/NE/N/NO elevam 8–13px em jogo nos quadros 8–12 segundo Claude; Oeste rente ao chão. N V02 59px vs NE/NO 63–65px; NO V05 8–9 semelhantes. Proposta usar Oeste como referência de contato com chão, sem alterações até aprovação do Igor; distinguir pivô/alinhamento de salto real. CI comparativo 8 direções implementado por Claude (f87c1f9); verificar execução. Sul e caminhada Oeste aguardavam aviso de integração segundo Claude; verificar estado atual. QA aberto.

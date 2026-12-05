@@ -149,3 +149,6 @@ Integrada conforme CHANGELOG 0.0.13 (commit 6c2d36c). Só esquiva.O mudou; anter
 
 ## Comparativos automáticos (Claude, 05/12/2026)
 Cada build publica em `ci-prints/comparativo/` os quadros das 8 direções por família (CHANGELOG 0.0.14), para o ChatGPT e o Igor conferirem escala, estilo e contato com o chão antes das aprovações. Decisão pendente com o Igor: adotar a Esquiva Oeste V01 como referência de contato com o chão (recomendação artística do ChatGPT); nenhuma animação aprovada foi alterada.
+
+## Esquiva Sudoeste V01 candidata e feedback Claude (05/12/2026)
+Igor autorizou produção. 15/33 produzidas, 14/33 aprovadas visualmente. 16 componentes separados, GIF 600ms, original em art-source/characters/fox/candidatas/DIR-005_Esquiva_Sudoeste_V01/. Referência Oeste para contato com chão, padrão definitivo pendente. Claude relatou esquivas SE/L/NE/N/NO elevados 8–13px nos quadros 8–12, N V02 menor (59px vs 63–65), NO V05 poses 8–9 semelhantes. Comparativos automáticos 8 direções no ci-prints implementados por Claude (f87c1f9), execução não verificada. Sul e caminhada O aguardavam integração segundo mensagem, verificar catálogo atual. Não alterar ativos antes de aprovação. Próxima caminhada SE.
