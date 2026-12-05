@@ -146,3 +146,6 @@ Igor aprovou visualmente. Separação corrigida por 16 componentes conectados da
 
 ## DIR-005 Esquiva Oeste V01 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.13 (commit 6c2d36c). Só esquiva.O mudou; anterior preservada. Mecânica inalterada. Pontos para o Lab: fluidez 8–9, salto de ≈ 4 px no centro nos quadros 10–11, rolagem rente ao chão (as outras esquivas novas sobem), transições NO/O/SO (SO ainda é espelho do Sudeste antigo). Validação jogável pendente (Igor); QA-LAB-001/002 abertos.
+
+## Comparativos automáticos (Claude, 05/12/2026)
+Cada build publica em `ci-prints/comparativo/` os quadros das 8 direções por família (CHANGELOG 0.0.14), para o ChatGPT e o Igor conferirem escala, estilo e contato com o chão antes das aprovações. Decisão pendente com o Igor: adotar a Esquiva Oeste V01 como referência de contato com o chão (recomendação artística do ChatGPT); nenhuma animação aprovada foi alterada.

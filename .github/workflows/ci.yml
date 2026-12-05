@@ -54,6 +54,13 @@ jobs:
           cat ../ci-prints/resumo.txt
           echo "SMOKE_CODE=$code" >> $GITHUB_ENV
 
+      # Quadros comparativos de consistência (8 direções por família, chão comum, versão, escala e pivô)
+      - name: Comparativos das 8 direções
+        if: always()
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow numpy || python3 -m pip install --quiet pillow numpy
+          python3 tools/sprites/comparativo_direcoes.py ci-prints
+
       - name: Publicar prints no ramo ci-prints
         if: always()
         run: |

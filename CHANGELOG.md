@@ -1,5 +1,9 @@
 # Registro de mudanças
 
+## 0.0.14 — Comparativos automáticos das 8 direções (05/12/2026)
+- Proposta combinada com o ChatGPT: todo build gera `comparativo/<família>.png` (1º quadro das 8 direções em HD 1:1, linha de chão comum, estado, versão/origem, quadros × duração, altura e área no tamanho do jogo, pivô dos pés) e `comparativo/<família>_quadros.png` (todos os quadros por direção) no ramo `ci-prints`.
+- Script `tools/sprites/comparativo_direcoes.py`, só leitura: não altera sprites nem catálogo. Roda também localmente: `python3 tools/sprites/comparativo_direcoes.py SAIDA`.
+
 ## 0.0.13 — DIR-005 Esquiva Oeste V01 (05/12/2026)
 - Arte: integrada a **esquiva Oeste V01** (aprovada visualmente pelo Igor, commit 6c2d36c), 16 quadros genuínos, [40, 40, 30, 40] × 4 = 600 ms, escala das demais esquivas novas, via `INTEGRADAS`. Substitui DIR-005/Oeste_62.gif (1600 ms), preservada em `art-source/characters/fox/substituidas/esquiva_O_Oeste_62/`. Esquivas agora: SE, L, NE, N, NO e O novas; SO espelho provisório do Sudeste antigo; S falta.
 - Só esquiva.O mudou (conferido pixel a pixel); quadro da família intacto; catálogo idêntico ao `catalogo_patch.json`. Mecânica inalterada (600 ms, 80 px, saída a 80%).
