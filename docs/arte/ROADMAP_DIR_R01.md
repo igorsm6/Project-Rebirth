@@ -16,7 +16,7 @@ Aprovado 05/12/2026 por Igor. 33 direções únicas; revisões não elevam total
 | 11 | DIR-005 Esquiva | NE | 16 | Aprovada V03 |
 | 12 | DIR-005 Esquiva | N | 16 | Aprovada V02 |
 | 13 | DIR-005 Esquiva | NO | 16 | Aprovada V05 |
-| 14 | DIR-005 Esquiva | O | 16 | Pendente |
+| 14 | DIR-005 Esquiva | O | 16 | Candidata V01 |
 | 15 | DIR-005 Esquiva | SO | 16 | Pendente |
 | 16 | DIR-003 Caminhada | SE | 8 | Pendente |
 | 17 | DIR-003 Caminhada | SO | 8 | Pendente |
@@ -37,4 +37,4 @@ Aprovado 05/12/2026 por Igor. 33 direções únicas; revisões não elevam total
 | 32 | DIR-007 Ataque pesado | O | 20 | Pendente |
 | 33 | DIR-007 Ataque pesado | SO | 20 | Pendente |
 
-Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 13 produzidas, 13 aprovadas visualmente; integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: Esquiva Oeste após autorização; depois SO e caminhadas SE/SO antes dos ataques; revisão de locomoção no Lab em paralelo; integrar NO V02 da branch de revisão, preservar Sul e validar transições no Lab. Não espelhar arte final.
+Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 14 produzidas, 13 aprovadas visualmente; integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: avaliar Esquiva Oeste V01; depois SO e caminhadas SE/SO antes dos ataques; revisão de locomoção no Lab em paralelo; integrar NO V02 da branch de revisão, preservar Sul e validar transições no Lab. Não espelhar arte final.

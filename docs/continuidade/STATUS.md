@@ -137,3 +137,6 @@ Igor aprovou ampliar DIR-R01 de 31 para 33 direções, somente caminhadas SE/SO,
 
 ## DIR-005 Esquiva Noroeste V05 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.12 (commit 9a33763). Só esquiva.NO mudou; anterior preservada; caminhadas intactas (Adendo 003 aguarda produção). Mecânica inalterada. Pontos para o Lab: fluidez 8–9, cauda acompanhando o quadril, centro ≈ 3 px entre primeira e última pose, quadros 8–12 acima do chão, transições N/NO/O. Validação jogável pendente (Igor); QA-LAB-001/002 abertos.
+
+## Esquiva Oeste V01 candidata (05/12/2026)
+Igor autorizou produção. 14/33 produzidas, 13/33 aprovadas visualmente. 16 quadros distintos, GIF 600ms, original em art-source/characters/fox/candidatas/DIR-005_Esquiva_Oeste_V01/. Grade uniforme toca limites nos quadros 6,14,15,16; revisar separação de poses antes de padronizar. Conferir anatomia e orientação 8–9. Não integrar antes de aprovação. Próxima SO.
