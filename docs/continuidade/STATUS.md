@@ -1,0 +1,18 @@
+# Checkpoint oficial — 05/12/2026
+## Comece aqui ao abrir novo chat
+Leia AGENTS.md, PROTOCOLO.md, DECISOES.md, docs/GDD_Master.md, README.md, CHANGELOG.md, docs/arte/PROMPTS_REGENERACAO.md e consulte o head atual. Este checkpoint não substitui nem reescreve o GDD histórico.
+
+## Identidade
+Project Rebirth: fantasia medieval em pixel art, animais antropomórficos, simulação de vida/agricultura + Action RPG; mundo Aetheryn, Primeiro Eco, Vael, Ressonância, Legado Vivo, Fios do Destino, cinco protagonistas planejados, 35 módulos conceituais. PC primeiro, Godot .NET/C#, offline. P01–P20 aprovadas conceitualmente, marca final pendente. Vertical slice Ecos de um Novo Começo. Excelência antes de quantidade.
+
+## Engenharia
+D00 auditoria histórica não certificada como completa; D00.04 auditoria de testes era a próxima etapa histórica. Repositório antigo capsula-monstrinhos preservado. D01 mínimo + D02 Animation Lab funcional, não fundação completa. D03–D13 permanecem roadmap do GDD. CI inicial 47411650978 passou. Head observado 31bedbc0603c1ebd9ff5aff03765f1a563002cc5 corrige exportação sem C# (Rebirth.Game.sln e checagem data_*); verificar execução mais recente antes de afirmar resultado. O CHANGELOG registra integração NE, teste de catálogo 43/48, demais sprites preservados e teste de transições. Validação jogável humana ainda pendente.
+
+## Arte
+DIR-001 V02 referência obrigatória: raposa robusta, focinho branco saliente, nariz preto triangular, olhos castanhos, sem topete grande, capa cinza dourada, mochila, camisa branca, tiras, broche, luvas, botas, bolsinha esquerda anatômica, uma cauda. Sem espelhos finais. A direção deve permanecer fixa, oito poses genuínas para idle, fundo transparente, pés ancorados. 
+DIR-R01: 28 regenerações no plano revisto. 1/28 aprovada visualmente e integrada (Idle NE V01); 0/28 aprovadas jogavelmente. Faltam Idle NO, corrida N e SE, todas as 8 esquivas, 8 ataques leves e 8 pesados (27 restantes). Total de 43/48 disponíveis para protótipo, não arte final.
+DIR-002 Idle NE V01: aprovada visualmente por Igor em 05/12; 8 quadros 150ms, loop 1200ms; mestre 192x280 por quadro, jogo 48x70, HD 96x140. GIF e folhas em art-source/characters/fox/integradas/DIR-002_Idle_Nordeste_V01/ conforme CHANGELOG. Imagem original gerada a partir do Model Sheet V02, oito poses 4x2, traseira três quartos olhando para direita; respiração/cauda/orelhas suaves, sem arma ou espelho. Oscilação horizontal estimada 2,7px em jogo; conferir no Lab. Testar respiração, loop, pés, 64/128px, transição N-NE-L, caminhada NE para idle NE, erros na Godot.
+Próxima produção: DIR-002 Idle Noroeste V01, 8 quadros, traseira três quartos olhando para cima/esquerda, sem espelhar, mesmo personagem; aguardar aprovação de início de Igor. Em paralelo validar NE com executável corrigido. Não avançar categorias sem aprovação.
+
+## Recuperação histórica REC-001
+GDD Master, backup artístico 75 arquivos (62 GIF/13 PNG), 13 referências, inventário e catálogo íntegros. Arquivos privados de conversa em Word (3 partes e ideia: 971 imagens incorporadas), Bíblia Volume I, manifesto histórico D00.09 e texto Claude preservados por Igor no ChatGPT; OCR integral e cruzamento ainda pendentes. Não assumir completude. Especificações detalhadas P11–P17, listas e outras lacunas descritas no GDD exigem recuperação. Não publicar transcrições privadas em repo público.
