@@ -36,3 +36,6 @@ Igor aprovou V04. 5/8 caminhadas aprovadas no Adendo 004. Folhas padronizadas, u
 
 ## Caminhada SO V05 — correção técnica e reaprovação (05/12/2026)
 V04 bloqueada por retângulo opaco conectado. V05 reaprova a arte com alfa corrigido; RGB da fonte e quadros 1–7 preservados. Novo checklist: contagem de pixels RGB máximo <10, alfa≥128, por quadro; inspeção em verde/branco nas três escalas; comparação pixel a pixel dos não alterados; componentes e margens. Evidências QA_transparencia.json e PNGs na pasta candidata V05. Q8 mestre 3844→2356, HD 974→600, jogo 244→149. Um pixel isolado removido pós-redução jogo; sem recorte. Claude deve rever e integrar apenas SO. QA aberto.
+
+## Adendo 005 — consistência de proporções (05/12/2026)
+Igor aprovou Corrida Norte V02 após teste jogável e comparativo (área média −21%, 1425 vs 1800 px²). Manter V01 ativa até revisão. Comparar silhueta, mochila, traço, altura, ancoragem e transições com corridas NE/NO; alertas >15% área média ou >8% altura inicial, sempre investigar visualmente. Pequenas diferenças naturais aceitáveis. QA permanece aberto.
