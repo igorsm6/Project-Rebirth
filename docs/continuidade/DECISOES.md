@@ -3,3 +3,5 @@
 - 05/12/2026 — DIR-002 Idle Nordeste V01: Igor aprovou visualmente o candidato. Integrado conforme CHANGELOG 0.0.2; validação jogável pendente. Não autoriza aprovar definitivamente.
 - 05/12/2026 — PR-CONT-001: Igor solicitou manter Git atualizado com tudo do projeto, documentação detalhada a cada aprovação incluindo referências, coordenação continuada com Claude e avisos preventivos para não perder histórico. Protocolo em PROTOCOLO.md. Limite exato de chat não observável; usar checkpoints frequentes.
 - Histórico anterior: consultar GDD Master e fontes preservadas; não inventar datas ou aprovações ausentes.
+
+- 05/12/2026 — DIR-002 Idle Noroeste V01: Igor aprovou início de produção seguindo PR-CONT-001. GIF candidato e ficha técnica publicados; aprovação visual e jogável pendentes.
