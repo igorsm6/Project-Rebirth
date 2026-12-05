@@ -29,3 +29,6 @@ Igor confirmou execução jogável no Windows e relatou esquiva lenta/travada. E
 
 ## DIR-004 Corrida Norte V01 — produção candidata (05/12/2026)
 Igor autorizou produção enquanto Claude investiga QA-LAB-001. GIF 12 quadros 60ms, loop 720ms experimental, referência e prompt em art-source/characters/fox/candidatas/DIR-004_Corrida_Norte_V01/. Aguarda aprovação visual. Catálogo observado 43/48; Idle NO ainda não integrada. Próximo passo avaliar corrida Norte; não alterar esquiva nem integrar candidato antes de aprovação.
+
+## QA-LAB-001 (esquiva) — 05/12/2026
+Investigação técnica concluída por Claude (ver docs/qualidade/QA-LAB-001.md). Esquiva padrão 600 ms (antes o GIF inteiro, 1,3–1,6 s), 80 px, recuperação a partir de 80%. CI 47484596652 passou e mediu 603 ms/80 px na Godot. Lab com teste A/B nas teclas 1/2/3 (0,50/0,60/0,70 s). Aguardando teste jogável do Igor para fixar a duração.

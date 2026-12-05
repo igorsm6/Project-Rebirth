@@ -1,2 +1,22 @@
 # QA-LAB-001 — Primeiro teste humano Windows
 05/12/2026. Igor confirmou que o Animation Lab abriu e jogou no Windows; gravação de 49,73 s preservada privadamente. Feedback: animação da rolagem visualmente legal, mas lenta, travada e pouco fluida. Não constitui aprovação definitiva de NE ou demais animações. Catálogo observado: esquiva 16 quadros, NE/N/NO 1280ms; SE/SO 1440ms; L/O 1600ms; S ausente; espelhos provisórios L/SO. Hipótese: duração e bloqueio de estado; investigar código e deslocamento antes de concluir causa. Proposta de teste, não decisão de balanceamento: duração total 0,45–0,65s, comparação 0,50/0,60/0,70s, sincronizar avanço com poses, recuperar controle rapidamente; preservar fonte e não alterar outras famílias. Claude deve revisar estado, input buffer, transições e velocidade; medir tempo efetivo, distância, FPS e resposta, testar todas direções disponíveis, manter modo inspeção original; validar com Igor. Arte de esquiva continua na fila DIR-R01. Não publicar gravação privada no Git público.
+
+## Investigação técnica — Claude, 05/12/2026 (commits fed5215 e f09d0f3; CI 47484596652)
+Status: **integrada e testada automaticamente**; aprovação jogável pendente (Igor).
+
+| Ponto | Antes | Agora |
+|---|---|---|
+| 1. Duração do estado | igual ao GIF inteiro: 1280 ms (N/NE/NO), 1440 ms (SE/SO), 1600 ms (L/O) | `DodgeDurationMs`, padrão 600 ms; a animação toca acelerada (2,1–2,7×), todos os 16 quadros, sem pular e sem alterar GIFs |
+| 2. Sincronia animação × deslocamento | deslocamento pela curva de progresso do próprio clipe | mantido: deslocamento preso ao progresso da animação (curva que sai rápido e desacelera), então pose e avanço continuam juntos em qualquer duração |
+| 3. Velocidade e distância | 72 px em 1,3–1,6 s (≈ 45–55 px/s, mais lenta que a corrida de 120 px/s) | 80 px em 0,6 s (≈ 133 px/s médio, pico no início) |
+| 4. Bloqueio de comandos | direção e comandos travados até o fim; botão apertado guardado por 300 ms | mesmo buffer de 300 ms; travado só até 80% da esquiva |
+| 5. Recuperação/transição | só no último quadro | a partir de 80% (`DodgeCancelAt`): direcional sai andando/correndo e comando guardado começa na hora; sem direcional, vai até o fim |
+| 6. Responsividade do input | leitura por quadro de render (`_Process`), esquiva começa no mesmo quadro do botão | sem mudança: não era a causa |
+
+Medição no motor (Godot, teste automático): **603 ms, 80 px** para alvo de 600 ms/80 px. O Lab mostra a medição de cada esquiva (ms, px, FPS).
+
+Teste A/B para o Igor: no modo Jogar, teclas/botões **1 = 0,50 s, 2 = 0,60 s, 3 = 0,70 s**; o controle "Duração" permite outros valores (300–1600 ms). Testar todas as direções disponíveis (S ausente usa a vizinha; L e SO são espelhos provisórios). O modo Inspecionar continua no tempo original dos GIFs.
+
+Limitações: o FPS do Lab no Windows ainda não foi medido pelo Igor (aparece no painel após cada esquiva). Um quadro a cada ~37 ms em 0,6 s pode parecer corrido demais se a arte nova tiver menos quadros; reavaliar quando a esquiva for regenerada (DIR-R01).
+
+Próximo passo: Igor testa 1/2/3 e escolhe a duração; registrar a decisão em DECISOES.md e fixar o valor padrão.
