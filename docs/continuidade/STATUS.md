@@ -125,3 +125,6 @@ Igor solicitou refazer quadros 8–10 e aprovou V02 visualmente. 12/31 produzida
 
 ## DIR-005 Esquiva Norte V02 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.11 (commit b1ad20f). Só esquiva.N mudou; anterior preservada. Mecânica inalterada. Pontos para o Lab: cauda no 7, fluidez 8–10, orientação 11–14, pés finais 2 px acima, e altura ≈ 10% menor que NE/NO no 1º quadro. Validação jogável pendente (Igor); QA-LAB-001/002 abertos.
+
+## Esquiva Noroeste V01 candidata (05/12/2026)
+Igor autorizou produção. 13/31 produzidas, 12/31 aprovadas visualmente. Duas tentativas preservadas em art-source/characters/fox/candidatas/DIR-005_Esquiva_Noroeste_V01/. Primeira descartada por orientação NE em 7–15; segunda orientada NO, porém pixel art mais grossa e limites de células 11/12/15/16 tocados, possível recorte. GIF 16 quadros distintos/600ms, revisão necessária antes de integração. Não alterar ativos. Próxima Oeste após aprovação e autorização.

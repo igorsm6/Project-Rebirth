@@ -49,3 +49,5 @@
 - 05/12/2026 — Igor autorizou Esquiva Norte V01, candidata produzida, revisão direcional recomendada; aprovação visual pendente.
 
 - 05/12/2026 — Igor solicitou refazer quadros 8–10 da Esquiva Norte V01, aprovou visualmente V02; padronizada para integração, ressalvas registradas; validação jogável pendente.
+
+- 05/12/2026 — Igor autorizou Esquiva Noroeste V01; duas tentativas registradas, candidata aguardando revisão de margens e identidade visual.
