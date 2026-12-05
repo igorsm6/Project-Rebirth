@@ -227,22 +227,24 @@
     },
     "SE": {
      "estado": "aprovado",
-     "origem": "DIR-003/Sudeste_25.gif",
+     "origem": "DIR-003/DIR-003_Caminhada_Sudeste_V02.gif",
      "quadros": 8,
      "duracoes_ms": [
-      120,
-      120,
-      120,
-      120,
-      120,
-      120,
-      120,
-      120
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
      ],
      "arquivo_mestre": "mestre/caminhada/caminhada_SE.png",
      "arquivo_jogo": "jogo_64/caminhada/caminhada_SE.png",
      "arquivo_hd": "hd_128/caminhada/caminhada_SE.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "L": {
      "estado": "aprovado",

@@ -38,6 +38,7 @@ ataque_pesado  NO  Revisao_e_variantes/14_a_clean_5x4_sprite_sheet_image_on_a_tr
 ataque_pesado  O   DIR-007/04_Oeste_72.gif                          quadros=20 corpo= 226px area=28629 escala=1.003 pixels_soltos_removidos=0
 ataque_pesado  NE  espelho de NO (provisório)
 parado         NE  DIR-002/DIR-002_Idle_Nordeste_V01.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
+caminhada      SE  DIR-003/DIR-003_Caminhada_Sudeste_V02.gif        INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      L   DIR-003/DIR-003_Caminhada_Leste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      NO  DIR-003/DIR-003_Caminhada_Noroeste_V02.gif       INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      O   DIR-003/DIR-003_Caminhada_Oeste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)

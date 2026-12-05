@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.16 — DIR-003 Caminhada Sudeste V02 (05/12/2026)
+- Arte: integrada a **caminhada Sudeste V02** (aprovada visualmente pelo Igor, commit ac6d874, Adendo 003), 8 quadros de 110 ms (880 ms), escala da caminhada L V01, via `INTEGRADAS`. Substitui DIR-003/Sudeste_25.gif, preservada em `art-source/characters/fox/substituidas/caminhada_SE_Sudeste25/`. Só caminhada.SE mudou (conferido pixel a pixel); catálogo idêntico ao `catalogo_patch.json`.
+- Conferência técnica (64 px): 1 componente por quadro nas três escalas, alfa duro, sem tocar bordas; base 64–66 (pivô 67); centro horizontal estável (27,9–29,4). Quadros q e q+4 diferem 14–28% dos pixels (pernas 19–28%): há alternância, a confirmar no Lab.
+- Evidência: `docs/qualidade/evidencias/QA-LAB-002_sudeste_quadros_hd.png` (idle SE, caminhada V02, caminhada antiga e corrida SE V01, todos os quadros em HD, chão comum).
+- Teste da Godot: parado SE → caminhada SE → corrida SE e caminhada S → SE → L com prints; inspeção da caminhada SE. Comparativo automático atualizado no `ci-prints`.
+
 ## 0.0.15 — DIR-003 Caminhada Oeste V01 (05/12/2026)
 - Arte: integrada a **caminhada Oeste V01** (aprovada visualmente pelo Igor), 8 quadros de 120 ms (960 ms), via `INTEGRADAS`. Substitui DIR-003/Oeste_48.gif, preservada em `art-source/characters/fox/substituidas/caminhada_O_Oeste48/`. Só caminhada.O mudou (conferido pixel a pixel); Sul intacta; catálogo idêntico ao `catalogo_O.patch.json`.
 - Conferência técnica (64 px): 1 componente por quadro nas três escalas, alfa duro, sem tocar bordas; pés no pivô (67–68). Centro horizontal alterna entre ≈ 26,5 e ≈ 32 a cada par de quadros (≈ 6 px; caminhada L V01 varia ≈ 1 px) — conferir balanço no Lab.

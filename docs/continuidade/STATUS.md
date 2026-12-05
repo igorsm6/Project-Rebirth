@@ -173,3 +173,6 @@ Igor aprovou V02 após revisão de alternância. 16/36 produzidas e aprovadas; f
 
 ## Caminhada Sudoeste V01 candidata (05/12/2026)
 Igor autorizou produção. 17/36 produzidas, 16/36 aprovadas visualmente. 8 quadros distintos, 110ms cada, 880ms; original e GIF em art-source/characters/fox/candidatas/DIR-003_Caminhada_Sudoeste_V01/. Conferir alternância real e continuidade, poses semelhantes entre fileiras. Não integrar antes da aprovação. Próxima NE.
+
+## DIR-003 Caminhada Sudeste V02 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.16 (commit ac6d874). Só caminhada.SE mudou. Caminhadas no traço novo: L, NO, O, SE; faltam SO, NE, N, S (Adendos 003/004). Observação para QA-LAB-002: caminhada SE V02 combina com o idle SE; a corrida SE V01 tem focinho mais longo e ângulo mais lateral — conferir na transição caminhada → corrida. Validação jogável pendente (Igor).

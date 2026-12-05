@@ -26,3 +26,7 @@ Conforme STATUS.md commit 5014e14, uniformizar as oito caminhadas. Adicionar NE,
 
 ## Caminhada SE V02 — aprovação visual (05/12/2026)
 Padronizada e aprovada por Igor. Conferir identidade Idle SE / caminhada / corrida, ciclo e alternância de apoio no Lab. Integrar somente SE; demais direções preservadas. 4/8 caminhadas aprovadas no Adendo 004. QA aberto.
+
+## Integração técnica da Caminhada Sudeste V02 — Claude, 05/12/2026
+Integrada (CHANGELOG 0.0.16). ![Idle, caminhada V02, caminhada antiga e corrida SE](evidencias/QA-LAB-002_sudeste_quadros_hd.png)
+Observações técnicas (avaliação artística é do Igor): V02 próxima do idle SE em cabeça, pelo, capa e proporção; centro estável e pés sobre a linha. A corrida SE V01 lê-se mais lateral, com focinho mais longo — o contraste passa para caminhada → corrida. Prints no `ci-prints`: transicao_SE_*, caminhada_giro_* e comparativo/caminhada*.png. Validação jogável pendente.
