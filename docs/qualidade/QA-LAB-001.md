@@ -26,3 +26,6 @@ Causa relatada: bloqueio durante GIF 1,3–1,6s, distância 72px. Implementaçã
 
 ## Feedback Claude — consistência da esquiva (05/12/2026)
 SE/L/NE/N/NO elevam 8–13px em jogo nos quadros 8–12 segundo Claude; Oeste rente ao chão. N V02 59px vs NE/NO 63–65px; NO V05 8–9 semelhantes. Proposta usar Oeste como referência de contato com chão, sem alterações até aprovação do Igor; distinguir pivô/alinhamento de salto real. CI comparativo 8 direções implementado por Claude (f87c1f9); verificar execução. Sul e caminhada Oeste aguardavam aviso de integração segundo Claude; verificar estado atual. QA aberto.
+
+## Decisões Igor (05/12/2026)
+Aprovado teste A/B de rolagem rente ao chão versus elevação atual, sem decisão sobre padrão final. Claude: comparar mesmas direções, mesma duração 600ms, distância 80px, curva e recuperação 80%; variar apenas ancoragem vertical visual, preservar originais, colisão e mecânica. Alternativas reversíveis no Lab, registrar capturas, altura por quadro e preferência do Igor. Não mudar padrão definitivo até aprovação. Autorizada integração Esquiva Sul e Caminhada Oeste caso pendentes; verificar catálogo primeiro. Comparativos automáticos aprovados, verificar CI. SO V01 aprovada visualmente, integrar separadamente; QA permanece aberto.

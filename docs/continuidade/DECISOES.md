@@ -61,3 +61,5 @@
 - 05/12/2026 — Igor aprovou Esquiva Oeste V01 e autorizou corrigir separação; padronizada para integração. Validação jogável pendente.
 
 - 05/12/2026 — Igor autorizou Esquiva SO V01, candidata produzida. Feedback Claude sobre altura, escala N, fluidez NO e comparativos CI registrado; padrão de contato com chão ainda não aprovado.
+
+- 05/12/2026 — Igor aprovou visualmente Esquiva SO V01; padronizada para integração. QA-LAB-001: testar ambos comportamentos de altura antes de decidir, autoriza integrar Sul e caminhada Oeste se pendentes, aprova comparativos CI. Validação jogável pendente.
