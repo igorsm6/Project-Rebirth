@@ -35,3 +35,6 @@ Investigação técnica concluída por Claude (ver docs/qualidade/QA-LAB-001.md)
 
 ## Caminhada Noroeste — 05/12/2026
 Teste humano do Igor: andando para NO a raposa deslizava sem animação (correndo, não). A variante 40 do backup não é caminhada. Substituída por espelho provisório da caminhada NE (CHANGELOG 0.0.4); folhas antigas preservadas. **Nova pendência de arte: caminhada NO genuína**, fora da lista das 28 do DIR-R01 — decisão de incluí-la cabe ao Igor.
+
+## Aprovação Corrida Norte e atualização QA (05/12/2026)
+3/28 aprovadas visualmente; catálogo observado 43/48, Idle NO pendente de integração. Corrida Norte V01 padronizada com redução uniforme 11,36% do alvo por área para caber no quadro; entrega em art-source/characters/fox/candidatas/DIR-004_Corrida_Norte_V01/. Integrar apenas corrida.N; validação humana pendente. Claude relata QA-LAB-001 corrigida, 603ms/80px, 39 testes; aguarda avaliação de Igor. Próxima produção após autorização: Corrida Sudeste V01 (12 quadros, sem espelho).

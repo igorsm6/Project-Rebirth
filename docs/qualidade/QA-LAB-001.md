@@ -20,3 +20,6 @@ Teste A/B para o Igor: no modo Jogar, teclas/botões **1 = 0,50 s, 2 = 0,60 s, 3
 Limitações: o FPS do Lab no Windows ainda não foi medido pelo Igor (aparece no painel após cada esquiva). Um quadro a cada ~37 ms em 0,6 s pode parecer corrido demais se a arte nova tiver menos quadros; reavaliar quando a esquiva for regenerada (DIR-R01).
 
 Próximo passo: Igor testa 1/2/3 e escolhe a duração; registrar a decisão em DECISOES.md e fixar o valor padrão.
+
+## Retorno de Claude (relato encaminhado por Igor, 05/12/2026)
+Causa relatada: bloqueio durante GIF 1,3–1,6s, distância 72px. Implementação relatada: 0,60s padrão, opções 0,50/0,60/0,70s, 16 quadros, avanço 80px com aceleração inicial e desaceleração, retorno de movimento a partir de 80%, ataque em buffer executado conforme transição. Medição relatada 603ms/80px e 39 testes passaram. Aguardar verificação humana de Igor; não encerrar QA. Não afirmar validação Windows do novo build.

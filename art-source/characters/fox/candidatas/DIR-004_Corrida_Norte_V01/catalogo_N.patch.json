@@ -1,0 +1,25 @@
+{
+  "estado": "aprovado",
+  "origem": "DIR-004/DIR-004_Corrida_Norte_V01.gif",
+  "quadros": 12,
+  "duracoes_ms": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+  ],
+  "arquivo_mestre": "mestre/corrida/corrida_N.png",
+  "arquivo_jogo": "jogo_64/corrida/corrida_N.png",
+  "arquivo_hd": "hd_128/corrida/corrida_N.png",
+  "pixels_soltos_removidos": 0,
+  "integrada": true,
+  "validacao_jogavel": "pendente"
+}
