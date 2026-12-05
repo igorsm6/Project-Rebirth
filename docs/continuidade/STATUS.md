@@ -224,3 +224,8 @@ Igor aprovou visualmente. 18/37 entregas aprovadas (6/8 caminhadas). Padronizada
 
 ## DIR-003 Caminhada Nordeste V01 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.20 (commit f885b5c). Caminhadas no traço novo: L, NO, O, SE, SO, NE (6/8). Faltam N e S (Adendo 004). Sem alertas de tamanho. Validação jogável pendente (Igor); QA-LAB-002 aberto.
+
+
+## Caminhada Norte V01 candidata (05/12/2026)
+Igor autorizou a produção individual DIR-003 Caminhada Norte V01; candidata com 8 quadros renderizados distintos, sem espelho aplicado, 110 ms cada (880 ms). Primeira tentativa preservada e descartada por falta de alternância e névoa alfa; segunda corrige a perna oposta. Original RGBA 1536×1024, 4×2, 61,5% alfa zero; um componente por quadro em alfa≥128, pixels quase pretos 8654–9084, margens livres, GIF com máscaras conferidas. Aguardar aprovação visual; padronização nas três escalas, alertas de área/altura e validação jogável pendentes. 19/37 produzidas, 18 aprovadas; 6/8 caminhadas aprovadas. Nenhum ativo alterado; próximos S e Corrida Norte V02 somente após autorização.
+Pasta: art-source/characters/fox/candidatas/DIR-003_Caminhada_Norte_V01/
