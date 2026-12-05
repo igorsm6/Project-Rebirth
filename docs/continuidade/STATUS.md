@@ -131,3 +131,6 @@ Igor autorizou produção. 13/31 produzidas, 12/31 aprovadas visualmente. Duas t
 
 ## QA-LAB-002 — diagonais e Esquiva NO V05 (05/12/2026)
 Igor apontou discrepância das caminhadas diagonais direita/esquerda; proposta SE/SO (31→33) aguarda aprovação e confirmação no Lab. Restante preservado. Esquiva NO V04 ainda não aprovada: cauda dos quadros 8/9 não acompanha quadril e rosto frontal indevido. V05 gerada para avaliação, publicação da folha pendente. 12/31 aprovações mantidas.
+
+## Adendo 003 e Esquiva Noroeste V05 aprovados (05/12/2026)
+Igor aprovou ampliar DIR-R01 de 31 para 33 direções, somente caminhadas SE/SO, 8 quadros genuínos cada, Model Sheet V02 e idle correspondente. Preservar demais direções. V05 Esquiva NO aprovada e padronizada, histórico em art-source/characters/fox/candidatas/DIR-005_Esquiva_Noroeste_V05/. 13/33 produzidas e aprovadas visualmente; integração e validação pendentes. Ordem proposta: completar esquivas O/SO, depois caminhar SE/SO, antes ataques. Nenhum ativo alterado. QA-LAB-002 aberto.
