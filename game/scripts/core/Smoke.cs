@@ -111,6 +111,15 @@ public partial class Smoke : Node
             Check(lab.Loco.State == LocomotionState.Walk && lab.Loco.Clip.Clip.Source.Contains("Caminhada_Leste_V01"), "caminhada Leste usa a V01");
             await Hold(lab, new LocomotionInput(1, 0, true, false, false, false), 0.6, "transicao_L_3_corrida", 0.4);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+            // esquiva Sudeste V03 em jogo: Sul -> Sudeste -> Leste
+            foreach (var (x, y, nome) in new[] { (0f, 1f, "sul"), (0.7f, 0.7f, "sudeste"), (1f, 0f, "leste") })
+            {
+                await Hold(lab, new LocomotionInput(x, y, false, false, false, false), 0.15);
+                await Hold(lab, new LocomotionInput(x, y, false, true, false, false), 0.05);
+                await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.75, $"esquiva_{nome}", 0.2);
+            }
+            Check(System.Math.Abs(lab.LastDodgeMs - 600) < 60 && System.Math.Abs(lab.LastDodgePx - 80) < 3,
+                  $"esquivas S/SE/L em sequência: última {lab.LastDodgeMs:0} ms, {lab.LastDodgePx:0} px");
             // caminhada Noroeste (DIR-003 V02)
             await Hold(lab, new LocomotionInput(-0.7f, -0.7f, false, false, false, false), 0.8, "andando_noroeste", 0.5);
             Check(lab.Loco.Facing == Direction8.NO && lab.Loco.Clip.Clip.State == ClipState.Approved, "caminhada Noroeste usa a V02 (não o espelho)");
@@ -151,6 +160,15 @@ public partial class Smoke : Node
             lab.SelectInspect("parado", Direction8.NO);
             await Wait(0.3);
             await Shot("inspecionar_parado_NO_faltando");
+            // DIR-005 Esquiva Sudeste V03: quadros 10 e 11 (correções da V02/V03)
+            lab.SelectInspect("esquiva", Direction8.SE);
+            foreach (var q in new[] { 10, 11, 16 })
+            {
+                lab.ShowFrame(q);
+                await Wait(0.25);
+                await Shot($"inspecionar_esquiva_SE_quadro{q:00}");
+            }
+            lab.Resume();
             lab.SelectInspect("esquiva", Direction8.SO);
             await Wait(0.6);
             await Shot("inspecionar_esquiva_SO_espelho");

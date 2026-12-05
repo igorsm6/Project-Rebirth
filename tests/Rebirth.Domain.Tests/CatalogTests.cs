@@ -109,6 +109,20 @@ public class CatalogTests
     }
 
     [Fact]
+    public void EsquivaSudesteV03Integrada()
+    {
+        var c = Real();
+        var r = c.Resolve("esquiva", Direction8.SE);          // DIR-005 Esquiva Sudeste V03
+        Assert.False(r.IsFallback);
+        Assert.Equal(ClipState.Approved, r.Clip.State);
+        Assert.Equal("DIR-005/DIR-005_Esquiva_Sudeste_V03.gif", r.Clip.Source);
+        Assert.Equal(16, r.Clip.FrameCount);
+        Assert.Equal(600, r.Clip.TotalMs);
+        // o Sudoeste continua espelho provisório do Sudeste antigo
+        Assert.Equal(ClipState.MirroredTemporary, c.Families["esquiva"].Clips[Direction8.SO].State);
+    }
+
+    [Fact]
     public void EstadosDoPacoteBatem()
     {
         var c = Real();

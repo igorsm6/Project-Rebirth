@@ -1,5 +1,12 @@
 # Registro de mudanças
 
+## 0.0.8 — DIR-005 Esquiva Sudeste V03 (05/12/2026)
+- Arte: integrada a **esquiva Sudeste V03** (aprovada visualmente pelo Igor, commit 1766a0a), 16 quadros genuínos, durações [40, 40, 30, 40] × 4 = 600 ms, via `INTEGRADAS`. Substitui DIR-005/Sudeste_V02_71.gif, preservada em `art-source/characters/fox/substituidas/esquiva_SE_Sudeste_V02_71/`.
+- O **Sudoeste continua espelho provisório do Sudeste antigo** (pixel a pixel igual); demais sprites e quadro da família intactos. Entrada do catálogo = `catalogo_patch.json` + `pixels_soltos_removidos: 0` (medido).
+- Mecânica sem mudança: 600 ms, 80 px, recuperação a partir de 80%. Como o clipe já tem 600 ms, toca em velocidade 1× (os outros seguem acelerados).
+- Conferência técnica (jogo 64 px): 1 componente por quadro nas duas escalas (zero pixels soltos); sem recorte, mas o topo da cabeça no quadro 16 encosta na borda superior do quadro de 64 px; pés do último quadro ≈ 3 px acima do pivô (primeiro quadro no pivô); área do 1º quadro ≈ 2,5% menor que a do Sudeste antigo, dentro da faixa das outras direções.
+- Teste da Godot: esquivas S → SE → L em sequência com medição (600 ms/80 px); prints dos quadros 10, 11 e 16 no Inspecionar. Lab: `ShowFrame`/`Resume` para o teste automático.
+
 ## 0.0.7 — DIR-003 Caminhada Leste V01 (05/12/2026)
 - Arte: integrada a **caminhada Leste V01** (aprovada visualmente pelo Igor, QA-LAB-002), 8 quadros de 110 ms (880 ms), via `INTEGRADAS`, a partir do commit b625fa9. Substitui DIR-003/Leste_52.gif, preservada em `art-source/characters/fox/substituidas/caminhada_L_Leste52/`. Caminhada Sul e demais sprites intactos (conferido pixel a pixel); entrada do catálogo idêntica ao `catalogo_L.patch.json`.
 - Script: `INTEGRADAS` aceita `pixels_soltos_removidos` informado na padronização (aqui 1).

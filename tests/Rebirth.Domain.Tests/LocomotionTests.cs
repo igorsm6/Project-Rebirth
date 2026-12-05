@@ -135,6 +135,20 @@ public class LocomotionTests
     }
 
     [Fact]
+    public void EsquivaSudesteV03MostraOs16QuadrosNoTempoReal()
+    {
+        var l = New();
+        l.Tuning.DodgeCancelAt = 1.0;
+        l.Step(new LocomotionInput(0.7f, 0.7f, false, true, false, false), 0.0);
+        Assert.Equal(Direction8.SE, l.Clip.Clip.Direction);
+        Assert.Equal(1.0, l.PlaybackRate, 3);                  // clipe já tem 600 ms: sem aceleração
+        var seen = new System.Collections.Generic.HashSet<int>();
+        double t = 0;
+        while (l.State == LocomotionState.Dodge && t < 5) { seen.Add(l.CurrentFrame); l.Step(None, 0.005); t += 0.005; }
+        Assert.Equal(16, seen.Count);
+    }
+
+    [Fact]
     public void FimDaEsquivaPodeSerCanceladoAndando()
     {
         var l = New();

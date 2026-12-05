@@ -95,3 +95,6 @@ Igor autorizou produção. 9/31 produzidas, 8/31 aprovadas visualmente. GIF 16 q
 
 ## Esquiva Sudeste V03 aprovada (05/12/2026)
 Igor solicitou revisão da mão do quadro 11 (V02) e postura do quadro 10 (V03), aprovou V03 visualmente. 9/31 produzidas e aprovadas; folhas e histórico em art-source/characters/fox/candidatas/DIR-005_Esquiva_Sudeste_V03/. Integração Claude e validação jogável pendentes; escala 0,914474, 16 quadros/600ms. Próxima produção: Esquiva Leste V01 após autorização. Nenhum ativo alterado.
+
+## DIR-005 Esquiva Sudeste V03 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.8 (commit 1766a0a). Só esquiva.SE mudou; SO segue espelho provisório do Sudeste antigo. Mecânica inalterada. Pontos para o Lab: quadros 10/11, pés do último quadro ≈ 3 px acima do pivô, cabeça encostando na borda no quadro 16 (64 px). Validação jogável pendente (Igor); QA-LAB-001/002 abertos.

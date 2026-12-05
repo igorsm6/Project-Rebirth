@@ -277,6 +277,18 @@ public partial class AnimationLab : Node2D
         _chkGrid.ButtonPressed = grid; _chkFeet.ButtonPressed = feet; _chkCell.ButtonPressed = cell; _chkHd.ButtonPressed = hd;
     }
 
+    /// <summary>Inspecionar: pausa e mostra o quadro indicado (1 = primeiro). Usado pelo teste automático.</summary>
+    public void ShowFrame(int oneBased)
+    {
+        if (!_paused) TogglePause();
+        var clip = Catalog.Resolve(_insFamily, _insDir).Clip;
+        int f = Math.Clamp(oneBased - 1, 0, clip.FrameCount - 1);
+        _insTimeMs = clip.FrameDurationsMs.Take(f).Sum() + 1;
+    }
+
+    /// <summary>Volta a tocar se estiver pausado.</summary>
+    public void Resume() { if (_paused) TogglePause(); }
+
     private void TogglePause() { _paused = !_paused; _pauseBtn.Text = _paused ? "Tocar" : "Pausar"; }
 
     private void StepFrame(int delta)
