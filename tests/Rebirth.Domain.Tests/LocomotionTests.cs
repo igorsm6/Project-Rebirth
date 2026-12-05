@@ -105,7 +105,8 @@ public class LocomotionTests
     {
         var l = New();
         l.Tuning.DodgeCancelAt = 1.0;                         // sem cancelamento: mede a esquiva inteira
-        l.Step(new LocomotionInput(1, 0, false, true, false, false), 0.0);
+        // Oeste: GIF original do backup (1600 ms), tocado acelerado. Leste/Sudeste novos já têm 600 ms.
+        l.Step(new LocomotionInput(-1, 0, false, true, false, false), 0.0);
         Assert.Equal(LocomotionState.Dodge, l.State);
         Assert.True(l.Clip.Clip.TotalMs > 1000);                // GIF original é lento
         var seen = new System.Collections.Generic.HashSet<int>();
@@ -113,7 +114,7 @@ public class LocomotionTests
         while (l.State == LocomotionState.Dodge && t < 5)
         {
             seen.Add(l.CurrentFrame);
-            l.Step(Move(1, 0), 0.008); t += 0.008;
+            l.Step(Move(-1, 0), 0.008); t += 0.008;
         }
         Assert.InRange(t * 1000, l.Tuning.DodgeDurationMs - 20, l.Tuning.DodgeDurationMs + 20);
         Assert.True(seen.Count >= 15, $"quadros vistos: {seen.Count}");
