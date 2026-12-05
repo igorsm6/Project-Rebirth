@@ -38,3 +38,6 @@ Teste humano do Igor: andando para NO a raposa deslizava sem animação (corrend
 
 ## Aprovação Corrida Norte e atualização QA (05/12/2026)
 3/28 aprovadas visualmente; catálogo observado 43/48, Idle NO pendente de integração. Corrida Norte V01 padronizada com redução uniforme 11,36% do alvo por área para caber no quadro; entrega em art-source/characters/fox/candidatas/DIR-004_Corrida_Norte_V01/. Integrar apenas corrida.N; validação humana pendente. Claude relata QA-LAB-001 corrigida, 603ms/80px, 39 testes; aguarda avaliação de Igor. Próxima produção após autorização: Corrida Sudeste V01 (12 quadros, sem espelho).
+
+## DIR-004 Corrida Sudeste V01 — candidata (05/12/2026)
+Igor autorizou produção; 12 quadros de 60ms, 720ms experimental, sem espelho. GIF e ficha em art-source/characters/fox/candidatas/DIR-004_Corrida_Sudeste_V01/. 4/28 produzidas, 3/28 aprovadas visualmente no plano original; catálogo observado 43/48. Sudeste aguarda avaliação; conferir perspectiva frontal diagonal versus Leste e contorno. Após aprovação padronizar e integrar com Claude. Não substituir espelho provisório antes disso.

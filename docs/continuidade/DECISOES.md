@@ -11,3 +11,5 @@
 - 05/12/2026 — Igor autorizou DIR-004 Corrida Norte V01 em paralelo com QA-LAB-001; candidato gerado e aguardando avaliação visual.
 
 - 05/12/2026 — Igor aprovou visualmente Corrida Norte V01; folhas preparadas, redução de escala documentada, integração/validação pendentes. Claude relata correção experimental QA-LAB-001; aceitação humana pendente.
+
+- 05/12/2026 — Igor autorizou DIR-004 Corrida Sudeste V01 sem espelhamento, candidato publicado para avaliação visual.
