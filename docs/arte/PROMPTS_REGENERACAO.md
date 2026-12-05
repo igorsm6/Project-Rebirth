@@ -4,7 +4,7 @@ Este material **não redesenha nada**: ele orienta a próxima rodada de geraçã
 
 ## O problema (ver `comparativo_estilo.png`)
 
-Parado, caminhada e corrida seguem a DIR-001 V02: focinho branco saliente, nariz preto triangular, orelhas pontudas com interior claro e rosto de raposa.
+Parado e parte da caminhada e corrida seguem a DIR-001 V02: focinho branco saliente, nariz preto triangular, orelhas pontudas com interior claro e rosto de raposa.
 
 **Esquiva (DIR-005), ataque leve (DIR-006) e ataque pesado (DIR-007)** saíram em outro estilo, mais chibi: topete grande caindo na testa, rosto achatado quase sem focinho, olhos maiores e traço mais grosso. No jogo, a raposa trocaria de rosto toda vez que esquivasse ou atacasse.
 
@@ -67,6 +67,7 @@ Para cada direção abaixo, o GIF atual entra **só como referência de moviment
 
 | Família | Direções a refazer | Quadros |
 |---|---|---|
+| Caminhada (DIR-003) | L, O (Adendo 002; após NO) | 8 |
 | Esquiva (DIR-005) | SE, L, NE, N, NO, O, SO (7; o Sul está na tabela 1) | 16 |
 | Ataque leve (DIR-006) | S, SE, L, NE, N, NO, O, SO (8) | 16 |
 | Ataque pesado (DIR-007) | S, N, L, O (refazer) + NE, NO (hoje só existem fora do estilo); SE e SO estão na tabela 1 | 20 |
@@ -89,11 +90,13 @@ Publique os GIFs candidatos no GitHub, registre aprovação visual de Igor e enc
 | Família | Gerações | Motivo |
 |---|---|---|
 | Parado | 2 | NE e NO não existem |
-| Caminhada | 1 | NO é espelho provisório de NE, variante 40 rejeitada |
+| Caminhada | 3 | NO é espelho provisório de NE; L e O apresentam mudança de identidade no teste jogável |
 | Corrida | 2 | N não existe + SE hoje é espelho provisório do SO |
 | Esquiva | 8 | 7 fora do estilo + S que não existe |
 | Ataque leve | 8 | todas fora do estilo |
 | Ataque pesado | 8 | 4 fora do estilo + 4 diagonais que não existem no estilo certo |
-| **Total** | **29** | para fechar as 6 famílias nas 8 direções, todas no estilo da DIR-001 V02 e sem nenhum espelho |
+| **Total** | **31** | para fechar as 6 famílias nas 8 direções, todas no estilo da DIR-001 V02 e sem nenhum espelho |
 
-Adendo DIR-R01-001 (05/12/2026): Igor aprovou acrescentar caminhada NO. A variante 40 não era caminhada; o espelho atual é provisório. A contagem anterior de 28 fica preservada no histórico Git. A nova fila tem 29 direções únicas; não conta revisões V02 como novas direções.
+Adendo DIR-R01-001 (05/12/2026): Igor aprovou acrescentar caminhada NO. A variante 40 não era caminhada; o espelho atual é provisório. A contagem anterior de 28 fica preservada no histórico Git. A fila do Adendo 001 tinha 29 direções únicas; não conta revisões V02 como novas direções.
+
+Adendo 002 aprovado por Igor em 05/12/2026: regenerar caminhada Leste e Oeste separadamente, 8 quadros cada; preservar Sul. Model Sheet V02 e idle da direção como referências de identidade; GIF anterior somente movimento. Conferir focinho branco saliente, expressão, proporções, contorno, acessórios anatômicos, escala, pés, loop e transições idle/caminhada/corrida; comparar L/O em 64/128px. Não espelhar. Total vigente 31; revisões não aumentam número de direções. QA-LAB-002 permanece aberto até validação humana.

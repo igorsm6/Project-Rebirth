@@ -17,3 +17,5 @@
 - 05/12/2026 — DIR-R01 Adendo 001: Igor aprovou acrescentar DIR-003 Caminhada Noroeste (8 quadros genuínos), corrigindo total de 28 para 29. Ordem: após corrida SE, antes de esquivas. Motivação: variante 40 não era caminhada; catálogo ativo usa espelho NE. Não autoriza produção ainda nem validação definitiva.
 
 - 05/12/2026 — Igor aprovou visualmente Corrida Sudeste V01; folhas padronizadas e entregues para integração, sem substituir ativo. Próxima produção proposta Caminhada Noroeste.
+
+- 05/12/2026 — DIR-R01 Adendo 002: Igor aprovou regenerar caminhadas Leste e Oeste (8 quadros genuínos cada), preservar Sul, usar Model Sheet V02 obrigatório; total 29→31. Ordem após NO V02 e antes de esquiva. QA-LAB-002 pendente de validação. Não implica aprovação visual da NO V02.

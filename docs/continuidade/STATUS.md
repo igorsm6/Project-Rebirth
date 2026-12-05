@@ -59,3 +59,6 @@ Igor autorizou refinamento da cabeça/focinho; V01 e V02 preservadas em `arte/ca
 
 ## QA-LAB-002 — caminhada lateral
 Igor detectou mudança de estilo em caminhada L/O no teste Windows; Sul pode permanecer. Relatório docs/qualidade/QA-LAB-002.md. Proposta de adicionar duas regenerações (29→31), ainda não aprovada; plano vigente 29. Caminhada NO V02 ainda aguarda avaliação. Não alterar ativos.
+
+## DIR-R01 — Adendo 002 aprovado (05/12/2026)
+Igor aprovou Leste e Oeste da caminhada (8 quadros cada), total vigente 31: idle 2, caminhada 3, corrida 2, esquiva 8, ataque leve 8, ataque pesado 8. Preservar Sul e demais direções. Model Sheet V02 obrigatório; sem espelhos finais. 5/31 produzidas (NO V02 candidata, branch arte/caminhada-noroeste-v01), 4/31 aprovadas visualmente. Próximo: avaliar NO V02, depois L e O com aprovação individual, antes de esquivas. QA-LAB-002 aberto. Totais anteriores são históricos; nenhuma alteração dos sprites ativos.
