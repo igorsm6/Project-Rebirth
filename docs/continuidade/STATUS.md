@@ -16,3 +16,6 @@ Próxima produção: DIR-002 Idle Noroeste V01, 8 quadros, traseira três quarto
 
 ## Recuperação histórica REC-001
 GDD Master, backup artístico 75 arquivos (62 GIF/13 PNG), 13 referências, inventário e catálogo íntegros. Arquivos privados de conversa em Word (3 partes e ideia: 971 imagens incorporadas), Bíblia Volume I, manifesto histórico D00.09 e texto Claude preservados por Igor no ChatGPT; OCR integral e cruzamento ainda pendentes. Não assumir completude. Especificações detalhadas P11–P17, listas e outras lacunas descritas no GDD exigem recuperação. Não publicar transcrições privadas em repo público.
+
+## Atualização DIR-002 — Idle Noroeste V01 (05/12/2026)
+Produção autorizada por Igor e candidato gerado sem espelhamento; aguarda aprovação visual. GIF 8 quadros, 150 ms, loop 1200 ms, ficha e prompt em `art-source/characters/fox/candidatas/DIR-002_Idle_Noroeste_V01/`. Ainda não integrado; 1/28 aprovadas visualmente, 0/28 jogáveis. Próximo passo: avaliação visual Noroeste, preparar integração após aprovação; testar Nordeste no Lab. Não considerar a proposta anterior de início pendente.
