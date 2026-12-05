@@ -3,3 +3,7 @@
 
 ## Aprovação de escopo — 05/12/2026
 Igor aprovou Adendo 002 (31 direções). Corrigir L/O, preservar Sul, Model Sheet V02 obrigatório. Ainda não produzido nem integrado; QA permanece aberto até avaliação visual e teste jogável.
+
+## Evidência adicional — quadro comparativo enviado por Igor
+![Comparativo idle, caminhada e corrida](evidencias/QA-LAB-002_comparativo.webp)
+Quadro evidencia mudança de focinho, olhos, contorno e textura principalmente L/O e também diferenças em diagonais. Não é catálogo atual (NO idle e N corrida ausentes na imagem); usar como evidência histórica. Preservar Sul; outras direções apenas observar, sem ampliar escopo sem aprovação. Comparar o novo L/O com o idle correspondente e Model Sheet V02.

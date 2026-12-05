@@ -62,3 +62,6 @@ Igor detectou mudança de estilo em caminhada L/O no teste Windows; Sul pode per
 
 ## DIR-R01 — Adendo 002 aprovado (05/12/2026)
 Igor aprovou Leste e Oeste da caminhada (8 quadros cada), total vigente 31: idle 2, caminhada 3, corrida 2, esquiva 8, ataque leve 8, ataque pesado 8. Preservar Sul e demais direções. Model Sheet V02 obrigatório; sem espelhos finais. 5/31 produzidas (NO V02 candidata, branch arte/caminhada-noroeste-v01), 4/31 aprovadas visualmente. Próximo: avaliar NO V02, depois L e O com aprovação individual, antes de esquivas. QA-LAB-002 aberto. Totais anteriores são históricos; nenhuma alteração dos sprites ativos.
+
+## Caminhada NO V02 aprovada (05/12/2026)
+5/31 produzidas e aprovadas visualmente. V02 padronizada em branch arte/caminhada-noroeste-v01, commit eafa22cc54d4f60d103b40adbdac0e9718e31525; Claude deve copiar somente pasta candidata V02 (e preservar V01 no histórico), sem sobrescrever documentação posterior da main. Integração e validação pendentes. Próxima produção após autorização: Caminhada Leste, 8 quadros; depois Oeste. Evidência visual adicional QA-LAB-002 em docs/qualidade/evidencias/QA-LAB-002_comparativo.webp mostra diferenças também em diagonais, não autoriza expansão; preservar Sul.
