@@ -308,22 +308,24 @@
     },
     "N": {
      "estado": "aprovado",
-     "origem": "DIR-003/Norte_47.gif",
+     "origem": "DIR-003/DIR-003_Caminhada_Norte_V01.gif",
      "quadros": 8,
      "duracoes_ms": [
-      120,
-      120,
-      120,
-      120,
-      120,
-      120,
-      120,
-      120
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
      ],
      "arquivo_mestre": "mestre/caminhada/caminhada_N.png",
      "arquivo_jogo": "jogo_64/caminhada/caminhada_N.png",
      "arquivo_hd": "hd_128/caminhada/caminhada_N.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "NO": {
      "estado": "aprovado",

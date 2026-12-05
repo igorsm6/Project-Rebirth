@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.21 — DIR-003 Caminhada Norte V01 (05/12/2026)
+- Arte: integrada a **caminhada Norte V01** (aprovada visualmente pelo Igor, commit b05a803; Adendos 004/005), 8 quadros de 110 ms (880 ms), via `INTEGRADAS`. Substitui DIR-003/Norte_47.gif, preservada em `art-source/characters/fox/substituidas/caminhada_N_Norte47/`. Só caminhada.N mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo idêntico ao `catalogo_patch.json`. **Corrida Norte V01 intocada** (V02 planejada).
+- Conferência técnica (64 px): alfa duro, 1 componente por quadro, sem bordas, sem anomalia de pixels escuros; base 66 em todos os quadros; centro 28,2–29,0 (< 1 px). Pernas alternam (quadros 2–4 e 6–7), cauda balança. Alertas de tamanho: nenhum.
+- Evidência: `docs/qualidade/evidencias/QA-LAB-002_norte_quadros_hd.png`. Observação: a caminhada N V01 tem o mesmo traço e porte da corrida N V01 (ambas mais estreitas que o idle N do backup) — a passagem caminhada → corrida no Norte fica coerente; vale o Igor rever a corrida N no jogo antes de produzir a V02.
+- Teste da Godot: parado N → caminhada N → corrida N e giro NO → N → NE com prints.
+
 ## 0.0.20 — DIR-003 Caminhada Nordeste V01 (05/12/2026)
 - Arte: integrada a **caminhada Nordeste V01** (aprovada visualmente pelo Igor, commit f885b5c; Adendos 004/005), 8 quadros de 110 ms (880 ms), escala 0,64, via `INTEGRADAS`. Substitui DIR-003/Nordeste_51.gif, preservada em `art-source/characters/fox/substituidas/caminhada_NE_Nordeste51/`. Só caminhada.NE mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo idêntico ao `catalogo_patch.json`.
 - Conferência técnica (64 px): alfa duro, 1 componente por quadro, sem bordas, sem anomalia de pixels escuros; base 66 em todos os quadros; centro 27,0–28,6. Cauda branca íntegra sobre fundo escuro (risco do fundo branco da prévia descartado). Alertas de tamanho: nenhum.

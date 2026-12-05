@@ -157,6 +157,18 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.5, "caminhada_giro_NE_2_nordeste", 0.4);
             await Hold(lab, new LocomotionInput(1, 0, false, false, false, false), 0.5, "caminhada_giro_NE_3_leste", 0.4);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+            // caminhada Norte (DIR-003 V01): parado N -> caminhada N -> corrida N; giro NO -> N -> NE
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.8f));
+            await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.1);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.5, "transicao_N_1_parado", 0.4);
+            await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.7, "transicao_N_2_caminhada", 0.5);
+            Check(lab.Loco.State == LocomotionState.Walk && lab.Loco.Clip.Clip.Source.Contains("Caminhada_Norte_V01"), "caminhada Norte usa a V01");
+            await Hold(lab, new LocomotionInput(0, -1, true, false, false, false), 0.6, "transicao_N_3_corrida", 0.4);
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.8f));
+            await Hold(lab, new LocomotionInput(-0.7f, -0.7f, false, false, false, false), 0.5, "caminhada_giro_N_1_noroeste", 0.4);
+            await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.5, "caminhada_giro_N_2_norte", 0.4);
+            await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.5, "caminhada_giro_N_3_nordeste", 0.4);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
             // caminhada Oeste (DIR-003 V01): parado O -> caminhada O -> corrida O
             await Hold(lab, new LocomotionInput(-1, 0, false, false, false, false), 0.1);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.5, "transicao_O_1_parado", 0.4);
