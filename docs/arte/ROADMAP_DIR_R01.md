@@ -22,7 +22,7 @@ Aprovado 05/12/2026 por Igor. 36 combinações únicas; 37 entregas planejadas (
 | 17 | DIR-003 Caminhada | SO | 8 | Aprovada V05 |
 | 18 | DIR-003 Caminhada | NE | 8 | Aprovada V01 |
 | 19 | DIR-003 Caminhada | N | 8 | Aprovada V01 |
-| 20 | DIR-003 Caminhada | S | 8 | Pendente |
+| 20 | DIR-003 Caminhada | S | 8 | Candidata V01 — avaliação visual |
 | 21 | DIR-004 Corrida (revisão extraordinária) | N | 12 | V02 pendente |
 | 22 | DIR-006 Ataque leve | S | 16 | Pendente |
 | 23 | DIR-006 Ataque leve | SE | 16 | Pendente |
@@ -41,10 +41,10 @@ Aprovado 05/12/2026 por Igor. 36 combinações únicas; 37 entregas planejadas (
 | 36 | DIR-007 Ataque pesado | O | 20 | Pendente |
 | 37 | DIR-007 Ataque pesado | SO | 20 | Pendente |
 
-Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 19 entregas produzidas e aprovadas visualmente de 37; 18 aprovações pendentes (17 direções e 1 revisão extraordinária); integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: caminhada S V01 após autorização; depois Corrida Norte V02 e ataques, nessa ordem proposta; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
+Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 20 entregas produzidas, 19 aprovadas visualmente de 37; 18 aprovações pendentes (17 direções e 1 revisão extraordinária); integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: avaliar caminhada S V01 candidata; depois Corrida Norte V02 e ataques, nessa ordem proposta; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
 
 ## Adendo 005 — 05/12/2026
-Aprovado por Igor. Corrida Norte V01 permanece ativa até V02 aprovada e integrada. Referência: Model Sheet V02, idle N e corridas NE/NO; 12 quadros genuínos, sem espelho. Área média V01 1425 px² vs mediana 1800 (−21%); alerta acima de 15% em área média ou 8% em altura do primeiro quadro (ci-prints/comparativo/alertas.md). Pequenas diferenças naturais aceitas; alertas são investigação, não reprovação automática. V02 deve preservar corpo robusto, mochila, traço e escala coerentes. Sem alterar mecânica. N V01 aprovada; próxima caminhada S mediante autorização.
+Aprovado por Igor. Corrida Norte V01 permanece ativa até V02 aprovada e integrada. Referência: Model Sheet V02, idle N e corridas NE/NO; 12 quadros genuínos, sem espelho. Área média V01 1425 px² vs mediana 1800 (−21%); alerta acima de 15% em área média ou 8% em altura do primeiro quadro (ci-prints/comparativo/alertas.md). Pequenas diferenças naturais aceitas; alertas são investigação, não reprovação automática. V02 deve preservar corpo robusto, mochila, traço e escala coerentes. Sem alterar mecânica. N V01 aprovada; caminhada S autorizada e candidata.
 
 
 ## Reteste Corrida Norte V01 — 05/12/2026
