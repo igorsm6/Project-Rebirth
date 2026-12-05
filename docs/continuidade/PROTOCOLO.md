@@ -22,3 +22,6 @@ ID/versão | data | status (proposta, aprovada conceitualmente, produzida, aprov
 
 ## QA de transparência — reforço 05/12/2026
 Antes de publicar cada candidata padronizada, contar pixels quase pretos opacos por quadro (RGB máximo <10, alfa≥128), investigar discrepâncias, inspecionar original e três escalas em fundos contrastantes claros e coloridos; conectividade sozinha não detecta fundo opaco conectado. Verificar componentes após cada redução, margens e preservação dos quadros não alterados; registrar métricas, evidências e qualquer limpeza. Contagens são sinal de investigação, não limiar universal de aprovação.
+
+## QA de consistência artística — Adendo 005 (05/12/2026)
+Consultar comparativo automático e alertas da família antes da aprovação: diferença de área média >15% ou altura do primeiro quadro >8% frente à mediana das outras direções sinaliza investigação; não é rejeição automática. Aceitar pequenas diferenças naturais, rejeitar divergência de identidade, anatomia, escala ou traço relevantes. Preservar versões ativas até substituição aprovada, validada tecnicamente e integrada.
