@@ -91,6 +91,8 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.4);
             await Hold(lab, new LocomotionInput(0, 0, false, true, false, false), 0.9, "esquiva_norte", 0.25);
             Check(_seen.Contains(LocomotionState.Dodge), "esquiva executada");
+            Check(System.Math.Abs(lab.LastDodgeMs - lab.Loco.Tuning.DodgeDurationMs) < 60 && System.Math.Abs(lab.LastDodgePx - lab.Loco.Tuning.DodgeDistance) < 3,
+                  $"esquiva medida na Godot: {lab.LastDodgeMs:0} ms, {lab.LastDodgePx:0} px (alvo {lab.Loco.Tuning.DodgeDurationMs:0} ms, {lab.Loco.Tuning.DodgeDistance:0} px)");
             await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 1.2, "ataque_leve_norte", 0.45);
             Check(_seen.Contains(LocomotionState.LightAttack), "ataque leve executado");
             await Hold(lab, new LocomotionInput(1, 0, false, false, false, false), 0.3);

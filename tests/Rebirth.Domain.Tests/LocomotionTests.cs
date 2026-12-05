@@ -104,6 +104,7 @@ public class LocomotionTests
     public void EsquivaDuraOTempoConfiguradoEPassaPorTodosOsQuadros()
     {
         var l = New();
+        l.Tuning.DodgeCancelAt = 1.0;                         // sem cancelamento: mede a esquiva inteira
         l.Step(new LocomotionInput(1, 0, false, true, false, false), 0.0);
         Assert.Equal(LocomotionState.Dodge, l.State);
         Assert.True(l.Clip.Clip.TotalMs > 1000);                // GIF original é lento
@@ -116,6 +117,43 @@ public class LocomotionTests
         }
         Assert.InRange(t * 1000, l.Tuning.DodgeDurationMs - 20, l.Tuning.DodgeDurationMs + 20);
         Assert.True(seen.Count >= 15, $"quadros vistos: {seen.Count}");
+    }
+
+    [Theory]
+    [InlineData(500)]
+    [InlineData(600)]
+    [InlineData(700)]
+    public void EsquivaNasDuracoesDeTesteMantemDistancia(double ms)
+    {
+        var l = New();
+        l.Tuning.DodgeDurationMs = ms; l.Tuning.DodgeCancelAt = 1.0;
+        l.Step(new LocomotionInput(0, 0, false, true, false, false), 0.0);
+        double t = 0; float d = 0;
+        while (l.State == LocomotionState.Dodge && t < 5) { var (dx, dy) = l.Step(None, 1 / 60.0); d += MathF.Sqrt(dx * dx + dy * dy); t += 1 / 60.0; }
+        Assert.InRange(t * 1000, ms - 17, ms + 17);
+        Assert.Equal(l.Tuning.DodgeDistance, d, 1);
+    }
+
+    [Fact]
+    public void FimDaEsquivaPodeSerCanceladoAndando()
+    {
+        var l = New();
+        l.Step(new LocomotionInput(1, 0, false, true, false, false), 0.0);
+        double t = 0;
+        while (l.State == LocomotionState.Dodge && t < 5) { l.Step(Move(1, 0), 0.01); t += 0.01; }
+        Assert.Equal(LocomotionState.Walk, l.State);
+        Assert.InRange(t * 1000, l.Tuning.DodgeDurationMs * l.Tuning.DodgeCancelAt - 15, l.Tuning.DodgeDurationMs * l.Tuning.DodgeCancelAt + 15);
+    }
+
+    [Fact]
+    public void EsquivaSemDirecionalNaoCancelaAntes()
+    {
+        var l = New();
+        l.Step(new LocomotionInput(0, 0, false, true, false, false), 0.0);
+        double t = 0;
+        while (l.State == LocomotionState.Dodge && t < 5) { l.Step(None, 0.01); t += 0.01; }
+        Assert.Equal(LocomotionState.Idle, l.State);
+        Assert.InRange(t * 1000, l.Tuning.DodgeDurationMs - 15, l.Tuning.DodgeDurationMs + 15);
     }
 
     [Fact]

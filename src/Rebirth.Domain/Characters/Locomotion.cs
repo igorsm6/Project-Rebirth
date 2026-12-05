@@ -19,7 +19,12 @@ public sealed class LocomotionTuning
     /// uma cambalhota; a animação é tocada mais rápida (todos os quadros, sem pular) para caber aqui.
     /// 0 = usar a duração original do GIF.
     /// </summary>
-    public double DodgeDurationMs { get; set; } = 560;
+    public double DodgeDurationMs { get; set; } = 600;
+    /// <summary>
+    /// Recuperação: a partir desta fração da esquiva (0–1), mover o direcional já sai andando/correndo
+    /// e um novo comando já começa, sem esperar a cambalhota terminar. 1 = travar até o fim.
+    /// </summary>
+    public double DodgeCancelAt { get; set; } = 0.8;
     public float AttackLunge { get; set; } = 6f;    // avanço pequeno durante o golpe
     public float DeadZone { get; set; } = 0.2f;
     /// <summary>Janela em que um botão apertado durante outra ação fica guardado e sai logo depois (ms).</summary>
@@ -105,13 +110,15 @@ public sealed class Locomotion
             double prevProgress = Math.Clamp(_actionMs / total, 0, 1);
             _actionMs += clipMs;
             double progress = Math.Clamp(_actionMs / total, 0, 1);
+            bool canCancel = State == LocomotionState.Dodge && progress >= Tuning.DodgeCancelAt && (moving || _buffered.HasValue);
+            if (canCancel) progress = 1;   // entrega o pedacinho final da distância (a curva já desacelerou: ~3%)
             float dist = State switch
             {
                 LocomotionState.Dodge => Tuning.DodgeDistance * (float)(Ease(progress) - Ease(prevProgress)),
                 _ => Tuning.AttackLunge * (float)(Lunge(progress) - Lunge(prevProgress)),
             };
             var move = (_actionDir.x * dist, _actionDir.y * dist);
-            if (_actionMs >= total)
+            if (_actionMs >= total || canCancel)
             {
                 if (moving) Facing = DirectionResolver.FromVector(input.MoveX, input.MoveY, Facing, Tuning.DeadZone);
                 if (_buffered.HasValue)

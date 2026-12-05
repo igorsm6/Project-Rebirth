@@ -45,7 +45,12 @@ public partial class AnimationLab : Node2D
     private ClipView _hdView = null!, _gameView = null!;
     private Label _hdLabel = null!;
     private HSlider _walk = null!, _run = null!, _dodge = null!;
-    private Label _walkV = null!, _runV = null!, _dodgeV = null!;
+    private Label _walkV = null!, _runV = null!, _dodgeV = null!, _dodgeStats = null!;
+    private HSlider _dodgeDur = null!;
+    // medição da esquiva (QA-LAB-001): tempo real, distância, FPS
+    private bool _wasDodging; private double _dodgeT; private Vector2 _dodgeFrom; private int _dodgeFrames;
+    public double LastDodgeMs { get; private set; }
+    public float LastDodgePx { get; private set; }
 
     /// <summary>Entrada simulada (usada pelo teste automático). Quando presente, substitui o teclado.</summary>
     public LocomotionInput? SimulatedInput;
@@ -122,7 +127,18 @@ public partial class AnimationLab : Node2D
         _playBox.AddChild(SliderRow("Caminhada", 20, 140, Loco.Tuning.WalkSpeed, v => Loco.Tuning.WalkSpeed = (float)v, out _walk, out _walkV));
         _playBox.AddChild(SliderRow("Corrida", 40, 260, Loco.Tuning.RunSpeed, v => Loco.Tuning.RunSpeed = (float)v, out _run, out _runV));
         _playBox.AddChild(SliderRow("Esquiva", 0, 160, Loco.Tuning.DodgeDistance, v => Loco.Tuning.DodgeDistance = (float)v, out _dodge, out _dodgeV, "px"));
-        _playBox.AddChild(SliderRow("Duração", 300, 1600, Loco.Tuning.DodgeDurationMs, v => Loco.Tuning.DodgeDurationMs = v, out _, out _, "ms"));
+        _playBox.AddChild(SliderRow("Duração", 300, 1600, Loco.Tuning.DodgeDurationMs, v => Loco.Tuning.DodgeDurationMs = v, out _dodgeDur, out _, "ms"));
+        var presets = new HBoxContainer();
+        presets.AddChild(UiTheme.Label("Teste A/B:", 13)); 
+        foreach (var (key, ms) in new[] { (1, 500), (2, 600), (3, 700) })
+        {
+            int v = ms;
+            var b = UiTheme.Btn($"{key}: {ms / 1000.0:0.00} s", () => _dodgeDur.Value = v);
+            presets.AddChild(b);
+        }
+        _playBox.AddChild(presets);
+        _dodgeStats = UiTheme.Label("Última esquiva: —", 13, UiTheme.Marfim);
+        _playBox.AddChild(_dodgeStats);
 
         // modo inspecionar
         _inspectBox = new VBoxContainer();
@@ -167,7 +183,7 @@ public partial class AnimationLab : Node2D
         box.AddChild(legend);
         box.AddChild(UiTheme.Label($"{Catalog.TotalAvailable} de {Catalog.TotalSlots} disponíveis", 13, UiTheme.Marfim));
 
-        _help = UiTheme.Label("WASD/setas: andar · Shift: correr · Espaço: esquiva · J: ataque leve · K: ataque pesado · Tab: trocar modo · P: pausa · , . : quadro a quadro · Controle: analógico, A esquiva, X/Y ataques, RB correr", 12, new Color(UiTheme.Marfim, 0.7f));
+        _help = UiTheme.Label("WASD/setas: andar · Shift: correr · Espaço: esquiva · J: ataque leve · K: ataque pesado · 1/2/3: esquiva 0,50/0,60/0,70 s · Tab: trocar modo · P: pausa · , . : quadro a quadro · Controle: analógico, A esquiva, X/Y ataques, RB correr", 12, new Color(UiTheme.Marfim, 0.7f));
         box.AddChild(_help);
 
         // ---- comparação 64 px × HD (canto inferior esquerdo) ----
@@ -203,6 +219,20 @@ public partial class AnimationLab : Node2D
         var c = new CheckBox { Text = text, FocusMode = Control.FocusModeEnum.None };
         c.Toggled += on => onToggle(on);
         return c;
+    }
+
+    private void MeasureDodge(double delta)
+    {
+        bool dodging = Loco.State == LocomotionState.Dodge;
+        if (dodging && !_wasDodging) { _dodgeT = 0; _dodgeFrames = 0; _dodgeFrom = _fox.Position; }
+        if (dodging) { _dodgeT += delta; _dodgeFrames++; }
+        if (!dodging && _wasDodging)
+        {
+            LastDodgeMs = _dodgeT * 1000; LastDodgePx = _fox.Position.DistanceTo(_dodgeFrom);
+            double fps = _dodgeT > 0 ? _dodgeFrames / _dodgeT : 0;
+            _dodgeStats.Text = $"Última esquiva: {LastDodgeMs:0} ms · {LastDodgePx:0} px · {fps:0} FPS";
+        }
+        _wasDodging = dodging;
     }
 
     private static Control SliderRow(string name, double min, double max, double value, Action<double> set, out HSlider slider, out Label valueLabel, string unit = "px/s")
@@ -274,9 +304,13 @@ public partial class AnimationLab : Node2D
                 Input.GetAxis("move_left", "move_right"), Input.GetAxis("move_up", "move_down"),
                 Input.IsActionPressed("run"), Input.IsActionJustPressed("dodge"),
                 Input.IsActionJustPressed("attack_light"), Input.IsActionJustPressed("attack_heavy"));
+            if (Input.IsActionJustPressed("lab_dodge_preset_1")) _dodgeDur.Value = 500;
+            if (Input.IsActionJustPressed("lab_dodge_preset_2")) _dodgeDur.Value = 600;
+            if (Input.IsActionJustPressed("lab_dodge_preset_3")) _dodgeDur.Value = 700;
             var (dx, dy) = Loco.Step(input, delta);
             var p = _fox.Position + new Vector2(dx, dy);
             _fox.Position = new Vector2(Mathf.Clamp(p.X, 16, Ground.Width - 16), Mathf.Clamp(p.Y, 40, Ground.Height - 6));
+            MeasureDodge(delta);
             resolved = Loco.Clip;
             frame = Loco.CurrentFrame;
             stateText = $"{StateName(Loco.State)} · {Loco.Facing.DisplayName()}";

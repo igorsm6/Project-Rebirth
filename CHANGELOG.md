@@ -1,9 +1,12 @@
 # Registro de mudanças
 
-## 0.0.3 — Esquiva mais rápida (05/12/2026)
-- Teste do Igor no .exe: a esquiva estava lenta e travada. Os GIFs da esquiva duram 1280–1600 ms; agora a animação toca acelerada (todos os quadros, sem pular) para durar **560 ms**, e a distância subiu de 72 para 80 px.
-- Animation Lab: novo controle "Duração" da esquiva (300–1600 ms) para ajustar ao vivo; o painel mostra a velocidade de reprodução. Distância da esquiva agora aparece em px (antes dizia px/s por engano).
-- Ajuste de jogabilidade em teste, não decisão de arte; valores finais dependem da validação do Igor.
+## 0.0.3 — Esquiva: investigação QA-LAB-001 (05/12/2026)
+- Causa da esquiva lenta/travada: o estado durava o GIF inteiro (16 quadros, 1280–1600 ms) e travava comando e direção do início ao fim.
+- Esquiva agora com duração configurável, padrão **600 ms**: a animação toca acelerada, com todos os quadros e sem alterar os GIFs. Distância 80 px (antes 72), deslocamento preso ao progresso da animação.
+- Recuperação: a partir de 80% da esquiva, mover o direcional sai andando/correndo e um comando guardado começa na hora; sem direcional, a esquiva vai até o fim.
+- Animation Lab: controle "Duração", botões e teclas **1/2/3 = 0,50/0,60/0,70 s** para o teste A/B, medição da última esquiva (ms, px, FPS); distância em px (antes dizia px/s).
+- Testes: duração e distância em 0,50/0,60/0,70 s, cancelamento, todos os quadros exibidos; o teste da Godot mede a esquiva real no motor.
+- Valores em teste, não decisão final: dependem dos testes jogáveis do Igor (QA-LAB-001). Modo Inspecionar mantém o tempo original dos GIFs.
 
 ## 0.0.2 — DIR-002 Idle Nordeste V01 (05/12/2026)
 - Arte: integrado o **parado Nordeste** (DIR-002 Idle Nordeste V01, DIR-R01), 8 quadros de 150 ms (loop de 1200 ms), no quadro e pivô atuais da família (mestre 192×280, jogo 48×70, HD 96×140). Aprovado visualmente; **validação jogável no Animation Lab pendente** (`validacao_jogavel: "pendente"` no `fox.json`).
