@@ -161,3 +161,6 @@ Igor, ao ver `ci-prints/comparativo/caminhada.png`: "quero que as caminhadas fiq
 
 ## DIR-003 Caminhada Oeste V01 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.15. Só caminhada.O mudou; Sul intacta. Ponto para o Lab: centro alterna ≈ 6 px entre pares de quadros. Validação jogável pendente (Igor); QA-LAB-002 aberto.
+
+## Adendo 004 — uniformização das oito caminhadas (05/12/2026)
+Decisão de Igor registrada por Claude no commit 5014e14 e confirmada pelo encaminhamento de Igor: todas as caminhadas no mesmo traço. DIR-R01 33→36, acrescentar NE, N e S (8 quadros cada), além de SE/SO do Adendo 003. Revogada preservação intacta da caminhada S. Preservar L/NO/O aprovadas. 15/36 produzidas e aprovadas visualmente; 21 restantes. Ordem proposta SE, SO, NE, N, S, ataques leves e pesados. Model Sheet V02 e idle correspondente obrigatórios, sem espelho. Comparativo ci-prints/comparativo/caminhada.png. Nenhum ativo alterado neste adendo. Esquivas Sul/SO visualmente aprovadas, verificar integração atual; QA-LAB-001 A/B pendente.
