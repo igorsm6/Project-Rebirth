@@ -1,5 +1,10 @@
 # Registro de mudanças
 
+## 0.0.3 — Esquiva mais rápida (05/12/2026)
+- Teste do Igor no .exe: a esquiva estava lenta e travada. Os GIFs da esquiva duram 1280–1600 ms; agora a animação toca acelerada (todos os quadros, sem pular) para durar **560 ms**, e a distância subiu de 72 para 80 px.
+- Animation Lab: novo controle "Duração" da esquiva (300–1600 ms) para ajustar ao vivo; o painel mostra a velocidade de reprodução. Distância da esquiva agora aparece em px (antes dizia px/s por engano).
+- Ajuste de jogabilidade em teste, não decisão de arte; valores finais dependem da validação do Igor.
+
 ## 0.0.2 — DIR-002 Idle Nordeste V01 (05/12/2026)
 - Arte: integrado o **parado Nordeste** (DIR-002 Idle Nordeste V01, DIR-R01), 8 quadros de 150 ms (loop de 1200 ms), no quadro e pivô atuais da família (mestre 192×280, jogo 48×70, HD 96×140). Aprovado visualmente; **validação jogável no Animation Lab pendente** (`validacao_jogavel: "pendente"` no `fox.json`).
 - Os demais 42 sprites e o restante do catálogo ficaram idênticos (conferido pixel a pixel).

@@ -13,7 +13,13 @@ public sealed class LocomotionTuning
 {
     public float WalkSpeed { get; set; } = 62f;     // px de jogo por segundo
     public float RunSpeed { get; set; } = 120f;
-    public float DodgeDistance { get; set; } = 72f; // distância total da cambalhota
+    public float DodgeDistance { get; set; } = 80f; // distância total da cambalhota
+    /// <summary>
+    /// Duração da esquiva no jogo (ms). Os GIFs da esquiva duram 1280–1600 ms, lento demais para
+    /// uma cambalhota; a animação é tocada mais rápida (todos os quadros, sem pular) para caber aqui.
+    /// 0 = usar a duração original do GIF.
+    /// </summary>
+    public double DodgeDurationMs { get; set; } = 560;
     public float AttackLunge { get; set; } = 6f;    // avanço pequeno durante o golpe
     public float DeadZone { get; set; } = 0.2f;
     /// <summary>Janela em que um botão apertado durante outra ação fica guardado e sai logo depois (ms).</summary>
@@ -22,8 +28,9 @@ public sealed class LocomotionTuning
 
 /// <summary>
 /// Máquina de estados do protagonista. Não conhece a Godot: recebe entrada e tempo, devolve
-/// estado, direção, deslocamento e qual animação tocar. Ações (esquiva, ataques) duram exatamente
-/// o tempo da animação correspondente, e a direção fica travada enquanto duram.
+/// estado, direção, deslocamento e qual animação tocar. Ataques duram exatamente o tempo da
+/// animação; a esquiva dura <see cref="LocomotionTuning.DodgeDurationMs"/> (a animação toca acelerada,
+/// sem pular quadros). A direção fica travada enquanto a ação dura.
 /// </summary>
 public sealed class Locomotion
 {
@@ -60,6 +67,13 @@ public sealed class Locomotion
 
     public bool InAction => State is LocomotionState.Dodge or LocomotionState.LightAttack or LocomotionState.HeavyAttack;
 
+    /// <summary>Velocidade de reprodução da animação atual (1 = tempo original do GIF).</summary>
+    public double PlaybackRate => State == LocomotionState.Dodge && Tuning.DodgeDurationMs > 0
+        ? Clip.Clip.TotalMs / Tuning.DodgeDurationMs : 1.0;
+
+    /// <summary>Duração real da ação atual, em ms de jogo.</summary>
+    public double ActionDurationMs => Clip.Clip.TotalMs / PlaybackRate;
+
     /// <summary>Quadro atual da animação (ações não repetem; locomoção repete).</summary>
     public int CurrentFrame => Clip.Clip.FrameAt(StateTimeMs, loop: !InAction);
 
@@ -85,10 +99,11 @@ public sealed class Locomotion
             var pressed = input.DodgePressed ? LocomotionState.Dodge : input.HeavyPressed ? LocomotionState.HeavyAttack : input.LightPressed ? LocomotionState.LightAttack : (LocomotionState?)null;
             if (pressed.HasValue) { _buffered = pressed; _bufferLeftMs = Tuning.InputBufferMs; }
             else if (_buffered.HasValue && (_bufferLeftMs -= dtMs) <= 0) _buffered = null;
-            StateTimeMs += dtMs;
+            double clipMs = dtMs * PlaybackRate;   // tempo no relógio da animação
+            StateTimeMs += clipMs;
             double total = Clip.Clip.TotalMs;
             double prevProgress = Math.Clamp(_actionMs / total, 0, 1);
-            _actionMs += dtMs;
+            _actionMs += clipMs;
             double progress = Math.Clamp(_actionMs / total, 0, 1);
             float dist = State switch
             {

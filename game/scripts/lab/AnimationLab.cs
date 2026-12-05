@@ -121,7 +121,8 @@ public partial class AnimationLab : Node2D
         _playBox.AddChild(UiTheme.Label("Velocidades (para os pés não deslizarem)", 13, UiTheme.VerdeRenascimento));
         _playBox.AddChild(SliderRow("Caminhada", 20, 140, Loco.Tuning.WalkSpeed, v => Loco.Tuning.WalkSpeed = (float)v, out _walk, out _walkV));
         _playBox.AddChild(SliderRow("Corrida", 40, 260, Loco.Tuning.RunSpeed, v => Loco.Tuning.RunSpeed = (float)v, out _run, out _runV));
-        _playBox.AddChild(SliderRow("Esquiva", 0, 160, Loco.Tuning.DodgeDistance, v => Loco.Tuning.DodgeDistance = (float)v, out _dodge, out _dodgeV));
+        _playBox.AddChild(SliderRow("Esquiva", 0, 160, Loco.Tuning.DodgeDistance, v => Loco.Tuning.DodgeDistance = (float)v, out _dodge, out _dodgeV, "px"));
+        _playBox.AddChild(SliderRow("Duração", 300, 1600, Loco.Tuning.DodgeDurationMs, v => Loco.Tuning.DodgeDurationMs = v, out _, out _, "ms"));
 
         // modo inspecionar
         _inspectBox = new VBoxContainer();
@@ -204,15 +205,15 @@ public partial class AnimationLab : Node2D
         return c;
     }
 
-    private static Control SliderRow(string name, double min, double max, double value, Action<double> set, out HSlider slider, out Label valueLabel)
+    private static Control SliderRow(string name, double min, double max, double value, Action<double> set, out HSlider slider, out Label valueLabel, string unit = "px/s")
     {
         var row = new HBoxContainer();
         var l = UiTheme.Label(name, 13); l.CustomMinimumSize = new Vector2(80, 0); l.AutowrapMode = TextServer.AutowrapMode.Off;
         row.AddChild(l);
         var s = new HSlider { MinValue = min, MaxValue = max, Step = 1, Value = value, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(150, 24) };
         var v = UiTheme.Label($"{value:0}", 13, UiTheme.Ouro); v.CustomMinimumSize = new Vector2(70, 0); v.AutowrapMode = TextServer.AutowrapMode.Off;
-        s.ValueChanged += x => { set(x); v.Text = $"{x:0} px/s"; };
-        v.Text = $"{value:0} px/s";
+        s.ValueChanged += x => { set(x); v.Text = $"{x:0} {unit}"; };
+        v.Text = $"{value:0} {unit}";
         row.AddChild(s); row.AddChild(v);
         slider = s; valueLabel = v;
         return row;
@@ -312,7 +313,8 @@ public partial class AnimationLab : Node2D
         _stateLabel.Text = stateText;
         _clipLabel.Text = $"Animação: {resolved.Clip.Family} {resolved.Clip.Direction.Code()} — {UiTheme.StateName(resolved.Clip.State)}\nOrigem: {resolved.Clip.Source}";
         _clipLabel.AddThemeColorOverride("font_color", UiTheme.StateColor(resolved.Clip.State));
-        _frameLabel.Text = $"Quadro {frame + 1}/{resolved.Clip.FrameCount} · {resolved.Clip.FrameDurationsMs[frame]} ms · ciclo {resolved.Clip.TotalMs} ms" + (Mode == LabMode.Inspect ? $" · {_speed}×" : "");
+        _frameLabel.Text = $"Quadro {frame + 1}/{resolved.Clip.FrameCount} · {resolved.Clip.FrameDurationsMs[frame]} ms · ciclo {resolved.Clip.TotalMs} ms"
+            + (Mode == LabMode.Inspect ? $" · {_speed}×" : Loco.PlaybackRate != 1.0 ? $" · tocando em {Loco.ActionDurationMs:0} ms ({Loco.PlaybackRate:0.0}×)" : "");
 
         if (resolved.IsFallback)
         {
