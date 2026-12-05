@@ -143,3 +143,6 @@ Igor autorizou produção. 14/33 produzidas, 13/33 aprovadas visualmente. 16 qua
 
 ## Esquiva Oeste V01 aprovada (05/12/2026)
 Igor aprovou visualmente. Separação corrigida por 16 componentes conectados da folha original, sem recorte nas três resoluções. 14/33 produzidas e aprovadas. Escala 0,914474, 16 quadros/600ms, pés inicial/final 70/70 jogo. Integração Claude e validação jogável pendentes. Próxima SO após autorização. Nenhum ativo alterado.
+
+## DIR-005 Esquiva Oeste V01 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.13 (commit 6c2d36c). Só esquiva.O mudou; anterior preservada. Mecânica inalterada. Pontos para o Lab: fluidez 8–9, salto de ≈ 4 px no centro nos quadros 10–11, rolagem rente ao chão (as outras esquivas novas sobem), transições NO/O/SO (SO ainda é espelho do Sudeste antigo). Validação jogável pendente (Igor); QA-LAB-001/002 abertos.

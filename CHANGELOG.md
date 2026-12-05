@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.13 — DIR-005 Esquiva Oeste V01 (05/12/2026)
+- Arte: integrada a **esquiva Oeste V01** (aprovada visualmente pelo Igor, commit 6c2d36c), 16 quadros genuínos, [40, 40, 30, 40] × 4 = 600 ms, escala das demais esquivas novas, via `INTEGRADAS`. Substitui DIR-005/Oeste_62.gif (1600 ms), preservada em `art-source/characters/fox/substituidas/esquiva_O_Oeste_62/`. Esquivas agora: SE, L, NE, N, NO e O novas; SO espelho provisório do Sudeste antigo; S falta.
+- Só esquiva.O mudou (conferido pixel a pixel); quadro da família intacto; catálogo idêntico ao `catalogo_patch.json`. Mecânica inalterada (600 ms, 80 px, saída a 80%).
+- Conferência técnica (64 px): 1 componente por quadro nas três escalas (zero pixels soltos), alfa duro, sem tocar bordas; pés no pivô do início ao fim e base entre 66 e 69 em todos os quadros (rola no chão, diferente das outras esquivas novas, que sobem 8–13 px). Centro horizontal 35,5–37,8, exceto quadros 10–11 (40,7/39,2, ≈ 4 px para a direita).
+- Testes: a esquiva "lenta" usada para medir a aceleração passou a ser a do Sudoeste (espelho de 1440 ms), já que a do Oeste agora tem 600 ms. Teste da Godot: esquivas S → SE → L → NE → N → NO → O → SO em sequência; prints dos quadros 1, 8, 9, 10 e 16.
+
 ## 0.0.12 — DIR-005 Esquiva Noroeste V05 (05/12/2026)
 - Arte: integrada a **esquiva Noroeste V05** (aprovada visualmente pelo Igor, commit 9a33763), 16 quadros genuínos, [40, 40, 30, 40] × 4 = 600 ms, mesma escala de N/NE/L/SE, via `INTEGRADAS`. Substitui DIR-005/Noroeste_06.gif, preservada em `art-source/characters/fox/substituidas/esquiva_NO_Noroeste_06/`. Com isso, as esquivas SE, L, NE, N e NO são novas; O é a do backup; SO segue espelho provisório; S falta.
 - Só esquiva.NO mudou (conferido pixel a pixel); quadro da família intacto; catálogo idêntico ao `catalogo_patch.json`. Mecânica inalterada (600 ms, 80 px, saída a 80%).
