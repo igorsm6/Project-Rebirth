@@ -47,3 +47,5 @@
 - 05/12/2026 — Igor solicitou revisão de cauda e direção da Esquiva NE V01, pernas esticadas V02, aprovou visualmente V03 com joelhos recolhidos. Padronizada para integração; validação jogável pendente.
 
 - 05/12/2026 — Igor autorizou Esquiva Norte V01, candidata produzida, revisão direcional recomendada; aprovação visual pendente.
+
+- 05/12/2026 — Igor solicitou refazer quadros 8–10 da Esquiva Norte V01, aprovou visualmente V02; padronizada para integração, ressalvas registradas; validação jogável pendente.
