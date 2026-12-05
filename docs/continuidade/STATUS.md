@@ -26,3 +26,6 @@ Igor aprovou V01; 2/28 aprovadas visualmente, 1/28 integrada, 0/28 validadas jog
 
 ## Primeiro teste Windows — QA-LAB-001
 Igor confirmou execução jogável no Windows e relatou esquiva lenta/travada. Evidência privada: gravação de 49,73s; ver docs/qualidade/QA-LAB-001.md. Investigação de timing e controle pendente, sem alterar código ou validar definitivamente as animações. Próxima produção artística continua corrida Norte após autorização.
+
+## DIR-004 Corrida Norte V01 — produção candidata (05/12/2026)
+Igor autorizou produção enquanto Claude investiga QA-LAB-001. GIF 12 quadros 60ms, loop 720ms experimental, referência e prompt em art-source/characters/fox/candidatas/DIR-004_Corrida_Norte_V01/. Aguarda aprovação visual. Catálogo observado 43/48; Idle NO ainda não integrada. Próximo passo avaliar corrida Norte; não alterar esquiva nem integrar candidato antes de aprovação.

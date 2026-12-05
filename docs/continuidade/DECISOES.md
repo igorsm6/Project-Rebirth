@@ -7,3 +7,5 @@
 - 05/12/2026 — DIR-002 Idle Noroeste V01: Igor aprovou início de produção seguindo PR-CONT-001. GIF candidato e ficha técnica publicados; aprovação visual e jogável pendentes.
 
 - 05/12/2026 — DIR-002 Idle Noroeste V01 aprovada visualmente por Igor; padronizada e entregue ao fluxo de integração, validação jogável pendente.
+
+- 05/12/2026 — Igor autorizou DIR-004 Corrida Norte V01 em paralelo com QA-LAB-001; candidato gerado e aguardando avaliação visual.
