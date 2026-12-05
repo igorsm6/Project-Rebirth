@@ -83,3 +83,6 @@ Integrada conforme CHANGELOG 0.0.7 (commit b625fa9); só caminhada.L mudou, Sul 
 
 ## Caminhada Oeste V01 aprovada (05/12/2026)
 7/31 produzidas e aprovadas visualmente. Oeste padronizada na pasta art-source/characters/fox/candidatas/DIR-003_Caminhada_Oeste_V01/, redução 1,99% do alvo, sem recorte. Integração e validação pendentes. Correções de locomoção visualmente concluídas; revisar Lab QA-LAB-002 após integração de L/O e demais aprovadas; próxima produção proposta DIR-005 Esquiva Sul (16 quadros), após autorização. Preservar Sul, não ampliar escopo sem aprovação.
+
+## Esquiva Sul V01 candidata (05/12/2026)
+Igor autorizou geração DIR-005. 8/31 produzidas, 7/31 aprovadas visualmente. 16 quadros, 600ms experimental, pasta art-source/characters/fox/candidatas/DIR-005_Esquiva_Sul_V01/. Aguarda avaliação visual; conferir rotação/aterrissagem e contornos. QA-LAB-001 e QA-LAB-002 continuam pendentes de validação humana. Não integrar até aprovação.

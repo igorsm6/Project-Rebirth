@@ -29,3 +29,5 @@
 - 05/12/2026 — Igor autorizou Caminhada Oeste V01; candidato produzido, aprovação visual pendente.
 
 - 05/12/2026 — Igor aprovou visualmente Caminhada Oeste V01; padronizada e entregue para integração, QA-LAB-002 ainda pendente.
+
+- 05/12/2026 — Igor autorizou DIR-005 Esquiva Sul V01, candidato produzido com 16 quadros e timing experimental de 600ms; aguarda aprovação visual.
