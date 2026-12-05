@@ -42,7 +42,7 @@ FAMILIES = {
     'corrida': {'L': 'DIR-004/Leste_03.gif', 'NE': 'DIR-004/Nordeste_32.gif', 'NO': 'DIR-004/Noroeste_46.gif', 'O': 'DIR-004/Oeste_19.gif',
                 'SO': 'DIR-004/Sudoeste_21.gif', 'S': 'DIR-004/Sul_44.gif'},   # SE: INTEGRADAS (antes espelho:SO)
     'esquiva': {'NE': 'DIR-005/Nordeste_candidato_20.gif', 'NO': 'DIR-005/Noroeste_06.gif', 'N': 'DIR-005/Norte_candidato_00.gif',
-                # SE, L, NE e N: a saída vem de INTEGRADAS (as entradas abaixo seguem só para o quadro comum e os espelhos). Sudeste_V02_71 continua aqui só como fonte do espelho provisório do SO;
+                # SE, L, NE, N e NO: a saída vem de INTEGRADAS (as entradas abaixo seguem só para o quadro comum e os espelhos). Sudeste_V02_71 continua aqui só como fonte do espelho provisório do SO;
                 # 'espelho:O' do L fica só para manter o quadro comum da família igual
                 'O': 'DIR-005/Oeste_62.gif', 'SE': 'DIR-005/Sudeste_V02_71.gif', 'L': 'espelho:O',
                 # 'Sudoeste_11.gif' rola para a DIREITA (duplicata do Sudeste); o Sudoeste real não existe
@@ -99,6 +99,11 @@ INTEGRADAS = {
         'N': {'origem': 'DIR-005/DIR-005_Esquiva_Norte_V02.gif',
               'pasta': 'art-source/characters/fox/candidatas/DIR-005_Esquiva_Norte_V02',
               'quadros': 16, 'duracoes_ms': [40, 40, 30, 40] * 4, 'validacao_jogavel': 'pendente'},
+        # DIR-005 Esquiva Noroeste V05 — aprovada visualmente em 05/12/2026 (commit 9a33763); 16 quadros genuínos,
+        # 600 ms, mesma escala de N/NE/L/SE. Substitui Noroeste_06 na saída.
+        'NO': {'origem': 'DIR-005/DIR-005_Esquiva_Noroeste_V05.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-005_Esquiva_Noroeste_V05',
+               'quadros': 16, 'duracoes_ms': [40, 40, 30, 40] * 4, 'validacao_jogavel': 'pendente'},
     },
     'corrida': {
         # DIR-004 Corrida Sudeste V01 — aprovada visualmente em 05/12/2026; substitui o espelho provisório do SO.

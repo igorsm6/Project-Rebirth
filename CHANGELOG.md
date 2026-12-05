@@ -1,5 +1,12 @@
 # Registro de mudanças
 
+## 0.0.12 — DIR-005 Esquiva Noroeste V05 (05/12/2026)
+- Arte: integrada a **esquiva Noroeste V05** (aprovada visualmente pelo Igor, commit 9a33763), 16 quadros genuínos, [40, 40, 30, 40] × 4 = 600 ms, mesma escala de N/NE/L/SE, via `INTEGRADAS`. Substitui DIR-005/Noroeste_06.gif, preservada em `art-source/characters/fox/substituidas/esquiva_NO_Noroeste_06/`. Com isso, as esquivas SE, L, NE, N e NO são novas; O é a do backup; SO segue espelho provisório; S falta.
+- Só esquiva.NO mudou (conferido pixel a pixel); quadro da família intacto; catálogo idêntico ao `catalogo_patch.json`. Mecânica inalterada (600 ms, 80 px, saída a 80%).
+- Conferência técnica (64 px): 1 componente por quadro nas três escalas (zero pixels soltos), alfa duro, sem tocar bordas; pés inicial/final no pivô (69/69). Centro horizontal 42,3 → 39,5 entre o 1º e o último quadro (≈ 3 px) e entre 35,5 e 42,3 ao longo da rolagem. Quadros 8–12 acima do chão (9: ≈ 13 px), como nas outras esquivas novas. Área do 1º quadro ≈ 1880 px² (NE 1730, SE 2220, N 1460).
+- Adendo 003 da DIR-R01 (caminhadas SE e SO a produzir) registrado pelo ChatGPT; nenhuma caminhada alterada aqui.
+- Teste da Godot: esquivas S → SE → L → NE → N → NO → O em sequência com medição; prints dos quadros 1, 7–10 e 16 no Inspecionar.
+
 ## 0.0.11 — DIR-005 Esquiva Norte V02 (05/12/2026)
 - Arte: integrada a **esquiva Norte V02** (aprovada visualmente pelo Igor, commit b1ad20f), 16 quadros genuínos, [40, 40, 30, 40] × 4 = 600 ms, mesma escala de NE/L/SE, via `INTEGRADAS`. Substitui DIR-005/Norte_candidato_00.gif, preservada em `art-source/characters/fox/substituidas/esquiva_N_Norte_candidato_00/`.
 - Só esquiva.N mudou (conferido pixel a pixel); quadro da família intacto; catálogo idêntico ao `catalogo_patch.json`. Mecânica inalterada (600 ms, 80 px, saída a 80%).
