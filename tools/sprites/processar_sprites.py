@@ -37,7 +37,7 @@ FAMILIES = {
                'SE': 'DIR-002/Sudeste_68.gif', 'SO': 'DIR-002/Sudoeste_candidato_61.gif'},
     'caminhada': {'NE': 'DIR-003/Nordeste_51.gif', 'N': 'DIR-003/Norte_47.gif', 'O': 'DIR-003/Oeste_48.gif',
                   'SE': 'DIR-003/Sudeste_25.gif', 'SO': 'DIR-003/Sudoeste_60.gif', 'S': var('38')},
-                  # L, NO, O e SE: INTEGRADAS (O e SE: as entradas abaixo ficam só para o quadro comum). Histórico do L: DIR-003/Leste_52.gif (QA-LAB-002, estilo divergente do idle).
+                  # L, NO, O, SE e SO: INTEGRADAS (O, SE e SO: as entradas abaixo ficam só para o quadro comum). Histórico do L: DIR-003/Leste_52.gif (QA-LAB-002, estilo divergente do idle).
                   # Histórico do NO: var('40') era pose quase parada; depois espelho provisório do NE
     'corrida': {'L': 'DIR-004/Leste_03.gif', 'NE': 'DIR-004/Nordeste_32.gif', 'NO': 'DIR-004/Noroeste_46.gif', 'O': 'DIR-004/Oeste_19.gif',
                 'SO': 'DIR-004/Sudoeste_21.gif', 'S': 'DIR-004/Sul_44.gif'},   # SE: INTEGRADAS (antes espelho:SO)
@@ -91,6 +91,12 @@ INTEGRADAS = {
         'SE': {'origem': 'DIR-003/DIR-003_Caminhada_Sudeste_V02.gif',
                'pasta': 'art-source/characters/fox/candidatas/DIR-003_Caminhada_Sudeste_V02',
                'quadros': 8, 'duracoes_ms': [110] * 8, 'validacao_jogavel': 'pendente'},
+        # DIR-003 Caminhada Sudoeste V05 — reaprovada em 05/12/2026 (alfa do quadro 8 corrigido; V04 bloqueada em 5be6f39);
+        # substitui Sudoeste_60 na saída (Sudoeste_60 segue como entrada só para o quadro comum).
+        'SO': {'origem': 'DIR-003/DIR-003_Caminhada_Sudoeste_V05.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-003_Caminhada_Sudoeste_V05',
+               'quadros': 8, 'duracoes_ms': [110] * 8, 'validacao_jogavel': 'pendente',
+               'pixels_soltos_removidos': 1},
     },
     'esquiva': {
         # DIR-005 Esquiva Sudeste V03 — aprovada visualmente em 05/12/2026 (commit 1766a0a); 16 quadros genuínos, 600 ms.

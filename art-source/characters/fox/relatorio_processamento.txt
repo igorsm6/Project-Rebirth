@@ -43,6 +43,7 @@ caminhada      SE  DIR-003/DIR-003_Caminhada_Sudeste_V02.gif        INTEGRADA (f
 caminhada      L   DIR-003/DIR-003_Caminhada_Leste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      NO  DIR-003/DIR-003_Caminhada_Noroeste_V02.gif       INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      O   DIR-003/DIR-003_Caminhada_Oeste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)
+caminhada      SO  DIR-003/DIR-003_Caminhada_Sudoeste_V05.gif       INTEGRADA (folhas prontas, copiadas sem reprocessar)
 corrida        SE  DIR-004/DIR-004_Corrida_Sudeste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)
 corrida        N   DIR-004/DIR-004_Corrida_Norte_V01.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
 esquiva        S   DIR-005/DIR-005_Esquiva_Sul_V01.gif              INTEGRADA (folhas prontas, copiadas sem reprocessar)

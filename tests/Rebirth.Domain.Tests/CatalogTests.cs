@@ -209,6 +209,7 @@ public class CatalogTests
     [InlineData("corrida", Direction8.N, "DIR-004/DIR-004_Corrida_Norte_V01.gif", 12, 720)]
     [InlineData("esquiva", Direction8.S, "DIR-005/DIR-005_Esquiva_Sul_V01.gif", 16, 600)]
     [InlineData("esquiva", Direction8.SO, "DIR-005/DIR-005_Esquiva_Sudoeste_V01.gif", 16, 600)]
+    [InlineData("caminhada", Direction8.SO, "DIR-003/DIR-003_Caminhada_Sudoeste_V05.gif", 8, 880)]
     public void AprovadasDaAuditoriaIntegradas(string fam, Direction8 d, string origem, int quadros, int totalMs)
     {
         var r = Real().Resolve(fam, d);

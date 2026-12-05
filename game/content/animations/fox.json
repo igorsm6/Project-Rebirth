@@ -367,7 +367,7 @@
     },
     "SO": {
      "estado": "aprovado",
-     "origem": "DIR-003/Sudoeste_60.gif",
+     "origem": "DIR-003/DIR-003_Caminhada_Sudoeste_V05.gif",
      "quadros": 8,
      "duracoes_ms": [
       110,
@@ -382,7 +382,9 @@
      "arquivo_mestre": "mestre/caminhada/caminhada_SO.png",
      "arquivo_jogo": "jogo_64/caminhada/caminhada_SO.png",
      "arquivo_hd": "hd_128/caminhada/caminhada_SO.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 1,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     }
    }
   },
