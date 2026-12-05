@@ -42,3 +42,7 @@ Igor aprovou Corrida Norte V02 após teste jogável e comparativo (área média 
 
 ## Caminhada NE V01 — aprovação visual (05/12/2026)
 Igor aprova V01; seis caminhadas aprovadas. Área média 1662,375 vs 1733 (−4,08%), altura 65 vs 66 (−1,52%); sem alertas; fundo verde/branco inspecionado, sem recorte, zero pixels soltos. Validar alternância, loop e transições N–NE–L, idle/caminhada/corrida no Lab. Integrar somente NE; QA aberto.
+
+## Integração técnica da Caminhada Nordeste V01 — Claude, 05/12/2026
+Integrada (CHANGELOG 0.0.20). ![Idle, caminhada V01, caminhada antiga e corrida NE](evidencias/QA-LAB-002_nordeste_quadros_hd.png)
+Observações técnicas (avaliação artística é do Igor): V01 próxima do idle NE (cabelo, capa, mochila, proporção); pés na linha em todos os quadros; centro estável (≈ 1,6 px); sem alertas. A corrida NE do backup é mais lateral e de traço mais grosso. Prints no `ci-prints`: transicao_NE_*, caminhada_giro_NE_* e comparativo/caminhada*.png. Validação jogável pendente.

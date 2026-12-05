@@ -221,3 +221,6 @@ Igor autorizou produção individual. Candidata 8 poses distintas, GIF 8×110ms,
 
 ## Caminhada Nordeste V01 aprovada (05/12/2026)
 Igor aprovou visualmente. 18/37 entregas aprovadas (6/8 caminhadas). Padronizada escala 0,64, 8×110ms, 880ms, três escalas sem recortes ou pixels soltos. Área média jogo 1662,375 vs mediana 1733 (−4,08%); altura 65 vs 66 (−1,52%). QA verde/branco e métricas publicados na pasta candidata. Claude integra exclusivamente caminhada.NE; validação jogável pendente. Próxima caminhada N após autorização.
+
+## DIR-003 Caminhada Nordeste V01 — integração técnica (Claude, 05/12/2026)
+Integrada conforme CHANGELOG 0.0.20 (commit f885b5c). Caminhadas no traço novo: L, NO, O, SE, SO, NE (6/8). Faltam N e S (Adendo 004). Sem alertas de tamanho. Validação jogável pendente (Igor); QA-LAB-002 aberto.

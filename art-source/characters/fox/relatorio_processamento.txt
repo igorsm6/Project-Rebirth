@@ -41,6 +41,7 @@ parado         NE  DIR-002/DIR-002_Idle_Nordeste_V01.gif            INTEGRADA (f
 parado         NO  DIR-002/DIR-002_Idle_Noroeste_V01.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      SE  DIR-003/DIR-003_Caminhada_Sudeste_V02.gif        INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      L   DIR-003/DIR-003_Caminhada_Leste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)
+caminhada      NE  DIR-003/DIR-003_Caminhada_Nordeste_V01.gif       INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      NO  DIR-003/DIR-003_Caminhada_Noroeste_V02.gif       INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      O   DIR-003/DIR-003_Caminhada_Oeste_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)
 caminhada      SO  DIR-003/DIR-003_Caminhada_Sudoeste_V05.gif       INTEGRADA (folhas prontas, copiadas sem reprocessar)

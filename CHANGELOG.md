@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.0.20 — DIR-003 Caminhada Nordeste V01 (05/12/2026)
+- Arte: integrada a **caminhada Nordeste V01** (aprovada visualmente pelo Igor, commit f885b5c; Adendos 004/005), 8 quadros de 110 ms (880 ms), escala 0,64, via `INTEGRADAS`. Substitui DIR-003/Nordeste_51.gif, preservada em `art-source/characters/fox/substituidas/caminhada_NE_Nordeste51/`. Só caminhada.NE mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo idêntico ao `catalogo_patch.json`.
+- Conferência técnica (64 px): alfa duro, 1 componente por quadro, sem bordas, sem anomalia de pixels escuros; base 66 em todos os quadros; centro 27,0–28,6. Cauda branca íntegra sobre fundo escuro (risco do fundo branco da prévia descartado). Alertas de tamanho: nenhum.
+- Evidência: `docs/qualidade/evidencias/QA-LAB-002_nordeste_quadros_hd.png` (idle NE, caminhada V01, caminhada antiga, corrida NE). A corrida NE (backup) fica mais lateral que a caminhada V01 — conferir caminhada → corrida.
+- Teste da Godot: parado NE → caminhada NE → corrida NE e giro N → NE → L com prints.
+
 ## 0.0.19 — Alertas de tamanho nos comparativos (05/12/2026)
 - Ideia aprovada pelo Igor: pequenas diferenças entre direções são aceitáveis ("parece feito à mão"); as que destoam muito devem ser refeitas. O comparativo automático agora marca com **moldura amarela** a direção que foge da mediana das outras da mesma família: **área média da silhueta > 15%** (todos os quadros, tamanho do jogo; 15% porque vistas de frente têm capa/mochila mais abertas) ou **altura do 1º quadro > 8%**. Lista em `ci-prints/comparativo/alertas.md`.
 - Alertas atuais: corrida N V01 (área −21%), esquiva SE V03 (área +21%), esquiva N V02 (área −19%, altura −9%), esquiva SO V01 (área +16%), ataque leve NO do backup (altura −8%). Só sinalização: nenhum sprite alterado.

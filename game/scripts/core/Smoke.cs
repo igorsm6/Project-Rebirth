@@ -145,6 +145,18 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(-0.7f, 0.7f, false, false, false, false), 0.5, "caminhada_giro_SO_2_sudoeste", 0.4);
             await Hold(lab, new LocomotionInput(-1, 0, false, false, false, false), 0.5, "caminhada_giro_SO_3_oeste", 0.4);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+            // caminhada Nordeste (DIR-003 V01): parado NE -> caminhada NE -> corrida NE; giro N -> NE -> L
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.25f, Ground.Height * 0.75f));
+            await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.1);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.5, "transicao_NE_1_parado", 0.4);
+            await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.7, "transicao_NE_2_caminhada", 0.5);
+            Check(lab.Loco.State == LocomotionState.Walk && lab.Loco.Clip.Clip.Source.Contains("Caminhada_Nordeste_V01"), "caminhada Nordeste usa a V01");
+            await Hold(lab, new LocomotionInput(0.7f, -0.7f, true, false, false, false), 0.6, "transicao_NE_3_corrida", 0.4);
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.3f, Ground.Height * 0.7f));
+            await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.5, "caminhada_giro_NE_1_norte", 0.4);
+            await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.5, "caminhada_giro_NE_2_nordeste", 0.4);
+            await Hold(lab, new LocomotionInput(1, 0, false, false, false, false), 0.5, "caminhada_giro_NE_3_leste", 0.4);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
             // caminhada Oeste (DIR-003 V01): parado O -> caminhada O -> corrida O
             await Hold(lab, new LocomotionInput(-1, 0, false, false, false, false), 0.1);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.5, "transicao_O_1_parado", 0.4);
@@ -177,7 +189,7 @@ public partial class Smoke : Node
                 await Wait(0.45);
                 await Shot($"inspecionar_parado_{d.Code()}");
             }
-            foreach (var d in new[] { Direction8.NE, Direction8.NO, Direction8.L, Direction8.O, Direction8.SE, Direction8.SO })
+            foreach (var d in new[] { Direction8.NO, Direction8.L, Direction8.O, Direction8.SE, Direction8.SO })
             {
                 lab.SelectInspect("caminhada", d);
                 await Wait(0.45);
