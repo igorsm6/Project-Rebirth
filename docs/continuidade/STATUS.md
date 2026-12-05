@@ -86,3 +86,6 @@ Integrada conforme CHANGELOG 0.0.7 (commit b625fa9); só caminhada.L mudou, Sul 
 
 ## Esquiva Sul V01 candidata (05/12/2026)
 Igor autorizou geração DIR-005. 8/31 produzidas, 7/31 aprovadas visualmente. 16 quadros, 600ms experimental, pasta art-source/characters/fox/candidatas/DIR-005_Esquiva_Sul_V01/. Aguarda avaliação visual; conferir rotação/aterrissagem e contornos. QA-LAB-001 e QA-LAB-002 continuam pendentes de validação humana. Não integrar até aprovação.
+
+## Esquiva Sul V01 aprovada (05/12/2026)
+8/31 produzidas e aprovadas visualmente. Sul padronizada, publicada em art-source/characters/fox/candidatas/DIR-005_Esquiva_Sul_V01/; margem sem recorte, escala -1%, 16 quadros 600ms. Integração e validação humana pendentes. Próxima produção após autorização: Esquiva Sudeste V01, 16 quadros genuínos, Model Sheet V02. QA-LAB-001/002 independentes; não alterar código de esquiva ou ativos existentes.
