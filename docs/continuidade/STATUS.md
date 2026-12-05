@@ -116,3 +116,6 @@ Igor solicitou correções de cauda quadro 6, orientação 8–9 e pernas flexio
 
 ## DIR-005 Esquiva Nordeste V03 — integração técnica (Claude, 05/12/2026)
 Integrada conforme CHANGELOG 0.0.10 (commit 048683d). Só esquiva.NE mudou; anterior preservada. Mecânica inalterada. Ponto para o Lab: salto de tamanho/posição entre os quadros 7 e 8; transições L/NE/N. Validação jogável pendente (Igor); QA-LAB-001/002 abertos.
+
+## Esquiva Norte V01 candidata (05/12/2026)
+Igor autorizou produção. 12/31 produzidas, 11/31 aprovadas visualmente. 16 quadros distintos, GIF 600ms, original em art-source/characters/fox/candidatas/DIR-005_Esquiva_Norte_V01/. Revisar possível duplicação de cauda quadro 7 e orientação dos quadros 9–15 (tendência a Nordeste). Não integrar antes da aprovação. Próxima NO após autorização.
