@@ -46,3 +46,8 @@ Igor aprova V01; seis caminhadas aprovadas. Área média 1662,375 vs 1733 (−4,
 ## Integração técnica da Caminhada Nordeste V01 — Claude, 05/12/2026
 Integrada (CHANGELOG 0.0.20). ![Idle, caminhada V01, caminhada antiga e corrida NE](evidencias/QA-LAB-002_nordeste_quadros_hd.png)
 Observações técnicas (avaliação artística é do Igor): V01 próxima do idle NE (cabelo, capa, mochila, proporção); pés na linha em todos os quadros; centro estável (≈ 1,6 px); sem alertas. A corrida NE do backup é mais lateral e de traço mais grosso. Prints no `ci-prints`: transicao_NE_*, caminhada_giro_NE_* e comparativo/caminhada*.png. Validação jogável pendente.
+
+
+## Caminhada Norte V01 — aprovação visual (05/12/2026)
+Igor aprovou visualmente Norte V01 em 05/12/2026. Padronização uniforme 0,60, 8×110ms, 880ms; mestre 232×288 pivô (116,270), HD 116×144 (58,135), jogo 58×72 (29,67). Alfa duro, zero componentes soltos removidos nas três escalas, um componente por quadro, sem recorte; fundo verde/branco inspecionado. Pixels quase pretos: original 8654–9084, mestre 3112–3265, HD 759–820, jogo 173–215; sem retângulo visível. Área média jogo 1535,25 vs mediana 1724,875 (−10,99%), altura Q1 65 vs 66 (−1,52%), sem alerta Adendo 005. Comparação contra as sete direções ativas no head fae4ea4, NE conferida pixel a pixel. Base dos pés y=66, centro horizontal 28,17–29,03; Q3 mais baixo, verificar balanço, transições 4→5 e 8→1, idle/caminhada/corrida N e giro NO/N/NE no Lab. 19/37 aprovadas visualmente, 7/8 caminhadas. Integração e validação jogável pendentes. Claude deve integrar só caminhada.N via INTEGRADAS, preservar Norte_47.gif e folhas anteriores, conferir catálogo e CI, sem alterar demais direções. Próxima Sul V01 mediante autorização individual.
+QA aberto.
