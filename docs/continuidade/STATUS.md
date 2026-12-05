@@ -191,3 +191,7 @@ Igor aprovou V04. 17/36 produzidas e aprovadas visualmente; 5/8 caminhadas. Cand
 
 ## DIR-003 Caminhada Sudoeste V04 — integração BLOQUEADA (Claude, 05/12/2026)
 Não integrada. Defeito no **quadro 8**: retângulo preto opaco em volta da bota esquerda (sobra do recorte da edição localizada). Está no próprio `original_V04.png` (célula linha 2, coluna 4: faixa preta opaca ≈ 240 × 180 px) e passa para as três folhas (mestre ≈ 1.700 px pretos a mais que os outros quadros; jogo ≈ 470 px pretos no quadro). Como encosta na bota, o teste de componentes conectados não o acusa. Evidência: `docs/qualidade/evidencias/QA-LAB-002_sudoeste_V04_quadro8_defeito.png`. Demais quadros sem problema aparente; catálogo e assets ativos intactos (Sudoeste_60 segue no jogo). Próximo passo (ChatGPT/Igor): corrigir o quadro 8 e reaprovar; Claude integra em seguida.
+
+
+## REC-001 — Auditoria de continuidade (05/12/2026)
+Ver `docs/continuidade/REC-001_AUDITORIA_CONTINUIDADE.md` (f74c29c). Inventário privado de 78 itens; OCR das 971 imagens históricas processado e preservado privadamente; recuperadas 18 profissões e cinco graus de P12 com fontes. OCR não é transcrição certificada e P15–P17 continuam com lacunas. Sem alteração de cânone ou ativos. Integração SO V04 segue bloqueada conforme QA de Claude; corrigir/reaprovar antes de integrar. NE aguarda autorização individual. 17/36 aprovadas visualmente, sem confundir integração/CI/validação humana.
