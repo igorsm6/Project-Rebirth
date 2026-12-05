@@ -89,3 +89,6 @@ Igor autorizou geração DIR-005. 8/31 produzidas, 7/31 aprovadas visualmente. 1
 
 ## Esquiva Sul V01 aprovada (05/12/2026)
 8/31 produzidas e aprovadas visualmente. Sul padronizada, publicada em art-source/characters/fox/candidatas/DIR-005_Esquiva_Sul_V01/; margem sem recorte, escala -1%, 16 quadros 600ms. Integração e validação humana pendentes. Próxima produção após autorização: Esquiva Sudeste V01, 16 quadros genuínos, Model Sheet V02. QA-LAB-001/002 independentes; não alterar código de esquiva ou ativos existentes.
+
+## Esquiva Sudeste V01 candidata (05/12/2026)
+Igor autorizou produção. 9/31 produzidas, 8/31 aprovadas visualmente. GIF 16 quadros distintos, 600ms experimental, pasta art-source/characters/fox/candidatas/DIR-005_Esquiva_Sudeste_V01/. Aguarda aprovação visual; verificar transição da rotação e contorno. Nenhum ativo alterado. Próximo: padronizar após aprovação, depois Esquiva Leste mediante autorização. QA-LAB-001/002 ainda pendentes de validação humana.
