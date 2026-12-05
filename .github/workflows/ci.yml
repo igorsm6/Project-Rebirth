@@ -89,7 +89,7 @@ jobs:
         run: |
           mkdir -p ../build/windows
           godot --headless --export-release "Windows" ../build/windows/ProjectRebirth_AnimationLab.exe
-          cp ../tools/build/LEIA-ME_Windows.txt ../build/windows/LEIA-ME.txt
+          cp ../tools/pacote/LEIA-ME_Windows.txt ../build/windows/LEIA-ME.txt
           ls -la ../build/windows
           ls -d ../build/windows/data_* || { echo "Exportação sem a pasta de dados do C#"; exit 1; }
 

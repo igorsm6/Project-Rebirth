@@ -1,0 +1,10 @@
+PROJECT REBIRTH — ANIMATION LAB (Windows)
+
+1. Extraia o .zip inteiro (botão direito > Extrair tudo). Não rode de dentro do .zip.
+2. Mantenha juntos o ProjectRebirth_AnimationLab.exe e a pasta data_Rebirth.Game_windows_x86_64:
+   o .exe precisa dessa pasta para abrir.
+3. Dois cliques no ProjectRebirth_AnimationLab.exe.
+   Se aparecer "O Windows protegeu o computador": Mais informações > Executar assim mesmo.
+4. Se a janela não abrir, rode o ProjectRebirth_AnimationLab.console.exe: ele mostra o erro.
+
+Controles: WASD anda, Shift corre, Espaço esquiva, J/K atacam, Tab troca para o modo Inspecionar.
