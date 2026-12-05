@@ -53,3 +53,6 @@ Integrada conforme CHANGELOG 0.0.5 a partir do commit c265746; espelho provisór
 
 ## Ideias futuras (05/12/2026)
 Igor apresentou propostas de itens narrativos, registros históricos reais, ficha de identidade, XP e árvores profissionais com três missões de mestre e mistério da fusão humana/animal com decisão final. Registradas como propostas não canônicas em docs/game-design/propostas/GD-021-023_IDEIAS_FUTURAS.md. Não alterar escopo atual nem roadmap DIR-R01. Caminhada NO V01 candidata preservada em branch arte/caminhada-noroeste-v01; main ainda não incorporou o candidato. Amadurecer ideias antes de qualquer aprovação.
+
+## Caminhada NO V02 (05/12/2026)
+Igor autorizou refinamento da cabeça/focinho; V01 e V02 preservadas em `arte/caminhada-noroeste-v01`, commit V02 5d91ec318cdf122cc28c570aa79940132878456e. V02 com oito quadros 120ms, um focinho à esquerda, transparência corrigida; aguarda avaliação visual. 5/29 direções produzidas, 4/29 aprovadas visualmente. Não substituir assets ativos nem contar revisão como nova direção. Incorporar branch por revisão segura após aprovação.
