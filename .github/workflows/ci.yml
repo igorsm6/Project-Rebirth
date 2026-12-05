@@ -75,6 +75,7 @@ jobs:
           mkdir -p ../build/linux ../ci-export
           godot --headless --export-release "Linux" ../build/linux/ProjectRebirth_AnimationLab.x86_64
           ls -la ../build/linux
+          ls -d ../build/linux/data_* || { echo "Exportação sem a pasta de dados do C#"; exit 1; }
           set +e
           timeout 240 xvfb-run -a -s "-screen 0 1280x720x24" \
             ../build/linux/ProjectRebirth_AnimationLab.x86_64 --rendering-driver opengl3 --resolution 1280x720 -- --smoke=$GITHUB_WORKSPACE/ci-export 2>&1 | tee ../export.log
@@ -90,6 +91,7 @@ jobs:
           godot --headless --export-release "Windows" ../build/windows/ProjectRebirth_AnimationLab.exe
           cp ../tools/build/LEIA-ME_Windows.txt ../build/windows/LEIA-ME.txt
           ls -la ../build/windows
+          ls -d ../build/windows/data_* || { echo "Exportação sem a pasta de dados do C#"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with:

@@ -5,7 +5,8 @@
 - Os demais 42 sprites e o restante do catálogo ficaram idênticos (conferido pixel a pixel).
 - `processar_sprites.py`: novo bloco `INTEGRADAS` — direções que chegam já padronizadas são copiadas sem reprocessar, com conferência de tamanho do quadro e alfa duro, e não alteram o quadro comum nem a escala das outras famílias. GIF original, folhas e LEIA-ME guardados em `art-source/characters/fox/integradas/DIR-002_Idle_Nordeste_V01/`.
 - Testes: catálogo com 43/48; parado NE sem fallback; transição caminhada NE → parado NE; fallback agora verificado no parado Noroeste.
-- Lab/CI: prints do parado N, NE e L; teste do jogo **exportado** (não só do projeto); LEIA-ME junto do .exe.
+- **Correção do .exe que não abria:** faltava `game/Rebirth.Game.sln`, então a exportação saía sem o código C# e o jogo fechava ao iniciar. Agora o CI roda o teste no jogo exportado e falha se a pasta de dados do C# não vier junto.
+- Lab/CI: prints do parado N, NE e L; LEIA-ME junto do .exe.
 
 ## 0.0.1 — Animation Lab (04/12/2026)
 - Fundação mínima: solução com `Rebirth.Domain` (sem Godot) e testes xUnit; projeto Godot `Rebirth.Game`; CI com testes, Lab rodando com prints e .exe para Windows.
