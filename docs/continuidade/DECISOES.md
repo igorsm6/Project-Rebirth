@@ -67,3 +67,5 @@
 - 05/12/2026 — Adendo 004: decisão de Igor registrada por Claude (5014e14) de uniformizar todas as caminhadas. Acrescentadas NE/N/S, total 33→36. Revogada preservação da caminhada S; preservar L/NO/O aprovadas. Não autoriza produção individual nem validação jogável.
 
 - 05/12/2026 — Igor autorizou Caminhada Sudeste V01; duas tentativas preservadas, candidata para revisão de ciclo, aprovação visual pendente.
+
+- 05/12/2026 — Igor aprovou visualmente Caminhada SE V02, padronizada para integração; ressalva alternância de passos, validação jogável pendente.

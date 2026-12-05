@@ -18,7 +18,7 @@ Aprovado 05/12/2026 por Igor. 36 direções únicas; revisões não elevam total
 | 13 | DIR-005 Esquiva | NO | 16 | Aprovada V05 |
 | 14 | DIR-005 Esquiva | O | 16 | Aprovada V01 |
 | 15 | DIR-005 Esquiva | SO | 16 | Aprovada V01 |
-| 16 | DIR-003 Caminhada | SE | 8 | Candidata V01 |
+| 16 | DIR-003 Caminhada | SE | 8 | Aprovada V02 |
 | 17 | DIR-003 Caminhada | SO | 8 | Pendente |
 | 18 | DIR-003 Caminhada | NE | 8 | Pendente |
 | 19 | DIR-003 Caminhada | N | 8 | Pendente |
@@ -40,4 +40,4 @@ Aprovado 05/12/2026 por Igor. 36 direções únicas; revisões não elevam total
 | 35 | DIR-007 Ataque pesado | O | 20 | Pendente |
 | 36 | DIR-007 Ataque pesado | SO | 20 | Pendente |
 
-Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 16 produzidas, 15 aprovadas visualmente; integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: avaliar caminhada SE V01; depois SO, NE, N e S, nessa ordem proposta, antes dos ataques; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
+Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 16 produzidas, 16 aprovadas visualmente; integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: caminhada SO após autorização; depois, NE, N e S, nessa ordem proposta, antes dos ataques; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.

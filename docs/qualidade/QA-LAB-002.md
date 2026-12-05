@@ -23,3 +23,6 @@ Igor aprovou regenerar caminhadas Sudeste e Sudoeste, 8 quadros genuínos cada, 
 
 ## Adendo 004 — decisão do Igor (05/12/2026)
 Conforme STATUS.md commit 5014e14, uniformizar as oito caminhadas. Adicionar NE, N e S (8 quadros cada), total DIR-R01 36; manter SE/SO já planejadas e preservar L/NO/O aprovadas. A restrição histórica de preservar S intacta está revogada. Comparativo ci-prints/comparativo/caminhada.png evidencia diferença de focinho, contorno e silhueta. Model Sheet V02 e idle da direção como referência, sem espelho. Conferir as oito direções, escala, pivô, transições idle/caminhada/corrida; QA aberto. Nenhum ativo alterado.
+
+## Caminhada SE V02 — aprovação visual (05/12/2026)
+Padronizada e aprovada por Igor. Conferir identidade Idle SE / caminhada / corrida, ciclo e alternância de apoio no Lab. Integrar somente SE; demais direções preservadas. 4/8 caminhadas aprovadas no Adendo 004. QA aberto.
