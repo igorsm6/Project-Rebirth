@@ -23,3 +23,6 @@ Produção autorizada por Igor e candidato gerado sem espelhamento; aguarda apro
 
 ## Aprovação visual Idle Noroeste (05/12/2026)
 Igor aprovou V01; 2/28 aprovadas visualmente, 1/28 integrada, 0/28 validadas jogavelmente; 43/48 no catálogo ativo. Folhas mestre, HD e jogo e patch NO publicados na pasta candidata indicada acima. Claude deve integrar apenas NO, testar 44/48 e exportar build. Próxima produção após autorização: corrida Norte (12 quadros); validar NE e NO no Lab.
+
+## Primeiro teste Windows — QA-LAB-001
+Igor confirmou execução jogável no Windows e relatou esquiva lenta/travada. Evidência privada: gravação de 49,73s; ver docs/qualidade/QA-LAB-001.md. Investigação de timing e controle pendente, sem alterar código ou validar definitivamente as animações. Próxima produção artística continua corrida Norte após autorização.
