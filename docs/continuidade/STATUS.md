@@ -7,6 +7,7 @@ Project Rebirth: fantasia medieval em pixel art, animais antropomórficos, simul
 
 ## Engenharia
 D00 auditoria histórica não certificada como completa; D00.04 auditoria de testes era a próxima etapa histórica. Repositório antigo capsula-monstrinhos preservado. D01 mínimo + D02 Animation Lab funcional, não fundação completa. D03–D13 permanecem roadmap do GDD. CI inicial 47411650978 passou. Head observado 31bedbc0603c1ebd9ff5aff03765f1a563002cc5 corrige exportação sem C# (Rebirth.Game.sln e checagem data_*); verificar execução mais recente antes de afirmar resultado. O CHANGELOG registra integração NE, teste de catálogo 43/48, demais sprites preservados e teste de transições. Validação jogável humana ainda pendente.
+CI 47482797551 (head 8a9bcf5, 05/12/2026) passou: 33 testes do domínio, Lab com prints (ramo ci-prints: 08_parado_nordeste, 15–17 parado N/NE/L) e, pela primeira vez, o jogo **exportado** rodando o teste automático. O .exe anterior (CI 47411650978) saía sem o código C# e não abria; o novo artefato ProjectRebirth-AnimationLab-Windows inclui a pasta data_Rebirth.Game_windows_x86_64 e um LEIA-ME. A execução no Windows ainda não foi confirmada por Igor.
 
 ## Arte
 DIR-001 V02 referência obrigatória: raposa robusta, focinho branco saliente, nariz preto triangular, olhos castanhos, sem topete grande, capa cinza dourada, mochila, camisa branca, tiras, broche, luvas, botas, bolsinha esquerda anatômica, uma cauda. Sem espelhos finais. A direção deve permanecer fixa, oito poses genuínas para idle, fundo transparente, pés ancorados. 
