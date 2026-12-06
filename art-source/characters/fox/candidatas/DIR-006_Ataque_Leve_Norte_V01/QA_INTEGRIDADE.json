@@ -1,0 +1,90 @@
+{
+  "protocolo": "QA-INTEGRIDADE-001",
+  "arquivos": [
+    {
+      "arquivo": "DIR-006_Ataque_Leve_Norte_V01.gif",
+      "bytes": 432404,
+      "git_sha": "2e757af3ef793a368e66e46319015080aae473a5",
+      "sha256": "4648c41537cd6cd8e52bcb7772e4e1146cb09eed51ec5f0727bbed66d3db3d25"
+    },
+    {
+      "arquivo": "QA_hd_128_branco.png",
+      "bytes": 266008,
+      "git_sha": "dbd9e96e564bfe41c044d888edbef70c04201b42",
+      "sha256": "85b36889219d9bf10e2c42802b5ca157cc762e29719d2b6d57d13800ef32d417"
+    },
+    {
+      "arquivo": "QA_hd_128_verde.png",
+      "bytes": 270597,
+      "git_sha": "11437b6bd3afaf1f068dae086dd13bbe3a8ee1e3",
+      "sha256": "6851d8f45e08491e0772c09471683e39228e7936eeee3f8586b65b45b0c1fb49"
+    },
+    {
+      "arquivo": "QA_jogo_64_branco.png",
+      "bytes": 75632,
+      "git_sha": "34fdbef5034aae96436c60b5921dd5e60a7facfb",
+      "sha256": "0c819ecc5589a95291412292e561d562bbc25c8a8d774c46054789f32e6cb5f4"
+    },
+    {
+      "arquivo": "QA_jogo_64_verde.png",
+      "bytes": 77564,
+      "git_sha": "1b4abef79d5f1e1801b18172ccd00da14a54a991",
+      "sha256": "22424452eb151ac55b491b80c68996b260b48046df71777ca7259ed0e97202f9"
+    },
+    {
+      "arquivo": "QA_mestre_branco.png",
+      "bytes": 913253,
+      "git_sha": "ae6134b6b132eab5eee01a8af1e093ea40cda40b",
+      "sha256": "390eeb88b817c5af03361771717d4238f3b03d8f551195858c309e311b9f1b99"
+    },
+    {
+      "arquivo": "QA_mestre_verde.png",
+      "bytes": 921716,
+      "git_sha": "cfe064bbcd74e6c19c93d6ffcd6d3a8902250135",
+      "sha256": "04d046553e9cf0965d41d7bdd00e07effdf5a4113a958b19097edeb94cc9b0f3"
+    },
+    {
+      "arquivo": "QA_original_branco.png",
+      "bytes": 1240325,
+      "git_sha": "e17aead152f83adb41cba692369ed9740bdec228",
+      "sha256": "d50eb1aaeb1399606023daf2e6a98c9d8fadb93254804b2fa9d5efb8b06dcd3a"
+    },
+    {
+      "arquivo": "QA_original_verde.png",
+      "bytes": 1211845,
+      "git_sha": "98ae97157faba9d4d74e698338be775f3b40b1dd",
+      "sha256": "d616551bb866ea473db16bfb4ff1652c802103b19b6f259ba075251ce59270d9"
+    },
+    {
+      "arquivo": "hd_128/ataque_leve/ataque_leve_N.png",
+      "bytes": 300248,
+      "git_sha": "d0efe6d5de7ff8ad325246c934097ab3c9477c50",
+      "sha256": "5377748574236751438e20caef93e1c993dfd5d8e96449ace3b16611445d125a"
+    },
+    {
+      "arquivo": "jogo_64/ataque_leve/ataque_leve_N.png",
+      "bytes": 84901,
+      "git_sha": "21df2423670450d385ffe54ca7012ada51c5e439",
+      "sha256": "a7595b8532786e9addfc8121017ffb01774af9d1d9ec2e7d0f574ea750118f3a"
+    },
+    {
+      "arquivo": "mestre/ataque_leve/ataque_leve_N.png",
+      "bytes": 1043069,
+      "git_sha": "eb0deb10dbe5d4efae12c87140cb3d9341436612",
+      "sha256": "158d832462a90ac5a4fd3421e6bb9aa0984091620e7300f561e656420afb8460"
+    },
+    {
+      "arquivo": "original_V01.png",
+      "bytes": 1552931,
+      "git_sha": "43d5cddc3dad3de37c540813ad06362b8601beb8",
+      "sha256": "d814f52f7fc1878bb1ab894e1d90af85aa2929a10fd9c67637c5b8b47439b78e"
+    },
+    {
+      "arquivo": "tentativa_reprovada.png",
+      "bytes": 2782503,
+      "git_sha": "966da67647480a3b7da2eccbdea9da879b949f10",
+      "sha256": "9a2b86c75d1b50ca93abc0795b696677fde427da6447550e66748d303290e512"
+    }
+  ],
+  "pre_commit": "SHA Git local = SHA blob remoto; revalidar após push"
+}
