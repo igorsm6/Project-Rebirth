@@ -1,0 +1,9 @@
+{
+  "familia": "corrida",
+  "direcao": "NE",
+  "frames": 12,
+  "frame_ms": 80,
+  "loop": true,
+  "origem": "DIR-004_Corrida_Nordeste_V03",
+  "status": "aprovada visualmente; alerta de área; integração pendente"
+}
