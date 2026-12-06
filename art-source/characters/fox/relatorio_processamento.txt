@@ -61,3 +61,4 @@ ataque_leve    S   DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif          INTEGRADA (f
 ataque_leve    SE  DIR-006/DIR-006_Ataque_Leve_Sudeste_V01.gif      INTEGRADA (folhas prontas, copiadas sem reprocessar)
 ataque_leve    L   DIR-006/DIR-006_Ataque_Leve_Leste_V02.gif        INTEGRADA (folhas prontas, copiadas sem reprocessar)
 ataque_leve    NE  DIR-006/DIR-006_Ataque_Leve_Nordeste_V01.gif     INTEGRADA (folhas prontas, copiadas sem reprocessar)
+ataque_leve    N   DIR-006/DIR-006_Ataque_Leve_Norte_V01.gif        INTEGRADA (folhas prontas, copiadas sem reprocessar)

@@ -1,5 +1,12 @@
 # Registro de mudanças
 
+## 0.0.25 — DIR-006 Ataque Leve Norte V01 (06/12/2026)
+- Arte: integrado o **ataque leve Norte V01** (aprovado pelo Igor; commits 902b05b e 6555a97), 16 × 80 ms = 1280 ms (timing mantido), via `INTEGRADAS`. Substitui DIR-006/Norte_05.gif, preservado em `substituidas/ataque_leve_N_anterior/`. A `tentativa_reprovada.png` arquivada na pasta não foi usada. Só ataque_leve.N mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo = patch + `integrada: true`.
+- Integridade (checagem independente): 504/504 imagens do repositório abrem; folha mestre reduzida concorda 99,55% em silhueta com a HD.
+- Conferência técnica (64 px): alfa duro, 1 componente por quadro, sem bordas, sem anomalia de pixels escuros; base 66 em todos; centro 41,8–43,0 (≈ 1 px à direita do pivô, estável). Sem alertas de tamanho. Traço igual ao idle N e ao ataque NE V01.
+- Observação para o Igor: nos quadros 11–13 a espada vai para a **direita na horizontal** (corte lateral visto de costas), não para a frente/cima; conferir se o golpe "lê" como ataque para o Norte. O ataque NO ainda é do backup (estilo antigo), então a transição NO/N é a que mais contrasta.
+- Evidência: `docs/qualidade/evidencias/QA-LAB-002_ataque_leve_norte_hd.png`. Teste da Godot: golpe e recuperação em S, SE, L, NE e N; prints dos quadros 11, 12, 13 e 16. Testes: 67.
+
 ## 0.0.24 — DIR-006 Ataques leves Sudeste V01, Leste V02 e Nordeste V01 (06/12/2026)
 - Arte: integrados via `INTEGRADAS` os **ataques leves Sudeste V01** (commit f6d5566), **Leste V02** (f8dbdfc) e **Nordeste V01** (1c59079), aprovados pelo Igor, 16 × 80 ms = 1280 ms cada (mesmo tempo de antes). Substituem os do backup (Sudeste_53, Leste_V02_74, Nordeste_candidato_45), preservados em `substituidas/ataque_leve_{SE,L,NE}_anterior/`. Só esses três mudaram (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo = patches + `integrada: true`.
 - Integridade: Leste V02 e Nordeste V01 ficaram suspensos em 57d50a4 (12 PNGs truncados em 786.444 bytes no envio); restaurados pelo ChatGPT em 5bfd6bc. Checagem independente: as 480 imagens do repositório abrem; folhas mestre restauradas concordam 99,5% em silhueta com as HD reduzidas.
