@@ -26,7 +26,7 @@ Aprovado 05/12/2026 por Igor. 36 combinações únicas; 37 entregas planejadas (
 | 21 | DIR-004 Corrida (revisão extraordinária) | N | 12 | Aprovada V02 |
 | 22 | DIR-006 Ataque leve | S | 16 | Aprovada V01 |
 | 23 | DIR-006 Ataque leve | SE | 16 | Aprovada V01 |
-| 24 | DIR-006 Ataque leve | L | 16 | Pendente |
+| 24 | DIR-006 Ataque leve | L | 16 | Candidata V01 — avaliação visual |
 | 25 | DIR-006 Ataque leve | NE | 16 | Pendente |
 | 26 | DIR-006 Ataque leve | N | 16 | Pendente |
 | 27 | DIR-006 Ataque leve | NO | 16 | Pendente |
@@ -41,7 +41,7 @@ Aprovado 05/12/2026 por Igor. 36 combinações únicas; 37 entregas planejadas (
 | 36 | DIR-007 Ataque pesado | O | 20 | Pendente |
 | 37 | DIR-007 Ataque pesado | SO | 20 | Pendente |
 
-Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 23 entregas produzidas e aprovadas visualmente de 37; 14 aprovações pendentes (14 direções de combate); integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: DIR-006 ataque leve Leste V01; depois demais ataques, nessa ordem proposta; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
+Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 24 entregas produzidas, 23 aprovadas visualmente de 37; 14 aprovações pendentes (14 direções de combate); integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: avaliar DIR-006 ataque leve Leste V01; depois demais ataques, nessa ordem proposta; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
 
 ## Adendo 005 — 05/12/2026
 Aprovado por Igor. Corrida Norte V01 permanece ativa até V02 aprovada e integrada. Referência: Model Sheet V02, idle N e corridas NE/NO; 12 quadros genuínos, sem espelho. Área média V01 1425 px² vs mediana 1800 (−21%); alerta acima de 15% em área média ou 8% em altura do primeiro quadro (ci-prints/comparativo/alertas.md). Pequenas diferenças naturais aceitas; alertas são investigação, não reprovação automática. V02 deve preservar corpo robusto, mochila, traço e escala coerentes. Sem alterar mecânica. N V01 aprovada; caminhada S aprovada; oito caminhadas aprovadas visualmente.
@@ -76,3 +76,8 @@ Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sudeste_V01/
 ## Ataque Leve Sudeste V01 — aprovação e entrega (05/12/2026)
 Igor aprovou visualmente em 05/12/2026. 23/37 produzidas e aprovadas visualmente, 2/8 ataques leves novos; 14 entregas restantes. Escala uniforme 0,90; 16×80ms = 1280ms; mestre 328×288 pivô (164,269), HD 164×144 (82,134), jogo 82×72 (41,67). Âncora horizontal original x167, bases dos pés por quadro registradas na ficha QA, Q1 ponta da espada abaixo dos pés (não usada como âncora). Alfa binário, um componente por quadro, zero pixels soltos removidos, margens livres, inspeção verde/branco nas três escalas sem retângulo visível. Quase pretos original 2499–2799, mestre 2066–2285, HD 518–572, jogo 109–169. Área média jogo 1747,9375 vs mediana sete direções ativas 1804,75 (−3,15%), altura Q1 61 vs 62 (−1,61%): sem alertas Adendo 005. Todas as oito referências ativas e original conferidas por hash Git no head 01d8ee8b7d9648fc8b9297e311b8350e03588e87; área inclui espada. Claude integra exclusivamente ataque_leve.SE via INTEGRADAS, preserva anterior e SO espelhado provisório (não atualizar SO), verifica demais ativos, catálogo, CI e exportação; sem alteração de timing ou mecânica. Testar Q5→6 e Q10→11 (mudança rápida de ângulo), comprimento aparente da espada, recuperação Q16→idle, transições S/SE/L e legibilidade 64/128. Integração e validação jogável pendentes. Sul V01 já integrado (3838fa4). Próxima DIR-006 Ataque Leve Leste V01, 16 quadros genuínos, após autorização individual.
 Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sudeste_V01/
+
+
+## Ataque Leve Leste V01 — produção candidata (05/12/2026)
+Igor autorizou produção DIR-006 Ataque Leve Leste V01, etapa 24/37. Candidata RGBA 1254×1254 em 4×4, 16 quadros distintos, 80ms cada (1280ms histórico, prévia em loop); 52,55% alfa zero, um componente por quadro em alfa≥128, zero pixels desconectados, margens livres, quase pretos 3040–3431, inspeção verde/branco sem retângulo visível. GIF 313×313, máscaras e duração conferidas. Perfil lateral direito genuíno, corte único, espada na mão direita anatômica, sem espelho ou efeitos. Conferir trajetória Q10–13 (mudança rápida Q12→13), recuperação Q14–16, comprimento aparente da lâmina e relação com Idle L. Padronização e Adendo 005 quantitativo pendentes após aprovação visual. 24/37 produzidas, 23 aprovadas; 2/8 ataques leves novos aprovados. Sul integrado, Sudeste entregue e integração não confirmada no head de referência. Base 811979e; preservado relato de Igor sobre locomoção e rolagem rápida. Nenhum ativo alterado; próxima DIR-006 Nordeste mediante aprovação e autorização individual.
+Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V01/

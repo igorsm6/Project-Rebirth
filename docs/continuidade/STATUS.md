@@ -290,3 +290,8 @@ Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sudeste_V01/
 
 ## Teste jogável do Igor — locomoção (05/12/2026, relatado a Claude com vídeo)
 Igor: corrida, caminhada e rolagem "perfeitas" visualmente nas 8 direções. Pendência dele: **a rolagem está rápida demais** (padrão atual 600 ms, 80 px; antes 1280–1600 ms era lenta) — "precisamos ver isso depois". QA-LAB-001 segue aberto para definir a duração; validação jogável formal da locomoção ainda não registrada (aguarda Igor). Nenhuma mudança de mecânica feita.
+
+
+## Ataque Leve Leste V01 — produção candidata (05/12/2026)
+Igor autorizou produção DIR-006 Ataque Leve Leste V01, etapa 24/37. Candidata RGBA 1254×1254 em 4×4, 16 quadros distintos, 80ms cada (1280ms histórico, prévia em loop); 52,55% alfa zero, um componente por quadro em alfa≥128, zero pixels desconectados, margens livres, quase pretos 3040–3431, inspeção verde/branco sem retângulo visível. GIF 313×313, máscaras e duração conferidas. Perfil lateral direito genuíno, corte único, espada na mão direita anatômica, sem espelho ou efeitos. Conferir trajetória Q10–13 (mudança rápida Q12→13), recuperação Q14–16, comprimento aparente da lâmina e relação com Idle L. Padronização e Adendo 005 quantitativo pendentes após aprovação visual. 24/37 produzidas, 23 aprovadas; 2/8 ataques leves novos aprovados. Sul integrado, Sudeste entregue e integração não confirmada no head de referência. Base 811979e; preservado relato de Igor sobre locomoção e rolagem rápida. Nenhum ativo alterado; próxima DIR-006 Nordeste mediante aprovação e autorização individual.
+Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V01/

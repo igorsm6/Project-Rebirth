@@ -1,0 +1,220 @@
+{
+  "dimensoes": [
+    1254,
+    1254
+  ],
+  "alfa_zero": 0.5254770062752938,
+  "quadros": [
+    {
+      "quadro": 1,
+      "hash": "bc47a25733b71226a4825df435b00fa96c20cb00044b6f9376481c51546eeec7",
+      "area": 35137,
+      "pretos": 3040,
+      "componentes": 1,
+      "caixa": [
+        57,
+        13,
+        245,
+        298
+      ]
+    },
+    {
+      "quadro": 2,
+      "hash": "2dc37a11766721c2200e6f7274af4757bda2c9339efaa88276e85a514227a2d4",
+      "area": 35336,
+      "pretos": 3224,
+      "componentes": 1,
+      "caixa": [
+        58,
+        13,
+        255,
+        298
+      ]
+    },
+    {
+      "quadro": 3,
+      "hash": "80c952ac55a83d1a3df191ef2594c82cdef94f444657581257dd0e5a15f3e298",
+      "area": 35426,
+      "pretos": 3213,
+      "componentes": 1,
+      "caixa": [
+        58,
+        14,
+        271,
+        298
+      ]
+    },
+    {
+      "quadro": 4,
+      "hash": "52e55a63285370b8c83d63242d80f181d33d784d372b366306bbe2a11f96fa17",
+      "area": 35298,
+      "pretos": 3255,
+      "componentes": 1,
+      "caixa": [
+        58,
+        13,
+        272,
+        298
+      ]
+    },
+    {
+      "quadro": 5,
+      "hash": "67dc06017563305c4b07d75feb010ed06a77e28c6640df80dce00222e3e428b7",
+      "area": 35274,
+      "pretos": 3228,
+      "componentes": 1,
+      "caixa": [
+        57,
+        14,
+        259,
+        298
+      ]
+    },
+    {
+      "quadro": 6,
+      "hash": "ea50069ebbb1e6a1daf138bf25ff902c2c78264ad6d61fd801a14f3cd89c3e15",
+      "area": 35307,
+      "pretos": 3148,
+      "componentes": 1,
+      "caixa": [
+        57,
+        14,
+        249,
+        298
+      ]
+    },
+    {
+      "quadro": 7,
+      "hash": "ff7009afafe1979d020dac58798beba8b24c401cc6f2aeb748d68b967a1d80d2",
+      "area": 34366,
+      "pretos": 3086,
+      "componentes": 1,
+      "caixa": [
+        58,
+        14,
+        238,
+        298
+      ]
+    },
+    {
+      "quadro": 8,
+      "hash": "1680966ec2e395c859fc3ae29bc61150d0800f49db80436c43c2e43e7277ff73",
+      "area": 34715,
+      "pretos": 3223,
+      "componentes": 1,
+      "caixa": [
+        58,
+        14,
+        239,
+        298
+      ]
+    },
+    {
+      "quadro": 9,
+      "hash": "d2754edaaaed827e21a438c6b6de37c7632cd7cbabbd8fe20edd82fb04ec904a",
+      "area": 35328,
+      "pretos": 3416,
+      "componentes": 1,
+      "caixa": [
+        57,
+        15,
+        237,
+        299
+      ]
+    },
+    {
+      "quadro": 10,
+      "hash": "5f93b2752e3484246be16f6b4e5b88033a46ce09701c86a12e8823a6a53a06a7",
+      "area": 36053,
+      "pretos": 3431,
+      "componentes": 1,
+      "caixa": [
+        58,
+        15,
+        238,
+        299
+      ]
+    },
+    {
+      "quadro": 11,
+      "hash": "a13a1142a02787510993c66a550706ff9bc6694e188c6b8c01c8ca412ec8e023",
+      "area": 34916,
+      "pretos": 3343,
+      "componentes": 1,
+      "caixa": [
+        58,
+        15,
+        238,
+        299
+      ]
+    },
+    {
+      "quadro": 12,
+      "hash": "071afbd59c540bbd7b3cd2f2359fb0a62f047635911bbba6e232f45af0fb2287",
+      "area": 33684,
+      "pretos": 3154,
+      "componentes": 1,
+      "caixa": [
+        58,
+        15,
+        239,
+        299
+      ]
+    },
+    {
+      "quadro": 13,
+      "hash": "36bd507d6ae47d60a96c72fefc29df58ee32cba7f63f1e410a4eb08c2ab2bb12",
+      "area": 35439,
+      "pretos": 3195,
+      "componentes": 1,
+      "caixa": [
+        57,
+        15,
+        266,
+        299
+      ]
+    },
+    {
+      "quadro": 14,
+      "hash": "ce732d6518f56fc69252a785e8c40b6f59377ff594217051aec2864e042026e2",
+      "area": 35565,
+      "pretos": 3376,
+      "componentes": 1,
+      "caixa": [
+        57,
+        15,
+        277,
+        299
+      ]
+    },
+    {
+      "quadro": 15,
+      "hash": "6d3d42b90d8d151f7927e8a212696bed3a6daf8f8b356f4a95fb4d882f71e221",
+      "area": 35383,
+      "pretos": 3247,
+      "componentes": 1,
+      "caixa": [
+        58,
+        15,
+        260,
+        299
+      ]
+    },
+    {
+      "quadro": 16,
+      "hash": "018a454697ef015d568901b90bc7591a002f0ce9a417e999d9cc633305044d50",
+      "area": 35161,
+      "pretos": 3267,
+      "componentes": 1,
+      "caixa": [
+        58,
+        15,
+        247,
+        299
+      ]
+    }
+  ],
+  "hashes_distintos": 16,
+  "gif_ms": 80,
+  "mascaras_gif_conferidas": true
+}
