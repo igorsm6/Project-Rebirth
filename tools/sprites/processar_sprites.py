@@ -65,6 +65,18 @@ INTEGRADAS = {
         'S': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif',
               'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sul_V01',
               'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
+        # DIR-006 Ataque Leve Sudeste V01 — aprovado em 05/12/2026 (commit f6d5566); 16 × 80 ms. Substitui o sprite anterior na saída.
+        'SE': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Sudeste_V01.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sudeste_V01',
+              'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
+        # DIR-006 Ataque Leve Leste V02 — aprovado em 06/12/2026 (commit f8dbdfc; PNGs restaurados em 5bfd6bc); 16 × 80 ms. Substitui o sprite anterior na saída.
+        'L': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Leste_V02.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V02',
+              'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
+        # DIR-006 Ataque Leve Nordeste V01 — aprovado em 06/12/2026 (commit 1c59079; PNGs restaurados em 5bfd6bc); 16 × 80 ms. Substitui o sprite anterior na saída.
+        'NE': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Nordeste_V01.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01',
+              'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
     },
     'parado': {
         # DIR-R01 — aprovado visualmente em 05/12/2026; validação jogável no Animation Lab pendente

@@ -180,6 +180,17 @@ public partial class Smoke : Node
             Check(_seen.Contains(LocomotionState.LightAttack) && _seenSources.Contains("DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif"), "ataque leve Sul usa a V01");
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3, "ataque_leve_S_recuperacao", 0.25);
             Check(lab.Loco.State == LocomotionState.Idle && lab.Loco.Facing == Direction8.S, "ataque leve Sul recupera para o Idle Sul");
+            // ataques leves SE, L e NE em jogo: golpe e volta ao idle da mesma direção
+            foreach (var (x, y, dir, origem) in new[] { (0.7f, 0.7f, Direction8.SE, "Sudeste_V01"), (1f, 0f, Direction8.L, "Leste_V02"), (0.7f, -0.7f, Direction8.NE, "Nordeste_V01") })
+            {
+                lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.5f));
+                await Hold(lab, new LocomotionInput(x, y, false, false, false, false), 0.1);
+                await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.2);
+                await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 1.1, $"ataque_leve_{dir.Code()}_golpe", 0.8);
+                Check(_seenSources.Contains($"DIR-006/DIR-006_Ataque_Leve_{origem}.gif"), $"ataque leve {dir.Code()} usa a {origem.Replace('_', ' ')}");
+                await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+                Check(lab.Loco.State == LocomotionState.Idle && lab.Loco.Facing == dir, $"ataque leve {dir.Code()} recupera para o idle {dir.Code()}");
+            }
             // Corrida Norte V02 (substitui a V01) e Caminhada Sul V01: parado S -> caminhada S -> corrida S; giro SO -> S -> SE
             await Hold(lab, new LocomotionInput(0, -1, true, false, false, false), 0.5, "corrida_N_V02", 0.4);
             Check(lab.Loco.State == LocomotionState.Run && lab.Loco.Clip.Clip.Source.Contains("Corrida_Norte_V02"), "corrida Norte usa a V02");

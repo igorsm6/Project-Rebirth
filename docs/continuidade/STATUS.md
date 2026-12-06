@@ -310,3 +310,6 @@ Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01/
 
 ## Reparação de integridade — Leste V02 e Nordeste V01 (06/12/2026)
 Os 12 PNGs truncados identificados por Claude foram recuperados a partir dos arquivos locais originais, sem regeneração ou alteração de pixels. Todos abriram e passaram verify/load do Pillow; o envio em segmentos de leitura de 180.000 bytes recompostos em base64 integral produziu blobs com SHA Git idêntico ao local. A verificação da existência do commit, isoladamente, não detectava truncamento. A partir de agora conferir tamanho, SHA local/remoto e decodificação antes de declarar publicação íntegra; preservar a checagem de imagens no CI de Claude. Nenhum ativo do jogo alterado; integração ainda pendente. Manifesto com bytes e SHA em docs/qualidade/QA-INTEGRIDADE-001.json. Sudeste V01 continua aprovada e aguardando integração.
+
+## Ataques leves SE V01, L V02 e NE V01 — integração técnica (Claude, 06/12/2026)
+Integrados conforme CHANGELOG 0.0.24, após a restauração dos PNGs (5bfd6bc) e checagem independente (480/480 imagens abrem). Timing e mecânica mantidos. Ataque leve: S, SE, L, NE novos; N, NO, O do backup; SO espelho. Pontos para o Lab: espada surgindo/sumindo na entrada e saída do idle, preparação longa antes do golpe, transições N/NE/L e S/SE/L. Validação jogável pendente; QA-LAB-002 aberto.

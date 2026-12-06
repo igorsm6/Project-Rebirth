@@ -927,7 +927,7 @@
     },
     "SE": {
      "estado": "aprovado",
-     "origem": "DIR-006/Sudeste_53.gif",
+     "origem": "DIR-006/DIR-006_Ataque_Leve_Sudeste_V01.gif",
      "quadros": 16,
      "duracoes_ms": [
       80,
@@ -950,11 +950,13 @@
      "arquivo_mestre": "mestre/ataque_leve/ataque_leve_SE.png",
      "arquivo_jogo": "jogo_64/ataque_leve/ataque_leve_SE.png",
      "arquivo_hd": "hd_128/ataque_leve/ataque_leve_SE.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "L": {
      "estado": "aprovado",
-     "origem": "DIR-006/Leste_V02_74.gif",
+     "origem": "DIR-006/DIR-006_Ataque_Leve_Leste_V02.gif",
      "quadros": 16,
      "duracoes_ms": [
       80,
@@ -977,11 +979,13 @@
      "arquivo_mestre": "mestre/ataque_leve/ataque_leve_L.png",
      "arquivo_jogo": "jogo_64/ataque_leve/ataque_leve_L.png",
      "arquivo_hd": "hd_128/ataque_leve/ataque_leve_L.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "NE": {
      "estado": "aprovado",
-     "origem": "DIR-006/Nordeste_candidato_45.gif",
+     "origem": "DIR-006/DIR-006_Ataque_Leve_Nordeste_V01.gif",
      "quadros": 16,
      "duracoes_ms": [
       80,
@@ -1004,7 +1008,9 @@
      "arquivo_mestre": "mestre/ataque_leve/ataque_leve_NE.png",
      "arquivo_jogo": "jogo_64/ataque_leve/ataque_leve_NE.png",
      "arquivo_hd": "hd_128/ataque_leve/ataque_leve_NE.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "N": {
      "estado": "aprovado",

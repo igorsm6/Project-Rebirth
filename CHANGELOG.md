@@ -1,5 +1,12 @@
 # Registro de mudanças
 
+## 0.0.24 — DIR-006 Ataques leves Sudeste V01, Leste V02 e Nordeste V01 (06/12/2026)
+- Arte: integrados via `INTEGRADAS` os **ataques leves Sudeste V01** (commit f6d5566), **Leste V02** (f8dbdfc) e **Nordeste V01** (1c59079), aprovados pelo Igor, 16 × 80 ms = 1280 ms cada (mesmo tempo de antes). Substituem os do backup (Sudeste_53, Leste_V02_74, Nordeste_candidato_45), preservados em `substituidas/ataque_leve_{SE,L,NE}_anterior/`. Só esses três mudaram (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo = patches + `integrada: true`.
+- Integridade: Leste V02 e Nordeste V01 ficaram suspensos em 57d50a4 (12 PNGs truncados em 786.444 bytes no envio); restaurados pelo ChatGPT em 5bfd6bc. Checagem independente: as 480 imagens do repositório abrem; folhas mestre restauradas concordam 99,5% em silhueta com as HD reduzidas.
+- Conferência técnica (64 px): alfa duro, 1 componente por quadro, sem bordas, sem anomalia de pixels escuros; bases 66–67; centro SE 37,3–38,9, L 35,9–38,1 (quadro 8 recua ≈ 2 px no golpe), NE 36,8–37,9. Sem alertas de tamanho. A Leste V02 tem avanço do tronco no golpe (quadros 9–11), o que corrige a rigidez apontada na pré-análise da V01.
+- Evidência: `docs/qualidade/evidencias/QA-LAB-002_ataques_leves_S_SE_L_NE_hd.png` (idle e ataque de cada direção). Ataque leve agora: S, SE, L, NE novos; N, NO, O do backup; SO espelho provisório.
+- Teste da Godot: golpe e recuperação em SE, L e NE. Testes: 66.
+
 ## 0.0.23 — DIR-006 Ataque Leve Sul V01 (05/12/2026)
 - Arte: integrado o **ataque leve Sul V01** (aprovado pelo Igor, commit 6f0b94a), 16 quadros genuínos × 80 ms = 1280 ms (mesmo tempo da variante anterior e das outras direções), via `INTEGRADAS` (primeira entrada da família ataque_leve). Substitui a variante 12 do backup, preservada em `substituidas/ataque_leve_S_variante12/`. Só ataque_leve.S mudou (conferido pixel a pixel, reprocessando a partir do backup no Git). Catálogo = `catalogo_patch.json` com `integrada: true` (o patch trazia `false`, valor de antes da integração).
 - Mecânica, timing e avanço do golpe inalterados. Observação: o jogo **ainda não tem hitbox** — o golpe hoje é só animação + estado; o "manter hitbox" fica registrado para quando ela existir.
