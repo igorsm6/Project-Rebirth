@@ -1,0 +1,226 @@
+[
+  {
+    "quadro": 1,
+    "area": 34692,
+    "pretos": 3066,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      47,
+      27,
+      66,
+      17
+    ],
+    "sha256_rgba": "e7073364008de7bdd0e9d071db8c0dfe066f865b581c6fa29917b4bfcceac1a3"
+  },
+  {
+    "quadro": 2,
+    "area": 34397,
+    "pretos": 3148,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      38,
+      27,
+      64,
+      18
+    ],
+    "sha256_rgba": "524f287f12e6fabd36be9e6a6bcfc3fd0dc895aa748663ac93dbd713c63c1f8d"
+  },
+  {
+    "quadro": 3,
+    "area": 34462,
+    "pretos": 2962,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      31,
+      28,
+      64,
+      18
+    ],
+    "sha256_rgba": "76b94dc8726d941589df4fb07deb65e4e83e6259d417eaa71cfee30c5dd8d11a"
+  },
+  {
+    "quadro": 4,
+    "area": 34338,
+    "pretos": 3159,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      28,
+      27,
+      63,
+      18
+    ],
+    "sha256_rgba": "b7fcfa5bd7459c28cb773aeb2bd8d982855346bd863edd220e8eb1a56da78a4d"
+  },
+  {
+    "quadro": 5,
+    "area": 34499,
+    "pretos": 3229,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      26,
+      28,
+      66,
+      17
+    ],
+    "sha256_rgba": "5ccd2a651306d00ecac57dc80c36ffdd0080a42636a01203b493d31cf32bb4bf"
+  },
+  {
+    "quadro": 6,
+    "area": 35708,
+    "pretos": 3319,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      49,
+      28,
+      62,
+      17
+    ],
+    "sha256_rgba": "f7842684804846138b84139d9da58730ec107b8cbdd3c74843a769428d103689"
+  },
+  {
+    "quadro": 7,
+    "area": 36761,
+    "pretos": 3422,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      50,
+      28,
+      62,
+      17
+    ],
+    "sha256_rgba": "4bf26a1adff5da44fe8e8bec825f55f3ba11e53c2e316c817f4bb74dcae369be"
+  },
+  {
+    "quadro": 8,
+    "area": 37316,
+    "pretos": 3494,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      51,
+      26,
+      60,
+      17
+    ],
+    "sha256_rgba": "f75f3aaf193f127c46b4998663b212021fb3ce42a68251626847bd824dd87539"
+  },
+  {
+    "quadro": 9,
+    "area": 36758,
+    "pretos": 3349,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      53,
+      24,
+      62,
+      17
+    ],
+    "sha256_rgba": "172c29a9ec375443edf76e07266be593fca8c7a72a97dd1bf59339b626bff4c6"
+  },
+  {
+    "quadro": 10,
+    "area": 36877,
+    "pretos": 3278,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      52,
+      32,
+      58,
+      17
+    ],
+    "sha256_rgba": "082c3b969afd0baf046e1b6fd518d8ea67281ddf8f7222db1f5d3c6bae64b727"
+  },
+  {
+    "quadro": 11,
+    "area": 34917,
+    "pretos": 3332,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      52,
+      32,
+      56,
+      17
+    ],
+    "sha256_rgba": "1c9441bdba7b302b7ec6240ae64c256889d3164ac65bb0cb0a2c37d390a970e9"
+  },
+  {
+    "quadro": 12,
+    "area": 35751,
+    "pretos": 3317,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      56,
+      36,
+      52,
+      13
+    ],
+    "sha256_rgba": "0303baa0b98203f5e1f384cf44ab1b098cb7fd2e7e0ca4576fb4c237eb689c0f"
+  },
+  {
+    "quadro": 13,
+    "area": 35555,
+    "pretos": 3350,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      43,
+      37,
+      56,
+      14
+    ],
+    "sha256_rgba": "93fb2cabf7395f08d1538c9ee3c1bfeaafe9b16126487db94686739fcb0a82a3"
+  },
+  {
+    "quadro": 14,
+    "area": 34758,
+    "pretos": 3341,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      47,
+      38,
+      58,
+      16
+    ],
+    "sha256_rgba": "7adf4e47d561d5070b7686e8dfb0583b96661f32fc348509f4fa024ff06fff47"
+  },
+  {
+    "quadro": 15,
+    "area": 34678,
+    "pretos": 3218,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      45,
+      32,
+      59,
+      16
+    ],
+    "sha256_rgba": "2ce2790b490824d225bf56a3899a6f2dfd65b262dc4c3aaaab1d8e8c2548a1cd"
+  },
+  {
+    "quadro": 16,
+    "area": 34568,
+    "pretos": 3221,
+    "componentes": 1,
+    "pixels_fora_maior": 0,
+    "margens": [
+      50,
+      29,
+      63,
+      16
+    ],
+    "sha256_rgba": "b6ddd71d0f78dfd40d61363f53b27053d2770348dbe37e7f3b3df9dbf25d4c18"
+  }
+]
