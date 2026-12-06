@@ -73,19 +73,28 @@ INTEGRADAS = {
         'L': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Leste_V02.gif',
               'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V02',
               'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
-        # DIR-006 Ataque Leve Nordeste V01 — aprovado em 06/12/2026 (commit 1c59079; PNGs restaurados em 5bfd6bc); 16 × 80 ms. Substitui o sprite anterior na saída.
-        'NE': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Nordeste_V01.gif',
-              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01',
+        # DIR-006 Ataque Leve Nordeste V02 — revisão corretiva aprovada em 06/12/2026 (commit 2efec40): pés plantados, sem levantar a perna.
+        # Substitui a V01 (preservada em substituidas/ataque_leve_NE_V01). 16 × 80 ms.
+        'NE': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Nordeste_V02.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02',
               'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
-        # DIR-006 Ataque Leve Norte V01 — aprovado em 06/12/2026 (commits 902b05b e 6555a97); 16 × 80 ms.
-        # A tentativa reprovada arquivada na pasta não é usada. Substitui Norte_05 na saída.
-        'N': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Norte_V01.gif',
-              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Norte_V01',
+        # DIR-006 Ataque Leve Norte V02 — revisão corretiva aprovada em 06/12/2026 (commit 18c6d5a): pés plantados, sem levantar a perna.
+        # Substitui a V01 (preservada em substituidas/ataque_leve_N_V01). 16 × 80 ms.
+        'N': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Norte_V02.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Norte_V02',
               'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
-        # DIR-006 Ataque Leve Noroeste V02 — aprovado em 06/12/2026 (commits e5a13aa e 74ed7dc); 16 × 80 ms.
-        # Só a V02; original_V01.png fica como histórico. Substitui Noroeste_V02_01 (backup) na saída.
-        'NO': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Noroeste_V02.gif',
-               'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Noroeste_V02',
+        # DIR-006 Ataque Leve Noroeste V03 — revisão corretiva aprovada em 06/12/2026 (commit 579ec2f, PR #1): espada contínua na
+        # mão direita anatômica (corrige a troca Q5→Q6 da V02). Substitui a V02 (preservada em substituidas/ataque_leve_NO_V02). 16 × 80 ms.
+        'NO': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Noroeste_V03.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Noroeste_V03',
+               'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
+        # DIR-006 Ataque Leve Oeste V01 — aprovado em 06/12/2026 (commit 799d9c5); 16 × 80 ms. Substitui Oeste_04 (backup).
+        'O': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Oeste_V01.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Oeste_V01',
+              'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
+        # DIR-006 Ataque Leve Sudoeste V01 — aprovado em 06/12/2026 (commits 6e1d02c/a3587b7); 16 × 80 ms. Substitui o espelho do Sudeste antigo.
+        'SO': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Sudoeste_V01.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sudoeste_V01',
                'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
     },
     'parado': {

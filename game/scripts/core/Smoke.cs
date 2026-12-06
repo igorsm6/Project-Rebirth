@@ -180,8 +180,8 @@ public partial class Smoke : Node
             Check(_seen.Contains(LocomotionState.LightAttack) && _seenSources.Contains("DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif"), "ataque leve Sul usa a V01");
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3, "ataque_leve_S_recuperacao", 0.25);
             Check(lab.Loco.State == LocomotionState.Idle && lab.Loco.Facing == Direction8.S, "ataque leve Sul recupera para o Idle Sul");
-            // ataques leves SE, L e NE em jogo: golpe e volta ao idle da mesma direção
-            foreach (var (x, y, dir, origem) in new[] { (0.7f, 0.7f, Direction8.SE, "Sudeste_V01"), (1f, 0f, Direction8.L, "Leste_V02"), (0.7f, -0.7f, Direction8.NE, "Nordeste_V01"), (0f, -1f, Direction8.N, "Norte_V01"), (-0.7f, -0.7f, Direction8.NO, "Noroeste_V02") })
+            // ataques leves nas outras 7 direções em jogo: golpe e volta ao idle da mesma direção
+            foreach (var (x, y, dir, origem) in new[] { (0.7f, 0.7f, Direction8.SE, "Sudeste_V01"), (1f, 0f, Direction8.L, "Leste_V02"), (0.7f, -0.7f, Direction8.NE, "Nordeste_V02"), (0f, -1f, Direction8.N, "Norte_V02"), (-0.7f, -0.7f, Direction8.NO, "Noroeste_V03"), (-1f, 0f, Direction8.O, "Oeste_V01"), (-0.7f, 0.7f, Direction8.SO, "Sudoeste_V01") })
             {
                 lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.5f));
                 await Hold(lab, new LocomotionInput(x, y, false, false, false, false), 0.1);
@@ -277,24 +277,27 @@ public partial class Smoke : Node
                 await Shot($"inspecionar_ataque_leve_S_quadro{q:00}");
             }
             lab.Resume();
-            // DIR-006 Ataque Leve Noroeste V02: continuidade da espada nos quadros 1, 4–6 e 16
+            // DIR-006 Ataque Leve Noroeste V03: espada contínua em 5–6, passagem atrás da cabeça em 9–12 e retorno (16)
             lab.SelectInspect("ataque_leve", Direction8.NO);
-            foreach (var q in new[] { 1, 4, 5, 6, 16 })
+            foreach (var q in new[] { 1, 5, 6, 9, 10, 11, 12, 16 })
             {
                 lab.ShowFrame(q);
                 await Wait(0.2);
                 await Shot($"inspecionar_ataque_leve_NO_quadro{q:00}");
             }
             lab.Resume();
-            // DIR-006 Ataque Leve Norte V01: quadros 11–13 (trajetória da espada) e 16 (volta ao idle)
-            lab.SelectInspect("ataque_leve", Direction8.N);
-            foreach (var q in new[] { 11, 12, 13, 16 })
+            // DIR-006 Ataque Leve Norte V02 e Nordeste V02: pés plantados na preparação/golpe (7–11) e volta ao idle (16)
+            foreach (var d in new[] { Direction8.N, Direction8.NE })
             {
-                lab.ShowFrame(q);
-                await Wait(0.2);
-                await Shot($"inspecionar_ataque_leve_N_quadro{q:00}");
+                lab.SelectInspect("ataque_leve", d);
+                foreach (var q in new[] { 7, 9, 11, 16 })
+                {
+                    lab.ShowFrame(q);
+                    await Wait(0.2);
+                    await Shot($"inspecionar_ataque_leve_{d.Code()}_quadro{q:00}");
+                }
+                lab.Resume();
             }
-            lab.Resume();
             // Corrida Norte V02: quadros 11, 12 e 1 (emenda do loop)
             lab.SelectInspect("corrida", Direction8.N);
             foreach (var q in new[] { 11, 12, 1 })

@@ -1,5 +1,23 @@
 # Registro de mudanças
 
+## 0.0.27 — DIR-006 concluída: ataques leves Nordeste V02, Norte V02, Noroeste V03, Oeste V01 e Sudoeste V01 (06/12/2026)
+- Arte: integrados via `INTEGRADAS`, todos aprovados pelo Igor, 16 × 80 ms = 1280 ms cada (timing mantido):
+  - revisões corretivas **Nordeste V02** (commit 2efec40), **Norte V02** (18c6d5a) e **Noroeste V03** (579ec2f, PR #1, incorporado à main por fast-forward);
+  - **Oeste V01** (799d9c5) e **Sudoeste V01** (6e1d02c/a3587b7), que substituem o Oeste_04 do backup e o espelho provisório do Sudeste antigo.
+- O **ataque leve agora tem as 8 direções genuínas**, sem espelho nem variante.
+- Versões substituídas preservadas em `substituidas/`: `ataque_leve_NE_V01`, `ataque_leve_N_V01`, `ataque_leve_NO_V02`, `ataque_leve_O_Oeste04` e `ataque_leve_SO_espelho_Sudeste53` (jogo, HD e mestre + LEIA-ME).
+- Só essas 5 direções mudaram. Conferido reprocessando a partir do backup no Git e comparando todas as saídas pixel a pixel. As saídas são idênticas, pixel a pixel, às folhas candidatas. No catálogo só mudam `origem`/`estado`/`integrada`/`validacao_jogavel` dessas 5.
+- Integridade: os manifestos QA-INTEGRIDADE das 5 candidatas conferem (tamanho, SHA-256 e git SHA, 12–13 arquivos cada). Todas as 596 imagens do repositório abrem.
+- Conferência técnica (jogo/HD/mestre): alfa duro, 1 componente por quadro, sem tocar bordas, sem anomalia de pixels escuros; base dos pés constante (66 no jogo) nos 16 quadros.
+- **NE/N — perna:** a área de apoio no chão (4 linhas de baixo) quase não varia agora: NE 94–100 px e N 96–101 px. Antes caía para 84 e 92 px nos quadros 8–11, quando a perna subia. Pés plantados o golpe inteiro.
+- **NO — espada:** contínua na mão direita anatômica de 1 a 10 (corrige a troca Q5→Q6 da V02).
+  - Q10→Q11: a espada passa por trás da cabeça. Em Q11 a mão fica oculta e a lâmina reaparece à esquerda. Lê-se como corte em arco por cima da cabeça.
+  - Em Q11 sobra uma tira de ≈ 2 px da lâmina à direita da cabeça, visível só no HD e no mestre; no jogo (64 px) ela não aparece (0 px).
+  - Retorno ao idle: pé desloca 1,5 px e altura 4 px, dentro do que já ocorre nas direções aprovadas (S ≈ 3 px, L ≈ 5 px). A espada some no idle como nas outras 7 direções.
+- **O/SO — atenção para o teste:** as silhuetas do O e do SO são mais parecidas entre si (84,5%) do que as de L e SE (76,5%) ou as do idle O e SO (79%). O SO pode ler quase como perfil; conferir no jogo.
+- Evidências: `docs/qualidade/evidencias/QA-LAB-002_ataques_leves_8_direcoes_hd.png` (idle + 16 quadros nas 8 direções) e `QA-LAB-002_ataque_leve_noroeste_V03_quadros_5_6_9_12_16.png`.
+- Testes: 71 (novos casos O/SO e `AtaqueLeveCompletoNasOitoDirecoesSemEspelho`; removida a checagem do SO espelhado). Teste da Godot: golpe e recuperação nas 8 direções; prints NO 1, 5, 6, 9–12, 16 e N/NE 7, 9, 11, 16.
+
 ## 0.0.26 — DIR-006 Ataque Leve Noroeste V02 (06/12/2026)
 - Arte: integrado o **ataque leve Noroeste V02** (aprovado pelo Igor; commits e5a13aa e 74ed7dc), 16 × 80 ms = 1280 ms (timing mantido), via `INTEGRADAS`. Só a V02 (o `original_V01.png` fica como histórico). Substitui DIR-006/Noroeste_V02_01.gif do backup, preservado em `substituidas/ataque_leve_NO_anterior/`. Só ataque_leve.NO mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo = patch + `integrada: true`.
 - Integridade (checagem independente): 522/522 imagens do repositório abrem; mestre reduzida concorda 99,51% em silhueta com a HD.

@@ -1,0 +1,1 @@
+Ataque leve N — DIR-006 Ataque Leve Norte V01 (16 × 80 ms) usado em 06/12/2026 até ser substituído pela Norte V02 (commit 18c6d5a); motivo: no teste jogável a raposa levantava a perna (≈ Q8–11). Preservado para referência.

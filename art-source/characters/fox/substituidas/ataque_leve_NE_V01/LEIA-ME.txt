@@ -1,0 +1,1 @@
+Ataque leve NE — DIR-006 Ataque Leve Nordeste V01 (16 × 80 ms) usado de 06/12/2026 até ser substituído pela Nordeste V02 (commit 2efec40) no mesmo dia; motivo: no teste jogável a raposa levantava a perna (≈ Q7–11). Preservado para referência.

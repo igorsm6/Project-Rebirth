@@ -211,9 +211,11 @@ public class CatalogTests
     [InlineData("ataque_leve", Direction8.S, "DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif", 16, 1280)]
     [InlineData("ataque_leve", Direction8.SE, "DIR-006/DIR-006_Ataque_Leve_Sudeste_V01.gif", 16, 1280)]
     [InlineData("ataque_leve", Direction8.L, "DIR-006/DIR-006_Ataque_Leve_Leste_V02.gif", 16, 1280)]
-    [InlineData("ataque_leve", Direction8.NE, "DIR-006/DIR-006_Ataque_Leve_Nordeste_V01.gif", 16, 1280)]
-    [InlineData("ataque_leve", Direction8.N, "DIR-006/DIR-006_Ataque_Leve_Norte_V01.gif", 16, 1280)]
-    [InlineData("ataque_leve", Direction8.NO, "DIR-006/DIR-006_Ataque_Leve_Noroeste_V02.gif", 16, 1280)]
+    [InlineData("ataque_leve", Direction8.NE, "DIR-006/DIR-006_Ataque_Leve_Nordeste_V02.gif", 16, 1280)]
+    [InlineData("ataque_leve", Direction8.N, "DIR-006/DIR-006_Ataque_Leve_Norte_V02.gif", 16, 1280)]
+    [InlineData("ataque_leve", Direction8.NO, "DIR-006/DIR-006_Ataque_Leve_Noroeste_V03.gif", 16, 1280)]
+    [InlineData("ataque_leve", Direction8.O, "DIR-006/DIR-006_Ataque_Leve_Oeste_V01.gif", 16, 1280)]
+    [InlineData("ataque_leve", Direction8.SO, "DIR-006/DIR-006_Ataque_Leve_Sudoeste_V01.gif", 16, 1280)]
     [InlineData("esquiva", Direction8.S, "DIR-005/DIR-005_Esquiva_Sul_V01.gif", 16, 600)]
     [InlineData("esquiva", Direction8.SO, "DIR-005/DIR-005_Esquiva_Sudoeste_V01.gif", 16, 600)]
     [InlineData("caminhada", Direction8.SO, "DIR-003/DIR-003_Caminhada_Sudoeste_V05.gif", 8, 880)]
@@ -248,10 +250,23 @@ public class CatalogTests
     }
 
     [Fact]
+    public void AtaqueLeveCompletoNasOitoDirecoesSemEspelho()
+    {
+        // DIR-006 concluída em 06/12/2026: 8 direções genuínas, 16 × 80 ms cada (mesmo tempo de golpe em todas).
+        var c = Real();
+        foreach (var d in Direction8Extensions.All())
+        {
+            var clip = c.Families["ataque_leve"].Clips[d];
+            Assert.Equal(ClipState.Approved, clip.State);
+            Assert.Equal(16, clip.FrameCount);
+            Assert.Equal(1280, clip.TotalMs);
+        }
+    }
+
+    [Fact]
     public void EstadosDoPacoteBatem()
     {
         var c = Real();
-        Assert.Equal(ClipState.MirroredTemporary, c.Families["ataque_leve"].Clips[Direction8.SO].State);
         Assert.Equal(ClipState.Variant, c.Families["ataque_pesado"].Clips[Direction8.NO].State);
         Assert.Equal(ClipState.Missing, c.Families["ataque_pesado"].Clips[Direction8.SE].State);
     }

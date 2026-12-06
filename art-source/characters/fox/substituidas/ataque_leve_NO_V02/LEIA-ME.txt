@@ -1,0 +1,1 @@
+Ataque leve NO — DIR-006 Ataque Leve Noroeste V02 (16 × 80 ms) usado em 06/12/2026 até ser substituído pela Noroeste V03 (commit 579ec2f, PR #1); motivo: espada trocava de lado/mão entre Q5 e Q6 (teste jogável: 'todo bugado'). Preservado para referência.
