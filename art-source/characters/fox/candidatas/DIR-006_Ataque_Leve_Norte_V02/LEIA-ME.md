@@ -1,0 +1,6 @@
+# DIR-006 — Norte V02
+
+
+## DIR-006 Ataque Leve Norte V02 — 06/12/2026
+Igor aprovou visualmente V02. Revisão corretiva da V01: pés apoiados especialmente Q6–11, espada na direita anatômica, vista traseira Norte. Contagem histórica 29/37 inalterada. Fonte preservada, escala uniforme 0,96, alfa binarizado em 128 e maior componente 8-conexo por escala. 16 hashes distintos por escala, margens livres; 16×80ms=1280ms; mestre 328×288 pivô (164,269), HD 164×144 (82,134), jogo 82×72 (41,67). Área média jogo 1597,4375, altura Q1 59; comparação preliminar com mediana histórica 1802,1875 e altura 62, sem alerta (>15% área, >8% altura); recalcular contra ativos atuais. QA.json contém métricas. Inspeção HD branco e verde sem retângulo visível; demais evidências disponíveis. GIF 16 quadros, 80ms cada, máscaras idênticas à folha HD. QA-INTEGRIDADE-001: hashes dos blobs conferidos antes de publicar; manifesto na candidata. Claude: conferir QA e comparativos atuais, integrar exclusivamente ataque_leve.N via INTEGRADAS após validação, preservar V01 e demais ativos; manter timing/mecânica. Testar apoio Q6–11 e recuperação Q16→idle. Integração e aprovação jogável pendentes. Próxima revisão Noroeste V03 mediante autorização individual.
+Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Norte_V02/
