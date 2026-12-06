@@ -23,8 +23,8 @@ Aprovado 05/12/2026 por Igor. 36 combinações únicas; 37 entregas planejadas (
 | 18 | DIR-003 Caminhada | NE | 8 | Aprovada V01 |
 | 19 | DIR-003 Caminhada | N | 8 | Aprovada V01 |
 | 20 | DIR-003 Caminhada | S | 8 | Aprovada V01 |
-| 21 | DIR-004 Corrida (revisão extraordinária) | N | 12 | V02 pendente |
-| 22 | DIR-006 Ataque leve | S | 16 | Candidata V01 — avaliação visual |
+| 21 | DIR-004 Corrida (revisão extraordinária) | N | 12 | Aprovada V02 |
+| 22 | DIR-006 Ataque leve | S | 16 | Aprovada V01 |
 | 23 | DIR-006 Ataque leve | SE | 16 | Pendente |
 | 24 | DIR-006 Ataque leve | L | 16 | Pendente |
 | 25 | DIR-006 Ataque leve | NE | 16 | Pendente |
@@ -41,7 +41,7 @@ Aprovado 05/12/2026 por Igor. 36 combinações únicas; 37 entregas planejadas (
 | 36 | DIR-007 Ataque pesado | O | 20 | Pendente |
 | 37 | DIR-007 Ataque pesado | SO | 20 | Pendente |
 
-Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 22 entregas produzidas, 21 aprovadas visualmente de 37; 16 aprovações pendentes (16 direções de combate); integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: avaliar DIR-006 ataque leve Sul V01; depois demais ataques, nessa ordem proposta; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
+Ordem das famílias aprovada; sequência interna futura proposta, sujeita à aprovação individual. 22 entregas produzidas e aprovadas visualmente de 37; 15 aprovações pendentes (15 direções de combate); integração e validação independentes. Referências e regras: PROMPTS_REGENERACAO.md. Próximo: DIR-006 ataque leve Sudeste V01; depois demais ataques, nessa ordem proposta; aprovação individual. Preservar L, NO e O aprovadas. A instrução anterior de preservar caminhada Sul intacta está revogada. QA-LAB-002 aberto até validação no Lab. Não espelhar arte final.
 
 ## Adendo 005 — 05/12/2026
 Aprovado por Igor. Corrida Norte V01 permanece ativa até V02 aprovada e integrada. Referência: Model Sheet V02, idle N e corridas NE/NO; 12 quadros genuínos, sem espelho. Área média V01 1425 px² vs mediana 1800 (−21%); alerta acima de 15% em área média ou 8% em altura do primeiro quadro (ci-prints/comparativo/alertas.md). Pequenas diferenças naturais aceitas; alertas são investigação, não reprovação automática. V02 deve preservar corpo robusto, mochila, traço e escala coerentes. Sem alterar mecânica. N V01 aprovada; caminhada S aprovada; oito caminhadas aprovadas visualmente.
@@ -61,3 +61,8 @@ Igor aprovou visualmente Corrida Norte V02 em 05/12/2026. Padronização uniform
 
 ## Ataque Leve Sul V01 — produção
 Igor autorizou DIR-006 Ataque Leve Sul V01, etapa 22/37. Candidata 16 quadros 80ms (1280ms, duração histórica preservada), fonte RGBA 1254×1254 4×4, 47,61% alfa zero. 16 hashes distintos; um componente por quadro em alfa≥128, zero pixels fora do maior componente, margens livres; pixels quase pretos 2962–3494, inspeção verde/branco sem retângulo evidente. GIF com máscaras e duração conferidas. Corte descendente único, espada na mão direita anatômica (esquerda da tela), sem escudo ou VFX; Q10→11 mudança rápida da lâmina, conferir fluidez e comprimento aparente da espada antes da integração. Padronização e comparação Adendo 005 pendentes; métrica de área inclui espada, interpretar com cautela. 22/37 produzidas, 21 aprovadas visualmente; nenhum ativo alterado. Aguardar aprovação visual; depois padronizar e encaminhar a Claude; próxima DIR-006 SE mediante autorização individual. Sul caminhada e corrida N V02 ainda sem integração confirmada no head consultado.
+
+
+## Ataque Leve Sul V01 — aprovação e entrega (05/12/2026)
+Igor aprovou visualmente em 05/12/2026. 22/37 produzidas e aprovadas visualmente, 1/8 ataques leves; 15 entregas restantes. Escala uniforme 0,90; 16×80ms = 1280ms; mestre 328×288 pivô (164,269), HD 164×144 (82,134), jogo 82×72 (41,67). Âncora horizontal original x170, bases dos pés por quadro na ficha QA; Q12/Q13 espada abaixo dos pés (não usada para ancoragem). Alfa binário, um componente por quadro, zero pixels soltos removidos, margens livres, inspeção verde/branco nas três escalas sem retângulo visível. Quase pretos original 2962–3494, mestre 2480–2835, HD 608–711, jogo 158–206. Área média jogo 1794,1875 vs mediana das sete direções ativas 1804,75 (−0,59%), altura Q1 60 vs 62 (−3,23%): sem alertas Adendo 005. Área inclui espada; não substitui avaliação artística. Fonte preservada blob 9d5c0030ebf2b32ecd7e416d45222c666b468b52, base 4d15c21f1821b93604544c10185f4fbc967ea240. Claude integra exclusivamente ataque_leve.S via INTEGRADAS, preserva variante anterior, verifica demais ativos, catálogo, CI e exportação; não alterar timings, hitbox ou mecânica. Testar Q5→6 e Q10→11 (mudança rápida de ângulo da lâmina), comprimento aparente da espada, Q12/Q13 ponta abaixo dos pés, recuperação Q16→idle, legibilidade 64/128 e transições S/SE/SO. Integração e validação jogável pendentes. Locomoção 32/32 integrada conforme CHANGELOG 0.0.22. Próxima DIR-006 Ataque Leve Sudeste V01, 16 quadros genuínos, após autorização individual.
+Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sul_V01/
