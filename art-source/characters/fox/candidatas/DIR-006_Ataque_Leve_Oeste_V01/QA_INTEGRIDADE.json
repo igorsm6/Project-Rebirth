@@ -80,5 +80,25 @@
       "sha256": "64771057fc437bee0dabcf39ca30e2bb1c118e9cebd0c27568dade542f14230b"
     }
   ],
-  "pre_commit": "SHA Git local = SHA blob remoto; revalidar após push"
+  "pre_commit": "SHA Git local = SHA blob remoto; revalidar após push",
+  "pos_push": {
+    "commit_verificado": "799d9c516d1fb1456a516f4756671eb3d4686290",
+    "arquivos_verificados": 13,
+    "resultado": "13/13: bytes, SHA Git, SHA256, Pillow verify/load e todos os frames GIF conferidos",
+    "arquivos": [
+      "QA_jogo_64_branco.png",
+      "QA_jogo_64_verde.png",
+      "jogo_64/ataque_leve/ataque_leve_O.png",
+      "QA_hd_128_verde.png",
+      "hd_128/ataque_leve/ataque_leve_O.png",
+      "QA_hd_128_branco.png",
+      "DIR-006_Ataque_Leve_Oeste_V01.gif",
+      "QA_mestre_branco.png",
+      "QA_mestre_verde.png",
+      "QA_original_branco.png",
+      "mestre/ataque_leve/ataque_leve_O.png",
+      "QA_original_verde.png",
+      "original_V01.png"
+    ]
+  }
 }
