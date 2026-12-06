@@ -897,8 +897,8 @@
    ],
    "direcoes": {
     "S": {
-     "estado": "variante",
-     "origem": "Revisao_e_variantes/12_a_clean_4x4_spritesheet_on_a_transparent_backgroun.gif",
+     "estado": "aprovado",
+     "origem": "DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif",
      "quadros": 16,
      "duracoes_ms": [
       80,
@@ -921,7 +921,9 @@
      "arquivo_mestre": "mestre/ataque_leve/ataque_leve_S.png",
      "arquivo_jogo": "jogo_64/ataque_leve/ataque_leve_S.png",
      "arquivo_hd": "hd_128/ataque_leve/ataque_leve_S.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "SE": {
      "estado": "aprovado",

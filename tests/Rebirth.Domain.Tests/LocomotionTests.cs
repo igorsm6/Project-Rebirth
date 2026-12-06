@@ -151,6 +151,22 @@ public class LocomotionTests
     }
 
     [Fact]
+    public void AtaqueLeveSulV01MantemOTempoDoGolpe()
+    {
+        var l = New();
+        l.Step(Move(0, 1), 0.05);
+        l.Step(new LocomotionInput(0, 0, false, false, true, false), 0.0);
+        Assert.Equal(LocomotionState.LightAttack, l.State);
+        Assert.Equal(Direction8.S, l.Clip.Clip.Direction);
+        Assert.Equal(1280, l.Clip.Clip.TotalMs);              // mesmo tempo da variante anterior e das outras direções
+        double t = 0;
+        while (l.State == LocomotionState.LightAttack && t < 5) { l.Step(None, 0.01); t += 0.01; }
+        Assert.Equal(LocomotionState.Idle, l.State);          // recupera para o Idle Sul
+        Assert.Equal(Direction8.S, l.Facing);
+        Assert.InRange(t * 1000, 1270, 1300);
+    }
+
+    [Fact]
     public void FimDaEsquivaPodeSerCanceladoAndando()
     {
         var l = New();

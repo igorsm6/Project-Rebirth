@@ -57,3 +57,4 @@ esquiva        N   DIR-005/DIR-005_Esquiva_Norte_V02.gif            INTEGRADA (f
 esquiva        NO  DIR-005/DIR-005_Esquiva_Noroeste_V05.gif         INTEGRADA (folhas prontas, copiadas sem reprocessar)
 esquiva        O   DIR-005/DIR-005_Esquiva_Oeste_V01.gif            INTEGRADA (folhas prontas, copiadas sem reprocessar)
 esquiva        SO  DIR-005/DIR-005_Esquiva_Sudoeste_V01.gif         INTEGRADA (folhas prontas, copiadas sem reprocessar)
+ataque_leve    S   DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif          INTEGRADA (folhas prontas, copiadas sem reprocessar)

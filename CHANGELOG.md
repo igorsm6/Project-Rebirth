@@ -1,5 +1,12 @@
 # Registro de mudanças
 
+## 0.0.23 — DIR-006 Ataque Leve Sul V01 (05/12/2026)
+- Arte: integrado o **ataque leve Sul V01** (aprovado pelo Igor, commit 6f0b94a), 16 quadros genuínos × 80 ms = 1280 ms (mesmo tempo da variante anterior e das outras direções), via `INTEGRADAS` (primeira entrada da família ataque_leve). Substitui a variante 12 do backup, preservada em `substituidas/ataque_leve_S_variante12/`. Só ataque_leve.S mudou (conferido pixel a pixel, reprocessando a partir do backup no Git). Catálogo = `catalogo_patch.json` com `integrada: true` (o patch trazia `false`, valor de antes da integração).
+- Mecânica, timing e avanço do golpe inalterados. Observação: o jogo **ainda não tem hitbox** — o golpe hoje é só animação + estado; o "manter hitbox" fica registrado para quando ela existir.
+- Conferência técnica (64 px): alfa duro, 1 componente por quadro, sem bordas, sem anomalia de pixels escuros; centro 37,1–38,2; base 66–67 (quadros 12–13 com a ponta da espada na linha dos pés, sem passar do quadro). Maiores trocas: 10→11 (≈ 20%) e 13→14 (≈ 20%); 5→6 ≈ 13%.
+- Pontos para o Lab: a espada já aparece no quadro 1 e some ao voltar ao Idle Sul (que não tem espada) — conferir início e recuperação; o comprimento aparente da espada encurta nos quadros 10–11 (escorço); o golpe só desce depois de ≈ 0,8 s de preparação (quadros 1–10), o que pode parecer lento para um ataque leve — mecânica mantida, decisão do Igor após o teste. Evidência: `docs/qualidade/evidencias/QA-LAB-002_ataque_leve_sul_quadros_hd.png`.
+- Testes: 63 (tempo do golpe e recuperação para o Idle Sul). Teste da Godot: golpe Sul em jogo e prints dos quadros 5, 6, 10, 11, 12, 13 e 16.
+
 ## 0.0.22 — Corrida Norte V02 e Caminhada Sul V01: locomoção completa (05/12/2026)
 - Arte: integradas via `INTEGRADAS`, catálogo idêntico aos patches, demais sprites intactos (conferido pixel a pixel, reprocessando a partir do backup no Git):
   - **Corrida Norte V02** (aprovada pelo Igor, commit 7d6685b; revisão extraordinária do Adendo 005), 12 × 60 ms (720 ms). Substitui a V01 da auditoria, preservada em `substituidas/corrida_N_V01/` (e a pasta candidata segue no lugar).

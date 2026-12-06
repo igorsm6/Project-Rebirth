@@ -59,6 +59,13 @@ REF_AREA = []
 # família -> direção -> folhas já padronizadas (caminho relativo à raiz do repositório)
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 INTEGRADAS = {
+    'ataque_leve': {
+        # DIR-006 Ataque Leve Sul V01 — aprovado visualmente em 05/12/2026 (commit 6f0b94a); 16 quadros genuínos,
+        # 80 ms (1280 ms, mesmo tempo das outras direções). Substitui a variante 12 na saída (segue como entrada do quadro comum).
+        'S': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sul_V01',
+              'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
+    },
     'parado': {
         # DIR-R01 — aprovado visualmente em 05/12/2026; validação jogável no Animation Lab pendente
         'NE': {'origem': 'DIR-002/DIR-002_Idle_Nordeste_V01.gif',

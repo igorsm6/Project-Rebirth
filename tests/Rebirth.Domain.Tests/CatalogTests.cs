@@ -208,6 +208,7 @@ public class CatalogTests
     [InlineData("parado", Direction8.NO, "DIR-002/DIR-002_Idle_Noroeste_V01.gif", 8, 1200)]
     [InlineData("corrida", Direction8.N, "DIR-004/DIR-004_Corrida_Norte_V02.gif", 12, 720)]
     [InlineData("caminhada", Direction8.S, "DIR-003/DIR-003_Caminhada_Sul_V01.gif", 8, 880)]
+    [InlineData("ataque_leve", Direction8.S, "DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif", 16, 1280)]
     [InlineData("esquiva", Direction8.S, "DIR-005/DIR-005_Esquiva_Sul_V01.gif", 16, 600)]
     [InlineData("esquiva", Direction8.SO, "DIR-005/DIR-005_Esquiva_Sudoeste_V01.gif", 16, 600)]
     [InlineData("caminhada", Direction8.SO, "DIR-003/DIR-003_Caminhada_Sudoeste_V05.gif", 8, 880)]
@@ -246,7 +247,7 @@ public class CatalogTests
     {
         var c = Real();
         Assert.Equal(ClipState.MirroredTemporary, c.Families["ataque_leve"].Clips[Direction8.SO].State);
-        Assert.Equal(ClipState.Variant, c.Families["ataque_leve"].Clips[Direction8.S].State);
+        Assert.Equal(ClipState.Variant, c.Families["ataque_pesado"].Clips[Direction8.NO].State);
         Assert.Equal(ClipState.Missing, c.Families["ataque_pesado"].Clips[Direction8.SE].State);
     }
 

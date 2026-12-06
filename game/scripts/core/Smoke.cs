@@ -169,6 +169,15 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.5, "caminhada_giro_N_2_norte", 0.4);
             await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.5, "caminhada_giro_N_3_nordeste", 0.4);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+            // ataque leve Sul em jogo: idle S -> golpe -> idle S
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.4f));
+            await Hold(lab, new LocomotionInput(0, 1, false, false, false, false), 0.1);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 0.05);
+            Check(lab.Loco.State == LocomotionState.LightAttack && lab.Loco.Clip.Clip.Source.Contains("Ataque_Leve_Sul_V01"), "ataque leve Sul usa a V01");
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.85, "ataque_leve_S_golpe", 0.8);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.6, "ataque_leve_S_recuperacao", 0.55);
+            Check(lab.Loco.State == LocomotionState.Idle && lab.Loco.Facing == Direction8.S, "ataque leve Sul recupera para o Idle Sul");
             // Corrida Norte V02 (substitui a V01) e Caminhada Sul V01: parado S -> caminhada S -> corrida S; giro SO -> S -> SE
             await Hold(lab, new LocomotionInput(0, -1, true, false, false, false), 0.5, "corrida_N_V02", 0.4);
             Check(lab.Loco.State == LocomotionState.Run && lab.Loco.Clip.Clip.Source.Contains("Corrida_Norte_V02"), "corrida Norte usa a V02");
@@ -246,6 +255,15 @@ public partial class Smoke : Node
                 await Wait(0.25);
                 await Shot($"inspecionar_esquiva_SE_quadro{q:00}");
             }
+            // DIR-006 Ataque Leve Sul V01: transições 5→6 e 10→11, espada passando da base dos pés (12/13), recuperação (16)
+            lab.SelectInspect("ataque_leve", Direction8.S);
+            foreach (var q in new[] { 5, 6, 10, 11, 12, 13, 16 })
+            {
+                lab.ShowFrame(q);
+                await Wait(0.2);
+                await Shot($"inspecionar_ataque_leve_S_quadro{q:00}");
+            }
+            lab.Resume();
             // Corrida Norte V02: quadros 11, 12 e 1 (emenda do loop)
             lab.SelectInspect("corrida", Direction8.N);
             foreach (var q in new[] { 11, 12, 1 })
