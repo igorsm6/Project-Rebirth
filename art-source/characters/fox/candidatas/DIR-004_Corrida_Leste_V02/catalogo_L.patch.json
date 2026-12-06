@@ -1,0 +1,9 @@
+{
+  "familia": "corrida",
+  "direcao": "L",
+  "frames": 12,
+  "frame_ms": 80,
+  "loop": true,
+  "origem": "DIR-004_Corrida_Leste_V02",
+  "status": "candidata aprovada visualmente; integração pendente"
+}

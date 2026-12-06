@@ -1,0 +1,7 @@
+## DIR-004 Corrida Noroeste V03 — aprovação visual (06/12/2026)
+Igor aprovou V03 após refinamento da alternância das pernas. 33/43 aprovações históricas, 3/5 corridas Adendo 006. Originais V02/V03 preservados. Fonte 1448×1086, 12 quadros distintos, alfa binário 128, maior componente 8-conexo, escala uniforme 0,83, âncora fonte (195,340). Mestre 280×296 pivô (140,269), HD 140×148 (70,134), jogo 70×74 (35,67). 12×80ms=960ms, conserva timing ativo NO. GIF máscaras iguais HD; zero pixels soltos, margens livres, inspeção branco/verde nas três escalas sem resíduos evidentes. Área média jogo 1617,5 vs mediana sete outras corridas ativas 1800,5 (−10,16%), altura Q1 64 vs 63 (+1,59%), sem alertas Adendo 005. Pixels quase pretos fonte 2629–2915, mestre 1793–2009, HD 444–496, jogo 111–137. Claude: conferir alternância e braço esquerdo avançado em várias poses, loop Q12→1, transições idle/caminhada/corrida NO, ancoragem e CI; integrar somente corrida.NO via INTEGRADAS, preservar Noroeste_46.gif e demais ativos, manter mecânica. Integração e validação jogável pendentes. Próxima Oeste após autorização; piloto Sul e esquiva independentes.
+Pasta: art-source/characters/fox/candidatas/DIR-004_Corrida_Noroeste_V03/
+
+Referências: mestre/parado/parado_NO.png; mestre/caminhada/caminhada_NO.png; original V02; head main 2f1c1aa295a972336c5467e0a8b65e9157391c6c.
+Prompt de revisão: 12 poses 4×3, corrigir alternância das pernas e braços, manter identidade, mochila, capa e orientação Noroeste, transparência, sem espelho. Geração nativa.
+

@@ -1,0 +1,9 @@
+{
+  "familia": "corrida",
+  "direcao": "O",
+  "frames": 12,
+  "frame_ms": 80,
+  "loop": true,
+  "origem": "DIR-004_Corrida_Oeste_V02",
+  "status": "aprovada visualmente; integração pendente"
+}
