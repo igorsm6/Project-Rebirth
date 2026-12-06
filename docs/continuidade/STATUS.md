@@ -364,3 +364,23 @@ Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Noroeste_V03/
 
 ## Integração DIR-006 completa — ataques leves NE V02, N V02, NO V03, O V01, SO V01 — 06/12/2026 (Claude)
 Integradas as 5 versões aprovadas (CHANGELOG 0.0.27; PR #1 do Noroeste V03 entrou na main por fast-forward). Ataque leve com 8/8 direções genuínas, 16 × 80 ms cada, timing e mecânica inalterados; versões substituídas preservadas em `substituidas/`. Manifestos de integridade conferidos; só as 5 direções mudaram (pixel a pixel). NE/N com pés plantados (correção da perna confirmada nos dados). NO: espada contínua de 1 a 10; em Q10→11 passa por trás da cabeça (mão oculta em Q11, tira de ≈ 2 px só no HD); retorno ao idle dentro do padrão das direções aprovadas. Ponto de atenção: SO muito parecido com O (silhueta 84,5%). Testes: 71. **Pendente: teste jogável do Igor nas 8 direções** (QA-LAB-002) antes de DIR-007. Rolagem rápida (600 ms) continua pendente.
+
+## Teste jogável do Igor — validação geral (build c7920ad) — 06/12/2026
+- **Idle (8 direções):** aprovado no jogo ("magnífico").
+- **Caminhada (8 direções):** aprovada no jogo ("magnífico").
+- **Esquiva (8 direções):** aprovada visualmente ("perfeita").
+  - Continua **rápida demais** a 600 ms.
+  - Igor quer avaliar algo como "0,75× ou 0,65×" (em aberto: fator de velocidade ou duração em segundos), a confirmar no Lab.
+  - Nenhuma mudança feita.
+- **Corrida — reprovada no jogo em L, NE, NO, O e SO:** muito diferente da caminhada (capa mais escura, mochila diferente, "não está fiel").
+  - Conferência do Claude: essas 5 ainda são do backup antigo (Leste_03, Nordeste_32, Noroeste_46, Oeste_19, Sudoeste_21). Mochila em rolos espirais, cabeça maior, capa mais escura: pixels escuros 35–36% contra 30–34% na caminhada.
+  - Só SE V01 e N V02 são novas. A S (Sul_44) também é do backup, com o mesmo estilo antigo; Igor não a citou, mas convém avaliar junto.
+  - Nenhum ativo alterado.
+- **Ataque leve (8 direções):** desenhos "muito bons", mas o corpo fica **parado demais**: só o braço/espada se move.
+  - Igor quer mais vida no corpo acompanhando o golpe, como na referência de Stardew Valley que mostrou: um pulinho ou passinho para frente, os outros membros reagindo.
+  - A referência é um vídeo de terceiros e fica fora do repositório (PR-CONT-001).
+  - Caminhos possíveis, a decidir:
+    - (a) arte, com revisão do corpo nos quadros;
+    - (b) motor, com um pequeno avanço de alguns px durante o golpe, sem redesenhar;
+    - (c) os dois.
+- Próximo passo: Igor encaminha ao ChatGPT. Nada implementado.

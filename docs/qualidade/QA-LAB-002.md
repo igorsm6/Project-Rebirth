@@ -156,3 +156,10 @@ Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Noroeste_V03/
   4. SO: se lê como diagonal ou quase como perfil Oeste.
   5. Transições entre direções vizinhas, agora todas no traço novo.
 - Evidências: `evidencias/QA-LAB-002_ataques_leves_8_direcoes_hd.png`, `evidencias/QA-LAB-002_ataque_leve_noroeste_V03_quadros_5_6_9_12_16.png`.
+
+## Resultado do teste jogável — build c7920ad — 06/12/2026 (Igor)
+- Idle e caminhada: aprovados.
+- Esquiva: aprovada no visual, ainda rápida (600 ms; avaliar ≈ 0,65–0,75).
+- Corrida L/NE/NO/O/SO: fora do traço da caminhada (ainda do backup); S também é do backup.
+- Ataque leve: aprovado no desenho, mas falta movimento de corpo (passo/pulinho para frente durante o golpe).
+- Detalhes no STATUS.
