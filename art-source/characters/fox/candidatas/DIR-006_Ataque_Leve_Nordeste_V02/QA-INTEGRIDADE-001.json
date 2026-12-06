@@ -1,0 +1,74 @@
+[
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/DIR-006_Ataque_Leve_Nordeste_V02.gif",
+    "bytes": 87591,
+    "git_sha": "76161e6be8771bb7d1a30671f2fdac6bf96f4987",
+    "sha256": "164f4d8352c2a0442b60304c452d967a32692cbeab01976b98ffb13f9ae31cd5"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/QA.json",
+    "bytes": 15443,
+    "git_sha": "5113f955e6e53b33d9c3221f003921a02d3ec56e",
+    "sha256": "bbc78229df181651ebde2d071efc4fc58253a52b231b9049d0218851cd57a2b2"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/QA_hd_128_branco.png",
+    "bytes": 275846,
+    "git_sha": "061038630ff01033cdc2c5108bff2ac9708bea87",
+    "sha256": "83151354ef45e35e5e263a5bff7676d2a7445ba9d969b8355bc414842f3c0a38"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/QA_hd_128_verde.png",
+    "bytes": 278421,
+    "git_sha": "402c77850f12eb67d8d478063dfbb954dc38ec1e",
+    "sha256": "725f8e7027591f204486fe515a1be236a9da489fd1ab91da00db5d08499b4d93"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/QA_jogo_64_branco.png",
+    "bytes": 80615,
+    "git_sha": "eade2298204b628375752904ed38fd79c1a7470b",
+    "sha256": "227e5f922212d4eee7d2489c9f857edcadc8e5e1d6e3655ae5949030bc44e9ac"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/QA_jogo_64_verde.png",
+    "bytes": 81533,
+    "git_sha": "cd96ff3544be610b2d0d1f5292ee823c9995d3a3",
+    "sha256": "b93e424086c960565c04773f6087c9b06ce4f6505d66697c82ddf0519e0864cf"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/QA_mestre_branco.png",
+    "bytes": 925197,
+    "git_sha": "b957ba4038143b1a6c92d3d8417a43af8536be84",
+    "sha256": "6471c2023597ed870784a96cbfefc8c142aaad661d13d58277ece9aac237b4cc"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/QA_mestre_verde.png",
+    "bytes": 930270,
+    "git_sha": "4d72f90d96fb196acbebe8821580bcb1df5bedf1",
+    "sha256": "666126c0ccb548fa2dc604532352e584d01eb3a018b5558347185c5642d833f8"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/hd_128/ataque_leve/ataque_leve_NE.png",
+    "bytes": 311050,
+    "git_sha": "965eeaa023d1b6131f184ca2725a353df5d66539",
+    "sha256": "5b8af82e3c120126c3417735221bd92820b82f1d667864e8ec2c537af1072c28"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/jogo_64/ataque_leve/ataque_leve_NE.png",
+    "bytes": 90114,
+    "git_sha": "0972f3ef2cac6b3f23bd6f9d955405e909b5ff80",
+    "sha256": "cae0e05ceec3d9278b13f8838a976e41b0af4e59bba7e05ac5804e82fcc2904e"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/mestre/ataque_leve/ataque_leve_NE.png",
+    "bytes": 1056108,
+    "git_sha": "df6b7391f312ee30901533ce015ae82285373139",
+    "sha256": "5c86829f8b3d4bc09e9cdc63b3cac4ac57635d0883921647ca4286bc80dafac3"
+  },
+  {
+    "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V02/original_V02.png",
+    "bytes": 1479934,
+    "git_sha": "79e7b18b08b2a32b17e405aa1ec73bad6468506f",
+    "sha256": "c8b70faac6aa1c6525acd4168bc6da1183f4f693a8a6a05635a14b30400b0fe9"
+  }
+]

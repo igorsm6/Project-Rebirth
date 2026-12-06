@@ -1,0 +1,9 @@
+{
+  "familia": "ataque_leve",
+  "direcao": "NE",
+  "frames": 16,
+  "frame_ms": 80,
+  "loop": false,
+  "origem": "DIR-006_Ataque_Leve_Nordeste_V02",
+  "status": "candidata"
+}
