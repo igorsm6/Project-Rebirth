@@ -1,0 +1,503 @@
+{
+  "snapshot": "3686285e090f83dd5c6f8156bea446653c7d44ef",
+  "main": "2f1c1aa295a972336c5467e0a8b65e9157391c6c",
+  "status": "preparado, integração pendente",
+  "assets": [
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-004_Corrida_Leste_V02",
+      "tree_sha": "9dcba42e4bf360027b1982d7cbe9f592386fcc06",
+      "files": [
+        {
+          "path": "DIR-004_Corrida_Leste_V02.gif",
+          "sha": "ebd770a81b6cbd594015240b27f092e16223841a",
+          "bytes": 60918
+        },
+        {
+          "path": "LEIA-ME.md",
+          "sha": "a4776568d2f3e5a7c24fdd1f55d4c92ce05f966b",
+          "bytes": 3238
+        },
+        {
+          "path": "QA.json",
+          "sha": "515ccd7610bac6ba0002a0d9d10e3fc547a5251b",
+          "bytes": 14881
+        },
+        {
+          "path": "QA_hd_128_branco.png",
+          "sha": "564ab70ef59c7ccdfdb98ef258ac40fa1bb7076e",
+          "bytes": 201394
+        },
+        {
+          "path": "QA_hd_128_verde.png",
+          "sha": "8eeaf6ce4cec3a54e26cc98d5b7ee9f3f5b0b233",
+          "bytes": 203961
+        },
+        {
+          "path": "QA_jogo_64_branco.png",
+          "sha": "20bbb3738b17e836a9d8168f37969f243e4fb511",
+          "bytes": 57677
+        },
+        {
+          "path": "QA_jogo_64_verde.png",
+          "sha": "405394fbc713d5911a8e986df349b00c628e4257",
+          "bytes": 58479
+        },
+        {
+          "path": "QA_mestre_branco.png",
+          "sha": "f3fdb3c53eff1ef6804ea4be73db47287613daa4",
+          "bytes": 679146
+        },
+        {
+          "path": "QA_mestre_verde.png",
+          "sha": "8fe399877ec3c6937fa9d5e92570aa9aa453fe69",
+          "bytes": 685397
+        },
+        {
+          "path": "SHA256SUMS.txt",
+          "sha": "c2451ada39f25a0e2088229cb4aa73e50dd438cd",
+          "bytes": 1253
+        },
+        {
+          "path": "catalogo_L.patch.json",
+          "sha": "afbacfa968cce165d918e24b8f0a627af991412e",
+          "bytes": 205
+        },
+        {
+          "path": "hd_128/corrida/corrida_L.png",
+          "sha": "1e98ae7aff2cf9142da58c5c8f90dc7706efed72",
+          "bytes": 227999
+        },
+        {
+          "path": "jogo_64/corrida/corrida_L.png",
+          "sha": "84d6ab085e02eacfecff7b38653a397c22b78866",
+          "bytes": 64723
+        },
+        {
+          "path": "mestre/corrida/corrida_L.png",
+          "sha": "5408dbc4f91024c8a50baeff0e4b1c55c0d56ea2",
+          "bytes": 777586
+        },
+        {
+          "path": "original_V02.png",
+          "sha": "4fafcca9e717b8eef2e1029f73eb44863df1b422",
+          "bytes": 1477488
+        }
+      ]
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-004_Corrida_Nordeste_V03",
+      "tree_sha": "9ebba343921acf0fa97262900bad87f03a6089d5",
+      "files": [
+        {
+          "path": "DIR-004_Corrida_Nordeste_V03.gif",
+          "sha": "724f08632240fe70d84c283855636431de9c391c",
+          "bytes": 52379
+        },
+        {
+          "path": "LEIA-ME.md",
+          "sha": "01bd438b62b853671057f9fc01c258daec74aebe",
+          "bytes": 1946
+        },
+        {
+          "path": "QA.json",
+          "sha": "b38769d28be52786be814d4d2d17d8fbc715d77f",
+          "bytes": 14788
+        },
+        {
+          "path": "QA_hd_128_branco.png",
+          "sha": "dbe53b9d49717e9828027f8c8013d684366eab5c",
+          "bytes": 177026
+        },
+        {
+          "path": "QA_hd_128_verde.png",
+          "sha": "63c1814086b68d858289c4b9c62eb7d3056630fc",
+          "bytes": 179661
+        },
+        {
+          "path": "QA_jogo_64_branco.png",
+          "sha": "6496ae7a6cc08322cc5b089d3e8079962ac44f68",
+          "bytes": 51596
+        },
+        {
+          "path": "QA_jogo_64_verde.png",
+          "sha": "2362e8ec2822884af3ed51ff4222f3253a1bd92a",
+          "bytes": 52208
+        },
+        {
+          "path": "QA_mestre_branco.png",
+          "sha": "26eeca171806b5576693fb64e886c636cd713a4a",
+          "bytes": 598947
+        },
+        {
+          "path": "QA_mestre_verde.png",
+          "sha": "9da88acd3ff96d16463897fd608e610a910174a6",
+          "bytes": 604769
+        },
+        {
+          "path": "SHA256SUMS.txt",
+          "sha": "50225afb65e05fe856e35b5b1cdaaa0101ec7750",
+          "bytes": 1345
+        },
+        {
+          "path": "catalogo_NE.patch.json",
+          "sha": "d04516405425f69e125beff90f390a0201dc5b41",
+          "bytes": 216
+        },
+        {
+          "path": "hd_128/corrida/corrida_NE.png",
+          "sha": "1df8ee3860c16d10b2692f62aa7cfb382f30f213",
+          "bytes": 200146
+        },
+        {
+          "path": "jogo_64/corrida/corrida_NE.png",
+          "sha": "ac12591b0a93e975cd057c3f6c6e5ff896c7bef0",
+          "bytes": 57421
+        },
+        {
+          "path": "mestre/corrida/corrida_NE.png",
+          "sha": "e8856cf96372b76bb8e55d6248ff306c75f48357",
+          "bytes": 684645
+        },
+        {
+          "path": "original_V02.png",
+          "sha": "90ec23dedfbad615416adc4665c9f455e7fc9ffb",
+          "bytes": 1543061
+        },
+        {
+          "path": "original_V03.png",
+          "sha": "1d59c594c3b4ed187b15b19fbf8217c9b394dbab",
+          "bytes": 1582415
+        }
+      ]
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-004_Corrida_Noroeste_V03",
+      "tree_sha": "7a77923510a6bc1077e7fa431a34aabb510f57e3",
+      "files": [
+        {
+          "path": "DIR-004_Corrida_Noroeste_V03.gif",
+          "sha": "3cbbfabb6c0ed687d02d431b3831df59b1cb7431",
+          "bytes": 56505
+        },
+        {
+          "path": "LEIA-ME.md",
+          "sha": "f6d3ec98ab929dbe5effba990b91037c27ac789c",
+          "bytes": 1598
+        },
+        {
+          "path": "QA.json",
+          "sha": "974990607164c571fc820c3663526bdaba6ca0fe",
+          "bytes": 14856
+        },
+        {
+          "path": "QA_hd_128_branco.png",
+          "sha": "17ba819672573a22b527b0601ea08c6e6b2793c6",
+          "bytes": 197945
+        },
+        {
+          "path": "QA_hd_128_verde.png",
+          "sha": "7115480a5b289fa789389f5e35645c6a699b513d",
+          "bytes": 200656
+        },
+        {
+          "path": "QA_jogo_64_branco.png",
+          "sha": "0b2d99400f809633a5b665d138bffe27ebe41beb",
+          "bytes": 56829
+        },
+        {
+          "path": "QA_jogo_64_verde.png",
+          "sha": "437502538681223d0f7d7703b7c5e389fabdaa79",
+          "bytes": 57929
+        },
+        {
+          "path": "QA_mestre_branco.png",
+          "sha": "0980b3d4f12a7270a1e92565dd3ffa39cfcd3379",
+          "bytes": 675072
+        },
+        {
+          "path": "QA_mestre_verde.png",
+          "sha": "17d6941fff6182349a397cfa990e1f139c89e644",
+          "bytes": 681060
+        },
+        {
+          "path": "SHA256SUMS.txt",
+          "sha": "d5f98eeac8358a2391f4313e0482d739946cb464",
+          "bytes": 1345
+        },
+        {
+          "path": "catalogo_NO.patch.json",
+          "sha": "6db53d034593c85239f96d7abc8c5c401eb6c0f8",
+          "bytes": 199
+        },
+        {
+          "path": "hd_128/corrida/corrida_NO.png",
+          "sha": "8be3d635606f336bdf71ab31f0db7ad2b7014c23",
+          "bytes": 223054
+        },
+        {
+          "path": "jogo_64/corrida/corrida_NO.png",
+          "sha": "6ee5c51859af0bd3116343569ea88d4ba0cd5b95",
+          "bytes": 63729
+        },
+        {
+          "path": "mestre/corrida/corrida_NO.png",
+          "sha": "142f0235a4b46f7deb2a8737f825c034b00489f8",
+          "bytes": 766448
+        },
+        {
+          "path": "original_V02.png",
+          "sha": "aee78da4f18176d7d86a3337497803f78db0b46e",
+          "bytes": 1367675
+        },
+        {
+          "path": "original_V03.png",
+          "sha": "4fe528d096d55c0440f126df4efc0c73ed54e9f5",
+          "bytes": 1380816
+        }
+      ]
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-004_Corrida_Oeste_V02",
+      "tree_sha": "ff5d6d8f7cf09fc915c67d4cd684ca3ea249a4ee",
+      "files": [
+        {
+          "path": "DIR-004_Corrida_Oeste_V02.gif",
+          "sha": "bfeaeab13e450599102b20e17ef0035cd97d7968",
+          "bytes": 63017
+        },
+        {
+          "path": "LEIA-ME.md",
+          "sha": "e44385cf36877179f0bd2baea1f16568eac59acc",
+          "bytes": 1272
+        },
+        {
+          "path": "QA.json",
+          "sha": "96483e73826c3068962448d4ec05f7af5c483a65",
+          "bytes": 14853
+        },
+        {
+          "path": "QA_hd_128_branco.png",
+          "sha": "5cb6175523c120b60e876c0d66417e336c91dae4",
+          "bytes": 216018
+        },
+        {
+          "path": "QA_hd_128_verde.png",
+          "sha": "f3d05fc77a8707cdad0d8b706573b558c5c87f83",
+          "bytes": 218398
+        },
+        {
+          "path": "QA_jogo_64_branco.png",
+          "sha": "c1caf710ff44078b2a5c4dd8099aafd59577d2da",
+          "bytes": 61575
+        },
+        {
+          "path": "QA_jogo_64_verde.png",
+          "sha": "400e6c92d8a137852f3dba0c9f5d12303dd4ddfe",
+          "bytes": 62117
+        },
+        {
+          "path": "QA_mestre_branco.png",
+          "sha": "25f2285b10822213c557994b8546c5a377cc3f77",
+          "bytes": 739494
+        },
+        {
+          "path": "QA_mestre_verde.png",
+          "sha": "452a80c584c8c6c012b3f45dd5217647710ec459",
+          "bytes": 745290
+        },
+        {
+          "path": "SHA256SUMS.txt",
+          "sha": "d34bfd3f51f44e52c2b4906d7bbdd9da7f9de6f5",
+          "bytes": 1253
+        },
+        {
+          "path": "catalogo_O.patch.json",
+          "sha": "4a93e1283e197535b35910871c88bf9565e71c19",
+          "bytes": 195
+        },
+        {
+          "path": "hd_128/corrida/corrida_O.png",
+          "sha": "5ad5876c6a9bfa48a164d74aca48df8c223c5b79",
+          "bytes": 243209
+        },
+        {
+          "path": "jogo_64/corrida/corrida_O.png",
+          "sha": "71749a135f94cf888571ce39a947a6f21f18c753",
+          "bytes": 68668
+        },
+        {
+          "path": "mestre/corrida/corrida_O.png",
+          "sha": "cdb436b757b0b405d3335ee977223ea830b30ba7",
+          "bytes": 841196
+        },
+        {
+          "path": "original_V02.png",
+          "sha": "36dcfd88342a8e3e5c5751d3179ddb761a5252f1",
+          "bytes": 1735133
+        }
+      ]
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-004_Corrida_Sudoeste_V02",
+      "tree_sha": "eb265129c156f9b7d68b2dfebfa2ee80ad2430b2",
+      "files": [
+        {
+          "path": "DIR-004_Corrida_Sudoeste_V02.gif",
+          "sha": "e857eaf1ae2985fb3624f4672ee9db0c239e47b0",
+          "bytes": 62076
+        },
+        {
+          "path": "LEIA-ME.md",
+          "sha": "beef3bbc7240733abb4fca1f953b7de217538934",
+          "bytes": 1035
+        },
+        {
+          "path": "QA.json",
+          "sha": "7892be2309cf698a2179f110b8943f1817def28b",
+          "bytes": 14880
+        },
+        {
+          "path": "QA_hd_128_branco.png",
+          "sha": "70ca747a51ccafa43e3939d214a674518256b2ed",
+          "bytes": 195119
+        },
+        {
+          "path": "QA_hd_128_verde.png",
+          "sha": "702ff370c7ba07211e7d0aa82cf0b75c775e1268",
+          "bytes": 197654
+        },
+        {
+          "path": "QA_jogo_64_branco.png",
+          "sha": "b454e2969efd875ce6779fa3e06b3382516fec39",
+          "bytes": 55975
+        },
+        {
+          "path": "QA_jogo_64_verde.png",
+          "sha": "5fd7f470f78b941e8e5844036ec331575a2c82bb",
+          "bytes": 56794
+        },
+        {
+          "path": "QA_mestre_branco.png",
+          "sha": "bfe9eb5c82fa0bb4917e7868123fc8a098ad951c",
+          "bytes": 658946
+        },
+        {
+          "path": "QA_mestre_verde.png",
+          "sha": "c9afcab9a89d7c7d400d80e57bf941cf61ddce38",
+          "bytes": 664605
+        },
+        {
+          "path": "SHA256SUMS.txt",
+          "sha": "e636fd5234b09e980f237d7672031789625939f8",
+          "bytes": 1260
+        },
+        {
+          "path": "catalogo_SO.patch.json",
+          "sha": "533b6716e1c8ee3b9bd5843d09adee0bf9d98042",
+          "bytes": 170
+        },
+        {
+          "path": "hd_128/corrida/corrida_SO.png",
+          "sha": "4849ec4e3c9272ebbaacc8aaa721ec20ec1f58db",
+          "bytes": 220003
+        },
+        {
+          "path": "jogo_64/corrida/corrida_SO.png",
+          "sha": "75745fc4a3c957e3e997d3c798739e80b667909b",
+          "bytes": 62581
+        },
+        {
+          "path": "mestre/corrida/corrida_SO.png",
+          "sha": "5c2dad67984a5f145f2e574e64c3646aecc64301",
+          "bytes": 751965
+        },
+        {
+          "path": "original_V02.png",
+          "sha": "ec972ae0e69ddf5d5546393ccef3971e9f15d20c",
+          "bytes": 1601109
+        }
+      ]
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sul_V02",
+      "tree_sha": "e5bb544b7004da023bb7698e21e31a9796f52bbc",
+      "files": [
+        {
+          "path": "DIR-006_Ataque_Leve_Sul_V02.gif",
+          "sha": "894d0f0c6e6c56550f850d17e1ec1e2fb9f07913",
+          "bytes": 93471
+        },
+        {
+          "path": "LEIA-ME.md",
+          "sha": "1636730e41c14f09a36631a15b883a3aaf225aba",
+          "bytes": 1209
+        },
+        {
+          "path": "QA-INTEGRIDADE-001.json",
+          "sha": "6a72c2a4ec6cc1f1e5d8b95efd894640e282a386",
+          "bytes": 3293
+        },
+        {
+          "path": "QA.json",
+          "sha": "fd6b0d02cf9968650b4ed5662fc620a0cc9f3b83",
+          "bytes": 14116
+        },
+        {
+          "path": "QA_hd_128_branco.png",
+          "sha": "13d7153300b80f6c24f0c1b139b4bff63687b631",
+          "bytes": 281753
+        },
+        {
+          "path": "QA_hd_128_verde.png",
+          "sha": "18110119b0aba13ed611853a4004267ba30708eb",
+          "bytes": 284689
+        },
+        {
+          "path": "QA_jogo_64_branco.png",
+          "sha": "56f7e45d6176d21cb890204ced20161c1ce7094c",
+          "bytes": 79673
+        },
+        {
+          "path": "QA_jogo_64_verde.png",
+          "sha": "624ea19091d491070864eba9fc29fdfc3f96e643",
+          "bytes": 80814
+        },
+        {
+          "path": "QA_mestre_branco.png",
+          "sha": "72ad36344f1a929883007fc7ff5e8a860c2c741a",
+          "bytes": 950590
+        },
+        {
+          "path": "QA_mestre_verde.png",
+          "sha": "10295152b0aeb6a6320db4f8de26b3fa3b8d1a94",
+          "bytes": 957664
+        },
+        {
+          "path": "catalogo_S.patch.json",
+          "sha": "b359653af353826dd914c4ff9fbec069da42d7fe",
+          "bytes": 180
+        },
+        {
+          "path": "hd_128/ataque_leve/ataque_leve_S.png",
+          "sha": "469a5c0063c625b3acaad40934a0d7b178b49bab",
+          "bytes": 318322
+        },
+        {
+          "path": "jogo_64/ataque_leve/ataque_leve_S.png",
+          "sha": "c87174c1090afe0685d92a12a24bcc3b629449cf",
+          "bytes": 89252
+        },
+        {
+          "path": "mestre/ataque_leve/ataque_leve_S.png",
+          "sha": "e06522db7e6ddb237148c5959a1b7d3a80ec2cd7",
+          "bytes": 1087549
+        },
+        {
+          "path": "original_V02.png",
+          "sha": "3250a84052e74c5fd30c8f889cac722f092c2b46",
+          "bytes": 1656027
+        }
+      ]
+    }
+  ]
+}
