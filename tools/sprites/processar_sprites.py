@@ -37,7 +37,7 @@ FAMILIES = {
                'SE': 'DIR-002/Sudeste_68.gif', 'SO': 'DIR-002/Sudoeste_candidato_61.gif'},
     'caminhada': {'NE': 'DIR-003/Nordeste_51.gif', 'N': 'DIR-003/Norte_47.gif', 'O': 'DIR-003/Oeste_48.gif',
                   'SE': 'DIR-003/Sudeste_25.gif', 'SO': 'DIR-003/Sudoeste_60.gif', 'S': var('38')},
-                  # L, NO, O, SE, SO, NE e N: INTEGRADAS (O, SE, SO, NE e N: as entradas abaixo ficam só para o quadro comum). Histórico do L: DIR-003/Leste_52.gif (QA-LAB-002, estilo divergente do idle).
+                  # todas as 8 direções vêm de INTEGRADAS; as entradas abaixo (O, SE, SO, NE, N e a variante S) ficam só para o quadro comum. Histórico do L: DIR-003/Leste_52.gif (QA-LAB-002, estilo divergente do idle).
                   # Histórico do NO: var('40') era pose quase parada; depois espelho provisório do NE
     'corrida': {'L': 'DIR-004/Leste_03.gif', 'NE': 'DIR-004/Nordeste_32.gif', 'NO': 'DIR-004/Noroeste_46.gif', 'O': 'DIR-004/Oeste_19.gif',
                 'SO': 'DIR-004/Sudoeste_21.gif', 'S': 'DIR-004/Sul_44.gif'},   # SE: INTEGRADAS (antes espelho:SO)
@@ -107,6 +107,11 @@ INTEGRADAS = {
         'N': {'origem': 'DIR-003/DIR-003_Caminhada_Norte_V01.gif',
               'pasta': 'art-source/characters/fox/candidatas/DIR-003_Caminhada_Norte_V01',
               'quadros': 8, 'duracoes_ms': [110] * 8, 'validacao_jogavel': 'pendente'},
+        # DIR-003 Caminhada Sul V01 — aprovada visualmente em 05/12/2026 (commit 2918561; Adendo 004, revoga "preservar Sul");
+        # substitui a variante 38 na saída (a variante segue como entrada só para o quadro comum).
+        'S': {'origem': 'DIR-003/DIR-003_Caminhada_Sul_V01.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-003_Caminhada_Sul_V01',
+              'quadros': 8, 'duracoes_ms': [110] * 8, 'validacao_jogavel': 'pendente'},
     },
     'esquiva': {
         # DIR-005 Esquiva Sudeste V03 — aprovada visualmente em 05/12/2026 (commit 1766a0a); 16 quadros genuínos, 600 ms.
@@ -149,9 +154,10 @@ INTEGRADAS = {
                'quadros': 16, 'duracoes_ms': [40, 40, 30, 40] * 4, 'validacao_jogavel': 'pendente'},
     },
     'corrida': {
-        # DIR-004 Corrida Norte V01 — aprovada visualmente em 05/12/2026; integrada na auditoria (antes: faltando)
-        'N': {'origem': 'DIR-004/DIR-004_Corrida_Norte_V01.gif',
-              'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Norte_V01',
+        # DIR-004 Corrida Norte V02 — aprovada visualmente em 05/12/2026 (commit 7d6685b; revisão extraordinária, Adendo 005).
+        # Substitui a V01 (integrada na auditoria, área ≈ 21% menor; preservada em candidatas/ e substituidas/).
+        'N': {'origem': 'DIR-004/DIR-004_Corrida_Norte_V02.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Norte_V02',
               'quadros': 12, 'duracoes_ms': [60] * 12, 'validacao_jogavel': 'pendente'},
         # DIR-004 Corrida Sudeste V01 — aprovada visualmente em 05/12/2026; substitui o espelho provisório do SO.
         # Escala 3,94% abaixo do alvo para caber no quadro/pivô existentes sem recorte (LEIA-ME da pasta).

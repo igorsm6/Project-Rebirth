@@ -169,6 +169,20 @@ public partial class Smoke : Node
             await Hold(lab, new LocomotionInput(0, -1, false, false, false, false), 0.5, "caminhada_giro_N_2_norte", 0.4);
             await Hold(lab, new LocomotionInput(0.7f, -0.7f, false, false, false, false), 0.5, "caminhada_giro_N_3_nordeste", 0.4);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+            // Corrida Norte V02 (substitui a V01) e Caminhada Sul V01: parado S -> caminhada S -> corrida S; giro SO -> S -> SE
+            await Hold(lab, new LocomotionInput(0, -1, true, false, false, false), 0.5, "corrida_N_V02", 0.4);
+            Check(lab.Loco.State == LocomotionState.Run && lab.Loco.Clip.Clip.Source.Contains("Corrida_Norte_V02"), "corrida Norte usa a V02");
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.2f));
+            await Hold(lab, new LocomotionInput(0, 1, false, false, false, false), 0.1);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.5, "transicao_S_1_parado", 0.4);
+            await Hold(lab, new LocomotionInput(0, 1, false, false, false, false), 0.7, "transicao_S_2_caminhada", 0.5);
+            Check(lab.Loco.State == LocomotionState.Walk && lab.Loco.Clip.Clip.Source.Contains("Caminhada_Sul_V01"), "caminhada Sul usa a V01");
+            await Hold(lab, new LocomotionInput(0, 1, true, false, false, false), 0.6, "transicao_S_3_corrida", 0.4);
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.2f));
+            await Hold(lab, new LocomotionInput(-0.7f, 0.7f, false, false, false, false), 0.5, "caminhada_giro_S_1_sudoeste", 0.4);
+            await Hold(lab, new LocomotionInput(0, 1, false, false, false, false), 0.5, "caminhada_giro_S_2_sul", 0.4);
+            await Hold(lab, new LocomotionInput(0.7f, 0.7f, false, false, false, false), 0.5, "caminhada_giro_S_3_sudeste", 0.4);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
             // caminhada Oeste (DIR-003 V01): parado O -> caminhada O -> corrida O
             await Hold(lab, new LocomotionInput(-1, 0, false, false, false, false), 0.1);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.5, "transicao_O_1_parado", 0.4);
@@ -232,6 +246,15 @@ public partial class Smoke : Node
                 await Wait(0.25);
                 await Shot($"inspecionar_esquiva_SE_quadro{q:00}");
             }
+            // Corrida Norte V02: quadros 11, 12 e 1 (emenda do loop)
+            lab.SelectInspect("corrida", Direction8.N);
+            foreach (var q in new[] { 11, 12, 1 })
+            {
+                lab.ShowFrame(q);
+                await Wait(0.2);
+                await Shot($"inspecionar_corrida_N_V02_quadro{q:00}");
+            }
+            lab.Resume();
             // DIR-005 Esquiva Oeste V01: quadros 1, 8, 9, 10 e 16 (fluidez 8–9, centralização)
             lab.SelectInspect("esquiva", Direction8.O);
             foreach (var q in new[] { 1, 8, 9, 10, 16 })

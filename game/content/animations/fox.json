@@ -225,8 +225,8 @@
    ],
    "direcoes": {
     "S": {
-     "estado": "variante",
-     "origem": "Revisao_e_variantes/38_a_clean_transparent_background_sprite_sheet_char.gif",
+     "estado": "aprovado",
+     "origem": "DIR-003/DIR-003_Caminhada_Sul_V01.gif",
      "quadros": 8,
      "duracoes_ms": [
       110,
@@ -241,7 +241,9 @@
      "arquivo_mestre": "mestre/caminhada/caminhada_S.png",
      "arquivo_jogo": "jogo_64/caminhada/caminhada_S.png",
      "arquivo_hd": "hd_128/caminhada/caminhada_S.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "SE": {
      "estado": "aprovado",
@@ -514,7 +516,7 @@
     },
     "N": {
      "estado": "aprovado",
-     "origem": "DIR-004/DIR-004_Corrida_Norte_V01.gif",
+     "origem": "DIR-004/DIR-004_Corrida_Norte_V02.gif",
      "quadros": 12,
      "duracoes_ms": [
       60,

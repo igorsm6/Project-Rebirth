@@ -1,5 +1,14 @@
 # Registro de mudanças
 
+## 0.0.22 — Corrida Norte V02 e Caminhada Sul V01: locomoção completa (05/12/2026)
+- Arte: integradas via `INTEGRADAS`, catálogo idêntico aos patches, demais sprites intactos (conferido pixel a pixel, reprocessando a partir do backup no Git):
+  - **Corrida Norte V02** (aprovada pelo Igor, commit 7d6685b; revisão extraordinária do Adendo 005), 12 × 60 ms (720 ms). Substitui a V01 da auditoria, preservada em `substituidas/corrida_N_V01/` (e a pasta candidata segue no lugar).
+  - **Caminhada Sul V01** (aprovada pelo Igor, commit 2918561; Adendo 004, revoga "preservar Sul"), 8 × 110 ms (880 ms). Substitui a variante 38 do backup, preservada em `substituidas/caminhada_S_variante38/`.
+- **Parado, caminhada, corrida e esquiva: 32/32 aprovadas, nenhuma variante, espelho ou fallback.** As 21 entregas da revisão de locomoção estão integradas.
+- Conferência técnica: alfa duro, 1 componente por quadro, sem bordas nem anomalia de pixels escuros; bases 66 em todos os quadros nas duas. Corrida N V02: centro 33,8–35,1; **emenda 12 → 1:** o quadro 12 tem o topo 5 px mais baixo (altura 60 contra 65) e é a maior troca do ciclo junto com 11 → 12 (≈ 25% dos pixels) — conferir se o loop "afunda" no jogo. Caminhada S V01: centro 28,6–29,0; quadros 1 e 5 quase iguais (passagem neutra, já apontado pelo ChatGPT).
+- Evidências: `docs/qualidade/evidencias/QA-LAB-002_corrida_norte_V02_quadros_hd.png` e `QA-LAB-002_sul_quadros_hd.png`. A corrida S (backup) tem cabeça maior e traço mais grosso que a caminhada S V01 — conferir caminhada → corrida no Sul.
+- Teste da Godot: corrida N V02; parado S → caminhada S → corrida S; giro SO → S → SE; prints dos quadros 11, 12 e 1 da corrida N. Testes: 61 (locomoção inteira aprovada).
+
 ## 0.0.21 — DIR-003 Caminhada Norte V01 (05/12/2026)
 - Arte: integrada a **caminhada Norte V01** (aprovada visualmente pelo Igor, commit b05a803; Adendos 004/005), 8 quadros de 110 ms (880 ms), via `INTEGRADAS`. Substitui DIR-003/Norte_47.gif, preservada em `art-source/characters/fox/substituidas/caminhada_N_Norte47/`. Só caminhada.N mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo idêntico ao `catalogo_patch.json`. **Corrida Norte V01 intocada** (V02 planejada).
 - Conferência técnica (64 px): alfa duro, 1 componente por quadro, sem bordas, sem anomalia de pixels escuros; base 66 em todos os quadros; centro 28,2–29,0 (< 1 px). Pernas alternam (quadros 2–4 e 6–7), cauda balança. Alertas de tamanho: nenhum.
