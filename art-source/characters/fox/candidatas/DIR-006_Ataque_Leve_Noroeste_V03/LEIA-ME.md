@@ -1,0 +1,6 @@
+# DIR-006 — Noroeste V03
+
+
+## DIR-006 Ataque Leve Noroeste V03 — 06/12/2026
+Igor aprovou visualmente V03. Revisão corretiva da V02: continuidade da espada na direita anatômica, especialmente Q5–6; orientação NO preservada, pés apoiados. Atenção Q10–11 e Q16→idle: oclusão da empunhadura pela cabeça e retorno da lâmina exigem teste jogável. Contagem histórica 29/37 inalterada. Fonte RGBA 1338×1175 preservada; escala 0,96, alfa binário limiar 128, maior componente 8-conexo em cada escala; 16 hashes distintos por escala, margens livres. 16×80ms=1280ms; mestre 328×288 pivô (164,269), HD 164×144 (82,134), jogo 82×72 (41,67). Área média jogo 1670,75, altura Q1 60; comparação histórica preliminar 1802,1875/62 sem alerta; recalcular contra ativos atuais. QA.json registra métricas. Inspeção HD branco e verde sem resíduos evidentes após tratamento. QA-INTEGRIDADE-001: hashes dos blobs conferidos antes de publicar; manifesto na candidata. Claude: conferir máscaras GIF, fundos e comparativos, integrar exclusivamente ataque_leve.NO via INTEGRADAS após validação, preservar V02 e demais ativos, manter timing/mecânica. Revisões NE/N/NO produzidas e aprovadas visualmente; integração e teste jogável permanecem pendentes. Confirmar integração O/SO e retestar família antes de avançar DIR-007.
+Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Noroeste_V03/
