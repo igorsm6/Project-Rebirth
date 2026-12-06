@@ -413,3 +413,8 @@ Pasta: art-source/characters/fox/candidatas/DIR-004_Corrida_Nordeste_V03/
 
 ## Adendo 006 — integração técnica e build de teste — 06/12/2026 (Claude)
 PR #3 incorporado (merge 2f90138). Manifesto conferido (92/92). Corridas L V02, NE V03, NO V03, O V02 e SO V02 integradas (960 ms, timing mantido; backups em `substituidas/`); corrida sem alertas de tamanho. Piloto ataque leve Sul V02 integrado como **alternativa** (V01 segue oficial); avanço real 0/4/8 px nos Q10–12 só no V02, selecionável no Lab (teclas 4–7). Esquiva com presets de teste 600/800/923 ms (teclas 1–3), padrão 600 ms. Parede de teste para colisão (o Lab não tem física). Testes 93; smoke local verde. **Nada foi promovido**: velocidade da esquiva, distância do avanço e expansão do piloto dependem da validação jogável do Igor. DIR-007 bloqueada. Detalhes e tabela de casos: QA-LAB-002; CHANGELOG 0.0.28.
+
+## Validação jogável do Igor — locomoção completa — 06/12/2026 (build 89f8469)
+- **Parado, caminhada, corrida e esquiva: aprovados no jogo nas 8 direções** (S, SE, L, NE, N, NO, O, SO). Nas palavras do Igor: "mais que aprovados, perfeitos". Vale também para as corridas do Adendo 006 (L V02, NE V03, NO V03, O V02, SO V02).
+- Ressalva: a esquiva "ainda está rapidinha". É detalhe, sem bloqueio. A duração final ainda não foi escolhida; o padrão continua 600 ms e as opções 800/923 ms estão no Lab (teclas 1–3).
+- Próximos: ataques leves (piloto Sul V02 com avanço 0/4/8 px aguardando avaliação) e ataques pesados (DIR-007, liberada só depois da validação do ataque leve).

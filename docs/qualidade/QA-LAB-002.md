@@ -228,3 +228,8 @@ Ambiente: domínio em xUnit (93 testes); Godot 4.4.1 .NET com smoke em xvfb (sof
 - parede: o ataque para em 4,99 px e a esquiva não atravessa.
 
 Imagens: 698/698 abrem. Artefato Windows: https://github.com/igorsm6/Project-Rebirth/actions/runs/47669515552 (ProjectRebirth-AnimationLab-Windows). Próximo passo: validação jogável do Igor.
+
+## Validação jogável — build 89f8469 — 06/12/2026 (Igor)
+- Caso 19 da tabela do Adendo 006: **aprovado** para parado, caminhada, corrida e esquiva nas 8 direções.
+- Esquiva: ainda rápida (detalhe); duração final em aberto.
+- Piloto do ataque leve Sul (V01 × V02 com 0/4/8 px): ainda não avaliado.
