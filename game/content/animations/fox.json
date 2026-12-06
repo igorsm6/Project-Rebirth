@@ -1043,7 +1043,7 @@
     },
     "NO": {
      "estado": "aprovado",
-     "origem": "DIR-006/Noroeste_V02_01.gif",
+     "origem": "DIR-006/DIR-006_Ataque_Leve_Noroeste_V02.gif",
      "quadros": 16,
      "duracoes_ms": [
       80,
@@ -1066,7 +1066,9 @@
      "arquivo_mestre": "mestre/ataque_leve/ataque_leve_NO.png",
      "arquivo_jogo": "jogo_64/ataque_leve/ataque_leve_NO.png",
      "arquivo_hd": "hd_128/ataque_leve/ataque_leve_NO.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "O": {
      "estado": "aprovado",

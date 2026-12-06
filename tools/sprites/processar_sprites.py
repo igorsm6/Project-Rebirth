@@ -82,6 +82,11 @@ INTEGRADAS = {
         'N': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Norte_V01.gif',
               'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Norte_V01',
               'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
+        # DIR-006 Ataque Leve Noroeste V02 — aprovado em 06/12/2026 (commits e5a13aa e 74ed7dc); 16 × 80 ms.
+        # Só a V02; original_V01.png fica como histórico. Substitui Noroeste_V02_01 (backup) na saída.
+        'NO': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Noroeste_V02.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Noroeste_V02',
+               'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'},
     },
     'parado': {
         # DIR-R01 — aprovado visualmente em 05/12/2026; validação jogável no Animation Lab pendente

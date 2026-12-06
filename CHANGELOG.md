@@ -1,5 +1,13 @@
 # Registro de mudanças
 
+## 0.0.26 — DIR-006 Ataque Leve Noroeste V02 (06/12/2026)
+- Arte: integrado o **ataque leve Noroeste V02** (aprovado pelo Igor; commits e5a13aa e 74ed7dc), 16 × 80 ms = 1280 ms (timing mantido), via `INTEGRADAS`. Só a V02 (o `original_V01.png` fica como histórico). Substitui DIR-006/Noroeste_V02_01.gif do backup, preservado em `substituidas/ataque_leve_NO_anterior/`. Só ataque_leve.NO mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo = patch + `integrada: true`.
+- Integridade (checagem independente): 522/522 imagens do repositório abrem; mestre reduzida concorda 99,51% em silhueta com a HD.
+- Conferência técnica (64 px): alfa duro, 1 componente por quadro, sem bordas, sem anomalia de pixels escuros; base 66 em todos; centro 38,9–42,4 (recua ≈ 3 px nos quadros 11–14, no avanço do golpe). Sem alertas de tamanho. Traço igual ao idle NO e aos ataques N e NE novos.
+- **Continuidade da espada** (`docs/qualidade/evidencias/QA-LAB-002_ataque_leve_noroeste_quadros_1_4_5_6_16.png`): quadro 1 **sem espada** (combina com o idle); quadros 4–5 espada na mão do lado da câmera, apontando para a esquerda; **quadro 6 a espada aparece do outro lado, atrás da mochila, apontando para cima e à direita** — lê-se como troca de mão/salto entre 5 e 6; quadro 16 de volta na mão do lado da câmera, apontando para baixo. Conferir no jogo.
+- O ataque Oeste ainda é do backup (estilo antigo): a transição O/NO é a que mais contrasta. Evidência geral: `QA-LAB-002_ataque_leve_noroeste_hd.png`.
+- Teste da Godot: golpe e recuperação em S, SE, L, NE, N e NO; prints dos quadros 1, 4, 5, 6 e 16. Testes: 68.
+
 ## 0.0.25 — DIR-006 Ataque Leve Norte V01 (06/12/2026)
 - Arte: integrado o **ataque leve Norte V01** (aprovado pelo Igor; commits 902b05b e 6555a97), 16 × 80 ms = 1280 ms (timing mantido), via `INTEGRADAS`. Substitui DIR-006/Norte_05.gif, preservado em `substituidas/ataque_leve_N_anterior/`. A `tentativa_reprovada.png` arquivada na pasta não foi usada. Só ataque_leve.N mudou (conferido pixel a pixel, reprocessando a partir do backup no Git); catálogo = patch + `integrada: true`.
 - Integridade (checagem independente): 504/504 imagens do repositório abrem; folha mestre reduzida concorda 99,55% em silhueta com a HD.
