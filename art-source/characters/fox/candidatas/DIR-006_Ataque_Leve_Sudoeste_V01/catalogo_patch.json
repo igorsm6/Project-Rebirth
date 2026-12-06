@@ -1,0 +1,29 @@
+{
+  "estado": "aprovado",
+  "origem": "DIR-006/DIR-006_Ataque_Leve_Sudoeste_V01.gif",
+  "quadros": 16,
+  "duracoes_ms": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "arquivo_mestre": "mestre/ataque_leve/ataque_leve_SO.png",
+  "arquivo_jogo": "jogo_64/ataque_leve/ataque_leve_SO.png",
+  "arquivo_hd": "hd_128/ataque_leve/ataque_leve_SO.png",
+  "pixels_soltos_removidos": 0,
+  "integrada": false,
+  "validacao_jogavel": "pendente"
+}
