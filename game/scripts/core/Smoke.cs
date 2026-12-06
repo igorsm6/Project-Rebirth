@@ -41,10 +41,12 @@ public partial class Smoke : Node
 
     private readonly System.Collections.Generic.HashSet<LocomotionState> _seen = new();
 
+    private readonly System.Collections.Generic.HashSet<string> _seenSources = new();
+
     private async Task Hold(AnimationLab lab, LocomotionInput input, double seconds, string? shotName = null, double shotAt = -1)
     {
         double t = 0; bool shot = false;
-        _seen.Clear();
+        _seen.Clear(); _seenSources.Clear();
         lab.SimulatedInput = input;
         await Wait(0.02);
         // depois do 1º quadro, botões "apertados" viram "segurados" (não repetem a ação)
@@ -53,6 +55,7 @@ public partial class Smoke : Node
         {
             await Wait(0.05); t += 0.05;
             _seen.Add(lab.Loco.State);
+            _seenSources.Add(lab.Loco.Clip.Clip.Source);
             if (shotName != null && !shot && t >= shotAt) { shot = true; await Shot(shotName); }
         }
         lab.SimulatedInput = new LocomotionInput(0, 0, false, false, false, false);
@@ -173,10 +176,9 @@ public partial class Smoke : Node
             lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.4f));
             await Hold(lab, new LocomotionInput(0, 1, false, false, false, false), 0.1);
             await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
-            await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 0.05);
-            Check(lab.Loco.State == LocomotionState.LightAttack && lab.Loco.Clip.Clip.Source.Contains("Ataque_Leve_Sul_V01"), "ataque leve Sul usa a V01");
-            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.85, "ataque_leve_S_golpe", 0.8);
-            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.6, "ataque_leve_S_recuperacao", 0.55);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 1.1, "ataque_leve_S_golpe", 0.8);
+            Check(_seen.Contains(LocomotionState.LightAttack) && _seenSources.Contains("DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif"), "ataque leve Sul usa a V01");
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3, "ataque_leve_S_recuperacao", 0.25);
             Check(lab.Loco.State == LocomotionState.Idle && lab.Loco.Facing == Direction8.S, "ataque leve Sul recupera para o Idle Sul");
             // Corrida Norte V02 (substitui a V01) e Caminhada Sul V01: parado S -> caminhada S -> corrida S; giro SO -> S -> SE
             await Hold(lab, new LocomotionInput(0, -1, true, false, false, false), 0.5, "corrida_N_V02", 0.4);
