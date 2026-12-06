@@ -1,0 +1,904 @@
+{
+  "escala": 1.07,
+  "ancora_original_x": 160,
+  "base_pes_original_inclusiva": [
+    286,
+    286,
+    286,
+    286,
+    285,
+    285,
+    285,
+    285,
+    286,
+    286,
+    285,
+    285,
+    286,
+    286,
+    286,
+    286
+  ],
+  "original": [
+    {
+      "area": 24786,
+      "pretos": 1321,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        41,
+        56,
+        245,
+        286
+      ],
+      "hash": "42106e70abb0c6aeecf447f5b794da5256221d6365c073f66bf020824b06da1c"
+    },
+    {
+      "area": 24753,
+      "pretos": 1393,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        43,
+        56,
+        246,
+        286
+      ],
+      "hash": "82740b33f4a4c842ad72f0a0499666643b70fa5718afc9a4d144c0c292daf168"
+    },
+    {
+      "area": 24788,
+      "pretos": 1371,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        46,
+        56,
+        249,
+        286
+      ],
+      "hash": "2c2de22fe8e8ddec4441422c10d96be983932c010eb4be36c405b1f718787201"
+    },
+    {
+      "area": 24894,
+      "pretos": 1339,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        48,
+        56,
+        249,
+        286
+      ],
+      "hash": "088e34c73d173b99e914331362e90d154830bc7e9050d97a8ffc13fc0d4b987e"
+    },
+    {
+      "area": 24654,
+      "pretos": 1430,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        50,
+        56,
+        249,
+        285
+      ],
+      "hash": "9778f9b6f7bce72fd320781cb55a8419177dbc6316a5c22a5b70b98feac8748d"
+    },
+    {
+      "area": 24793,
+      "pretos": 1532,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        56,
+        56,
+        253,
+        285
+      ],
+      "hash": "cdb907af44f314a5e2fed520b850e3ce433e3bb7f60939581757069fc9b96fcc"
+    },
+    {
+      "area": 25223,
+      "pretos": 1505,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        63,
+        56,
+        255,
+        285
+      ],
+      "hash": "6d182b37ddc1c9e136d669f15a23b6f51b4b2ef81e91a0282ed2d42694b62d9e"
+    },
+    {
+      "area": 25325,
+      "pretos": 1563,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        72,
+        57,
+        258,
+        285
+      ],
+      "hash": "c38479d41f76a34ce9a79048ea59164c11dd75183752225f71c6a2e1bf307379"
+    },
+    {
+      "area": 25637,
+      "pretos": 1462,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        72,
+        57,
+        255,
+        286
+      ],
+      "hash": "9bbd392546ff7461100900760005811f01ad703ae15efe00fc724cf78f4940cd"
+    },
+    {
+      "area": 25334,
+      "pretos": 1399,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        49,
+        59,
+        261,
+        286
+      ],
+      "hash": "3b57de70e5b3f6e14e86450b7ab441d7c3c10c3a24ada1c3dcfa7187a5320309"
+    },
+    {
+      "area": 25320,
+      "pretos": 1507,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        23,
+        58,
+        271,
+        285
+      ],
+      "hash": "6a80196d7d1f025e8abae5cbbfc1c0dde992986fb0184e38ff9c210d8736c14d"
+    },
+    {
+      "area": 25306,
+      "pretos": 1533,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        20,
+        60,
+        279,
+        285
+      ],
+      "hash": "a39fea4aa091925af9f34715a2084e0d2716fddf023534c516ecc10abde977c3"
+    },
+    {
+      "area": 25654,
+      "pretos": 1567,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        28,
+        60,
+        272,
+        286
+      ],
+      "hash": "e862b30098abff5c1aa897a87865f7e6d3be9203950d4698b990349bd87a0282"
+    },
+    {
+      "area": 25897,
+      "pretos": 1623,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        30,
+        58,
+        267,
+        286
+      ],
+      "hash": "66f498630227d4f07b3dae14a61eaa34ada1d89c36ec072d2e3462c265e42b78"
+    },
+    {
+      "area": 25431,
+      "pretos": 1579,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        36,
+        58,
+        256,
+        286
+      ],
+      "hash": "ee64ffab75e9b42f41b561ec2cea82667b02a48f014ca420fd23532ed1d2d211"
+    },
+    {
+      "area": 24795,
+      "pretos": 1553,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        42,
+        58,
+        247,
+        286
+      ],
+      "hash": "057f77abd7a30277fa60d3f96125649da23778ec02aed92d14b54a0d6fd2cf13"
+    }
+  ],
+  "mestre": [
+    {
+      "area": 28416,
+      "pretos": 1514,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        37,
+        23,
+        255,
+        269
+      ],
+      "hash": "d6a9ed0b2c1196bff76c3e0044da8ebfa0bfc6a4a636d64e710edf57252afeb3"
+    },
+    {
+      "area": 28326,
+      "pretos": 1598,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        39,
+        23,
+        256,
+        269
+      ],
+      "hash": "59166dfd48aa6ada18a2b5de0dfcb346bfbda2f0fd10b4abf720ad90729a266c"
+    },
+    {
+      "area": 28369,
+      "pretos": 1569,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        42,
+        23,
+        260,
+        269
+      ],
+      "hash": "7ac3cbb84c8b4ec9c75ec5f7932fae5b2a8677f68794e7b78e654da2c76d15aa"
+    },
+    {
+      "area": 28532,
+      "pretos": 1549,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        44,
+        23,
+        260,
+        269
+      ],
+      "hash": "08320dc6ea9f1e576d0e30a4e32650e7c205389e3e25f51bf00fb342f8603d12"
+    },
+    {
+      "area": 28238,
+      "pretos": 1618,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        47,
+        24,
+        260,
+        269
+      ],
+      "hash": "194c1c003407a53b3a7033780a3fb3ffa47b54821ec0489ed2cdac44749da7ed"
+    },
+    {
+      "area": 28399,
+      "pretos": 1778,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        53,
+        24,
+        264,
+        269
+      ],
+      "hash": "f7f30e84a0e6ac61d3361433159d590fd3f0129b80268244ca4d34b2f6ef82ec"
+    },
+    {
+      "area": 28886,
+      "pretos": 1716,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        60,
+        24,
+        266,
+        269
+      ],
+      "hash": "c59ecdca72722b80e9103b58df6f873f53715a27b9f4036e57b1f2335179b7af"
+    },
+    {
+      "area": 28989,
+      "pretos": 1794,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        70,
+        25,
+        269,
+        269
+      ],
+      "hash": "e4b6973add39e30f568c1ac9bee48d4dfb83a7d5731603d1922b4daba058e2a4"
+    },
+    {
+      "area": 29364,
+      "pretos": 1664,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        70,
+        24,
+        266,
+        269
+      ],
+      "hash": "9b65ede771282ce6209328fabc4706d245369e00da3d52ca514f8165e156b82d"
+    },
+    {
+      "area": 28979,
+      "pretos": 1583,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        45,
+        26,
+        272,
+        269
+      ],
+      "hash": "54b6a76697e6a434a58046dc756ef8dfccd5e3db04b84b6f82a48ee2062b5c7c"
+    },
+    {
+      "area": 28976,
+      "pretos": 1718,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        18,
+        26,
+        283,
+        269
+      ],
+      "hash": "d75ad147b8567bece5c64cb5755f01fc7d8e4328a0cc6208e147fa48723af818"
+    },
+    {
+      "area": 28990,
+      "pretos": 1796,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        14,
+        28,
+        292,
+        269
+      ],
+      "hash": "3c6a72ca776fc3c6446ffead674bae0d557c49e2104d79cf124ee0d38198c43e"
+    },
+    {
+      "area": 29360,
+      "pretos": 1791,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        23,
+        27,
+        284,
+        269
+      ],
+      "hash": "41869e6090ab7004d284599ff571627f110898a563d49178c21058ceb58da3cb"
+    },
+    {
+      "area": 29641,
+      "pretos": 1884,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        25,
+        25,
+        279,
+        269
+      ],
+      "hash": "e06ea554f78c2ec74ac6eaa38eeac7a66e94e4bbd0e11a50321e8054a0de0acc"
+    },
+    {
+      "area": 29104,
+      "pretos": 1814,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        32,
+        25,
+        267,
+        269
+      ],
+      "hash": "1397d2f7ca71cf0f592dacf162ca83e697a5de69cb17c8d1105e695318ea02c9"
+    },
+    {
+      "area": 28428,
+      "pretos": 1787,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        38,
+        25,
+        257,
+        269
+      ],
+      "hash": "03a2f34859bfd2b892667db34c7d872319cb18412c9f753ebfcd6f03166c387a"
+    }
+  ],
+  "hd_128": [
+    {
+      "area": 7107,
+      "pretos": 343,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        18,
+        11,
+        127,
+        134
+      ],
+      "hash": "57d7462e5743eb5482fd2e2681869399ec2c34fd12dcdb34c82e0bab7a463a70"
+    },
+    {
+      "area": 7092,
+      "pretos": 411,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        19,
+        11,
+        127,
+        134
+      ],
+      "hash": "2b2501ff966a161005de5a5797d8e4fc3be2e912a4b5d60a85396176f94cba79"
+    },
+    {
+      "area": 7093,
+      "pretos": 361,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        21,
+        11,
+        129,
+        134
+      ],
+      "hash": "6394f2c57180d4451af6b3ba5dbb1968b4e127ad1e23cdb03fbf45c4b3348aa0"
+    },
+    {
+      "area": 7136,
+      "pretos": 364,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        22,
+        11,
+        129,
+        134
+      ],
+      "hash": "2568364e7bc82e04044cb8197d58c7afe8e802a531c5b9cdaa28d75304493be5"
+    },
+    {
+      "area": 7063,
+      "pretos": 407,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        23,
+        12,
+        129,
+        134
+      ],
+      "hash": "66f48175853a73e2c31305b593856f24a7d70706094eca3e8fcea1081d522fbe"
+    },
+    {
+      "area": 7092,
+      "pretos": 453,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        26,
+        12,
+        131,
+        134
+      ],
+      "hash": "76dbff8fe47848100928d555c97a42b6132ccd9c99f084faa3a6c1aff20816cd"
+    },
+    {
+      "area": 7227,
+      "pretos": 453,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        30,
+        12,
+        132,
+        134
+      ],
+      "hash": "0d61004a8db0737285f034458f9dc23d621396d60bdd2947bc4916cfb05c947c"
+    },
+    {
+      "area": 7250,
+      "pretos": 482,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        35,
+        12,
+        134,
+        134
+      ],
+      "hash": "2113867696e18340dd6265bd352ffb83fe64b143f824ecb72903db5bce9abc66"
+    },
+    {
+      "area": 7339,
+      "pretos": 399,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        35,
+        12,
+        132,
+        134
+      ],
+      "hash": "d378f31719e688119b6e8eac9536a55419ac770e75b0f161c0e737dafff234ae"
+    },
+    {
+      "area": 7259,
+      "pretos": 393,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        22,
+        13,
+        135,
+        134
+      ],
+      "hash": "36b902307d4bc35a45204ae2e97d7e25373145aa212dfd33848904c03f13fdb2"
+    },
+    {
+      "area": 7248,
+      "pretos": 426,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        9,
+        13,
+        141,
+        134
+      ],
+      "hash": "5ee11184e495f89685ce1c721d04a593c8e132135595d80ce15ad3f40a31a398"
+    },
+    {
+      "area": 7237,
+      "pretos": 475,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        7,
+        14,
+        145,
+        134
+      ],
+      "hash": "0784f53c5c6dd8a490c4418049c1ade0e81d916136da3caf4e6789a45c2ff83f"
+    },
+    {
+      "area": 7343,
+      "pretos": 450,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        11,
+        13,
+        141,
+        134
+      ],
+      "hash": "3f1241475456a21cc460a0652bb0cc5ee12a27497d07c7919feb2123d5b46748"
+    },
+    {
+      "area": 7429,
+      "pretos": 492,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        12,
+        12,
+        139,
+        134
+      ],
+      "hash": "68a01fc1713ce0613f4e21a4a6864ca2cebbaf2266c9074de1645c4a4d6af450"
+    },
+    {
+      "area": 7283,
+      "pretos": 458,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        16,
+        12,
+        133,
+        134
+      ],
+      "hash": "9cb3a563ec3b211c813ab291241135e923bb93596a03e0e01aeac8ba9bdeaaff"
+    },
+    {
+      "area": 7117,
+      "pretos": 445,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        19,
+        12,
+        128,
+        134
+      ],
+      "hash": "17302245c43687c7c22eb6e9e1fad9dce59b8707ec8c71034604be0290608a12"
+    }
+  ],
+  "jogo_64": [
+    {
+      "area": 1785,
+      "pretos": 116,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        9,
+        6,
+        63,
+        66
+      ],
+      "hash": "9f5042c06aa521679095d9d2335c446eeeb84fca81c05c1594f6977747cf5d55"
+    },
+    {
+      "area": 1770,
+      "pretos": 95,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        10,
+        6,
+        63,
+        66
+      ],
+      "hash": "39c569991fd1e20276ace270e6c83d57ee69cdd672d08e7d7791de1065c7e57c"
+    },
+    {
+      "area": 1766,
+      "pretos": 91,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        10,
+        6,
+        64,
+        66
+      ],
+      "hash": "f916ab19bb32d3d057caa87a9221849711403b34acb80eb8cac4f5a8d5df0aee"
+    },
+    {
+      "area": 1778,
+      "pretos": 90,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        11,
+        6,
+        64,
+        66
+      ],
+      "hash": "a9eddbae20e75963990d0d64c33b32d2e5c3ff271e42568c4cc984e7bd67e611"
+    },
+    {
+      "area": 1764,
+      "pretos": 95,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        12,
+        6,
+        64,
+        66
+      ],
+      "hash": "6c1cf4f4fee0e6afebe5de946a9d2297f233c33eebc87c69bba9e098df469480"
+    },
+    {
+      "area": 1777,
+      "pretos": 108,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        13,
+        6,
+        65,
+        66
+      ],
+      "hash": "b626f88e4cb6dd4ec7c3b60cfc009aa28d9fc110c8e9362da975fa8dde34ebf1"
+    },
+    {
+      "area": 1803,
+      "pretos": 88,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        15,
+        6,
+        66,
+        66
+      ],
+      "hash": "08bc84a23feb1ac80d32ebd012e229547a91da552324338516e13342507ad22c"
+    },
+    {
+      "area": 1809,
+      "pretos": 109,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        17,
+        6,
+        66,
+        66
+      ],
+      "hash": "fd09ac2bb096081f83fe47f0371024a57fa3269594224ec831e4bb906da4cadd"
+    },
+    {
+      "area": 1829,
+      "pretos": 94,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        17,
+        6,
+        66,
+        66
+      ],
+      "hash": "f916648921d468a82f61d7f99684eddcecd3aa4ba9865c1789189bdc8bb47679"
+    },
+    {
+      "area": 1809,
+      "pretos": 108,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        12,
+        6,
+        67,
+        66
+      ],
+      "hash": "c9a43985e9e4f63e64659e29882cfa4b314d7610af3df02a6e7bbc0922a024fe"
+    },
+    {
+      "area": 1812,
+      "pretos": 110,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        4,
+        6,
+        70,
+        66
+      ],
+      "hash": "1c7a0ea45c8e0926688a0b01ea11221d2640fa45cdd69d2f57ce3590736ae979"
+    },
+    {
+      "area": 1812,
+      "pretos": 117,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        3,
+        7,
+        72,
+        66
+      ],
+      "hash": "620ded7298d04206e7fc49d2b590937c3a628adf46c2f7f8e75274593313280a"
+    },
+    {
+      "area": 1838,
+      "pretos": 115,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        6,
+        7,
+        70,
+        66
+      ],
+      "hash": "d548cbc711a99b1fe33aafc912d27e6233b237220bdff0e4c340c80a2d785981"
+    },
+    {
+      "area": 1847,
+      "pretos": 123,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        6,
+        6,
+        69,
+        66
+      ],
+      "hash": "b43dd10339d05bf6e56b6e23eb10f896f6678b1940c0816bcfc75fcbe4526937"
+    },
+    {
+      "area": 1814,
+      "pretos": 118,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        8,
+        6,
+        66,
+        66
+      ],
+      "hash": "c052614d0269d644e04e5a1fe38c7d5bb3e2258e3667c867560ec097f7dc07a2"
+    },
+    {
+      "area": 1778,
+      "pretos": 114,
+      "componentes": 1,
+      "soltos": 0,
+      "caixa": [
+        9,
+        6,
+        63,
+        66
+      ],
+      "hash": "c67771448dc9acf5c73dd16641bce22b100a33523bd8ade91e67117a9e6a1693"
+    }
+  ],
+  "referencias": {
+    "ataque_leve_NO": {
+      "area": 1788,
+      "altura": 60
+    },
+    "ataque_leve_S": {
+      "area": 1794.1875,
+      "altura": 60
+    },
+    "ataque_leve_SO": {
+      "area": 1802.1875,
+      "altura": 62
+    },
+    "ataque_leve_N": {
+      "area": 1679.875,
+      "altura": 61
+    },
+    "ataque_leve_NE": {
+      "area": 1826.25,
+      "altura": 64
+    },
+    "ataque_leve_SE": {
+      "area": 1747.9375,
+      "altura": 61
+    },
+    "ataque_leve_O": {
+      "area": 1807.75,
+      "altura": 62
+    },
+    "ataque_leve_L": {
+      "area": 1833.375,
+      "altura": 64
+    }
+  },
+  "adendo005": {
+    "area": 1799.4375,
+    "mediana": 1794.1875,
+    "delta_area_pct": 0.2926115581565414,
+    "altura": 61,
+    "mediana_altura": 61,
+    "delta_altura_pct": 0.0
+  }
+}

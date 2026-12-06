@@ -1,0 +1,10 @@
+# DIR-006 — Ataque Leve Oeste V01
+
+Aprovada visualmente por Igor em 06/12/2026; integração pendente. Referências Model Sheet V02 (inferior terceira pose), Idle O, ataques aprovados, PR-CONT-001, QA-LAB-002, Adendo 005, QA-INTEGRIDADE-001.
+
+Perfil Oeste, espada medieval inicial, braço próximo esquerdo livre e espada no braço oposto; gesto único de preparação, golpe e recuperação. Gerada independentemente, sem espelhamento. Ponto visual a conferir: inclinação Q11–13, coerência do braço e da lâmina e transição para idle.
+
+
+## Ataque Leve Oeste V01 — aprovação e entrega (06/12/2026)
+Igor autorizou produção e aprovou visualmente V01. 28/37 aprovadas visualmente, 7/8 ataques leves novos; 9 restantes. Escala uniforme 1,07; 16×80ms = 1280ms; mestre 328×288 pivô (164,269), HD 164×144 (82,134), jogo 82×72 (41,67). Âncora original x160, bases por quadro na ficha QA. Original RGBA 65,59% alfa zero; folhas alfa binário, 16 hashes distintos, um componente por quadro (8 vizinhos), zero pixels soltos, margens livres; GIF máscaras e timing conferidos. Quase pretos RGB máx <10, alfa≥128: original 1321–1623, mestre 1514–1884, HD 343–492, jogo 88–123. Área média jogo 1799,4375 vs mediana 1794,1875 (+0,29%), altura Q1 61 vs 61 (0%): sem alertas Adendo 005; oito referências ativas conferidas por hash no head 6ee75ec3dbc4b84d86b48dabd479f673571e40f1. QA-INTEGRIDADE-001: bytes e hashes Git/SHA256 no manifesto; blobs comparados ao local antes do commit e revalidação pós-push obrigatória. Noroeste já integrado, Claude apontou possível troca de mão Q5–6 no NO, manter observação aberta no Lab. Claude integra somente ataque_leve.O via INTEGRADAS, preserva anterior e demais ativos, inclusive SO espelho provisório; testar inclinação Q11–13, continuidade da espada na mão direita, recuperação Q16→idle, transições SO/O/NO. Manter timing/mecânica. Validação jogável e integração O pendentes. Próxima DIR-006 Sudoeste após autorização individual.
+Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Oeste_V01/
