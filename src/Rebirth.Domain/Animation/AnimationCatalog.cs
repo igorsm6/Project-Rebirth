@@ -13,6 +13,7 @@ public enum ClipState
     Variant,           // variante recuperada do backup
     MirroredTemporary, // espelho provisório da direção oposta
     Missing,           // não existe
+    Pilot,             // alternativa experimental (piloto); nunca é a animação oficial da direção
 }
 
 /// <summary>Uma animação numa direção: tira horizontal de quadros do mesmo tamanho.</summary>
@@ -26,6 +27,10 @@ public sealed class AnimationClip
     public required string GameFile { get; init; }
     public required string HdFile { get; init; }
     public string Source { get; init; } = "";
+    /// <summary>Versão da alternativa (ex.: "V02"); vazio na animação oficial da direção.</summary>
+    public string Variant { get; init; } = "";
+    /// <summary>Alternativas experimentais desta direção, por versão (ex.: piloto "V02"). A oficial continua sendo esta.</summary>
+    public IReadOnlyDictionary<string, AnimationClip> Alternatives { get; init; } = new Dictionary<string, AnimationClip>();
 
     public int TotalMs => FrameDurationsMs.Sum();
 
@@ -82,12 +87,20 @@ public sealed class AnimationCatalog
     public int TotalSlots => Families.Count * 8;
     public int TotalAvailable => Families.Values.Sum(f => f.Available);
 
-    public ResolvedClip Resolve(string family, Direction8 direction)
+    /// <summary>
+    /// Clipe da família na direção. Com <paramref name="alternative"/> (ex.: "V02"), usa a alternativa
+    /// piloto dessa direção quando ela existe; nas outras direções continua a oficial.
+    /// </summary>
+    public ResolvedClip Resolve(string family, Direction8 direction, string? alternative = null)
     {
         if (!Families.TryGetValue(family, out var fam))
             throw new KeyNotFoundException($"Família de animação desconhecida: {family}");
         if (fam.Clips.TryGetValue(direction, out var exact) && exact.State != ClipState.Missing)
+        {
+            if (!string.IsNullOrEmpty(alternative) && exact.Alternatives.TryGetValue(alternative, out var alt))
+                return new ResolvedClip(alt, direction, false);
             return new ResolvedClip(exact, direction, false);
+        }
         // direção vizinha mais próxima (empate: prefere a do sentido horário, de forma estável)
         var best = fam.Clips.Values
             .Where(c => c.State != ClipState.Missing)
@@ -124,6 +137,7 @@ public sealed class AnimationCatalog
         [JsonPropertyName("duracoes_ms")] public List<int>? Durations { get; set; }
         [JsonPropertyName("arquivo_jogo")] public string? GameFile { get; set; }
         [JsonPropertyName("arquivo_hd")] public string? HdFile { get; set; }
+        [JsonPropertyName("alternativas")] public Dictionary<string, JClip>? Alternatives { get; set; }
     }
 
     private static ClipState ParseState(string s) => s switch
@@ -131,8 +145,29 @@ public sealed class AnimationCatalog
         "aprovado" => ClipState.Approved,
         "variante" => ClipState.Variant,
         "espelhado_provisorio" => ClipState.MirroredTemporary,
+        "piloto" => ClipState.Pilot,
         _ => ClipState.Missing,
     };
+
+    private static Dictionary<string, AnimationClip> ReadAlternatives(string id, Direction8 d, JClip? jc, ClipState official)
+    {
+        var alts = new Dictionary<string, AnimationClip>();
+        if (jc?.Alternatives == null) return alts;
+        if (official == ClipState.Missing) throw new FormatException($"{id}/{d}: alternativa sem animação oficial");
+        foreach (var (version, ja) in jc.Alternatives)
+        {
+            if (ParseState(ja.State) != ClipState.Pilot) throw new FormatException($"{id}/{d}/{version}: alternativa precisa ter estado 'piloto'");
+            if (ja.Frames <= 0 || ja.Durations == null || ja.Durations.Count != ja.Frames) throw new FormatException($"{id}/{d}/{version}: quadros/durações inválidos");
+            if (string.IsNullOrWhiteSpace(ja.GameFile)) throw new FormatException($"{id}/{d}/{version}: arquivo de jogo ausente");
+            alts[version] = new AnimationClip
+            {
+                Family = id, Direction = d, State = ClipState.Pilot, Variant = version,
+                FrameCount = ja.Frames, FrameDurationsMs = ja.Durations.Select(x => Math.Max(16, x)).ToArray(),
+                GameFile = ja.GameFile!, HdFile = ja.HdFile ?? ja.GameFile!, Source = ja.Source ?? "",
+            };
+        }
+        return alts;
+    }
 
     /// <summary>Lê o JSON e valida: tamanhos positivos, número de quadros igual ao de durações, arquivos informados.</summary>
     public static AnimationCatalog FromJson(string json)
@@ -166,6 +201,7 @@ public sealed class AnimationCatalog
                     GameFile = jc?.GameFile ?? "",
                     HdFile = jc?.HdFile ?? jc?.GameFile ?? "",
                     Source = jc?.Source ?? "",
+                    Alternatives = ReadAlternatives(id, d, jc, state),
                 };
             }
             families[id] = new AnimationFamily

@@ -202,6 +202,37 @@ INTEGRADAS = {
         'SE': {'origem': 'DIR-004/DIR-004_Corrida_Sudeste_V01.gif',
                'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Sudeste_V01',
                'quadros': 12, 'duracoes_ms': [60] * 12, 'validacao_jogavel': 'pendente'},
+        # Adendo 006 (06/12/2026, PR #3, snapshot 3686285): cinco corridas revisadas para o traço do idle/caminhada,
+        # aprovadas visualmente pelo Igor. 12 × 80 ms = 960 ms, o mesmo timing das corridas do backup que substituem
+        # (preservadas em substituidas/corrida_*_backup). Validação jogável pendente.
+        'L': {'origem': 'DIR-004/DIR-004_Corrida_Leste_V02.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Leste_V02',
+              'quadros': 12, 'duracoes_ms': [80] * 12, 'validacao_jogavel': 'pendente'},
+        # NE V03: área −18,87% vs. corridas antigas (alerta do Adendo 005); com as novas integradas a diferença cai (ver QA-LAB-002).
+        'NE': {'origem': 'DIR-004/DIR-004_Corrida_Nordeste_V03.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Nordeste_V03',
+               'quadros': 12, 'duracoes_ms': [80] * 12, 'validacao_jogavel': 'pendente'},
+        'NO': {'origem': 'DIR-004/DIR-004_Corrida_Noroeste_V03.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Noroeste_V03',
+               'quadros': 12, 'duracoes_ms': [80] * 12, 'validacao_jogavel': 'pendente'},
+        'O': {'origem': 'DIR-004/DIR-004_Corrida_Oeste_V02.gif',
+              'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Oeste_V02',
+              'quadros': 12, 'duracoes_ms': [80] * 12, 'validacao_jogavel': 'pendente'},
+        'SO': {'origem': 'DIR-004/DIR-004_Corrida_Sudoeste_V02.gif',
+               'pasta': 'art-source/characters/fox/candidatas/DIR-004_Corrida_Sudoeste_V02',
+               'quadros': 12, 'duracoes_ms': [80] * 12, 'validacao_jogavel': 'pendente'},
+    },
+}
+
+# Alternativas experimentais (pilotos): NÃO substituem a direção oficial. Saem com o sufixo da versão
+# (ex.: ataque_leve_S_V02.png) e entram no catálogo em 'alternativas' da direção, para o Lab comparar A/B.
+PILOTOS = {
+    'ataque_leve': {
+        # DIR-006 Ataque Leve Sul V02 — piloto do Adendo 006, aprovado visualmente em 06/12/2026 (PR #3, commit fe8d6fd).
+        # Corpo, capa e passo genuínos; 16 × 80 ms. A Sul V01 continua oficial (controle). Validação jogável pendente.
+        'S': {'V02': {'origem': 'DIR-006/DIR-006_Ataque_Leve_Sul_V02.gif',
+                      'pasta': 'art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sul_V02',
+                      'quadros': 16, 'duracoes_ms': [80] * 16, 'validacao_jogavel': 'pendente'}},
     },
 }
 
@@ -266,12 +297,14 @@ def scale_frames(frames, s):
     return out
 
 
-def copiar_integrada(fam, d, integ, fam_meta):
-    """Copia as folhas já padronizadas de uma direção integrada e confere o quadro da família."""
-    base = f'{fam}_{d}'
+def copiar_integrada(fam, d, integ, fam_meta, sufixo=''):
+    """Copia as folhas já padronizadas de uma direção integrada e confere o quadro da família.
+    Com sufixo (ex.: '_V02'), grava como alternativa sem tocar na folha oficial da direção."""
+    fonte = f'{fam}_{d}'
+    base = f'{fam}_{d}{sufixo}'
     n = integ['quadros']
     for sub, key in [('mestre', 'quadro_mestre'), ('jogo_64', 'quadro_jogo'), ('hd_128', 'quadro_hd')]:
-        src = os.path.join(REPO, integ['pasta'], sub, fam, base + '.png')
+        src = os.path.join(REPO, integ['pasta'], sub, fam, fonte + '.png')
         im = Image.open(src).convert('RGBA')
         w, h = fam_meta[key]
         if im.size != (w * n, h):
@@ -400,6 +433,14 @@ def process():
             fam_meta['direcoes'][d] = {'estado': e['state'], 'origem': e['src'], 'quadros': n, 'duracoes_ms': e['durs'],
                                        'arquivo_mestre': f'mestre/{fam}/{base}.png', 'arquivo_jogo': f'jogo_64/{fam}/{base}.png', 'arquivo_hd': f'hd_128/{fam}/{base}.png',
                                        'pixels_soltos_removidos': e['removed']}
+        for d, alts in PILOTOS.get(fam, {}).items():
+            if fam_meta['direcoes'].get(d, {}).get('estado', 'faltando') == 'faltando':
+                raise SystemExit(f'piloto {fam}/{d}: a direção oficial precisa existir')
+            for versao, integ in alts.items():
+                alt = copiar_integrada(fam, d, integ, fam_meta, sufixo=f'_{versao}')
+                alt['estado'] = 'piloto'
+                fam_meta['direcoes'][d].setdefault('alternativas', {})[versao] = alt
+                report.append(f'{fam:14s} {d:3s} {integ["origem"]:48s} PILOTO {versao} (alternativa; a oficial continua)')
         meta['familias'][fam] = fam_meta
     json.dump(meta, open(f'{OUT}/sprites.json', 'w'), ensure_ascii=False, indent=1)
     open(f'{OUT}/relatorio_processamento.txt', 'w').write('\n'.join(report) + '\n')

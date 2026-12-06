@@ -287,4 +287,51 @@ public class CatalogTests
         Assert.Throws<FormatException>(() => AnimationCatalog.FromJson("""{"familias":{"x":{"quadro_jogo":[0,10],"pe_jogo":[1,1],"direcoes":{}}}}"""));
         Assert.Throws<FormatException>(() => AnimationCatalog.FromJson("""{"familias":{"x":{"quadro_jogo":[10,10],"pe_jogo":[1,1],"direcoes":{"S":{"estado":"aprovado","quadros":3,"duracoes_ms":[10],"arquivo_jogo":"a.png"}}}}}"""));
     }
+
+    [Fact]
+    public void PilotoSulV02EhAlternativaSemSubstituirAOficial()
+    {
+        var c = Real();
+        var s = c.Families["ataque_leve"].Clips[Direction8.S];
+        Assert.Equal(ClipState.Approved, s.State);
+        Assert.Equal("DIR-006/DIR-006_Ataque_Leve_Sul_V01.gif", s.Source);
+        var v2 = Assert.Single(s.Alternatives).Value;
+        Assert.Equal(ClipState.Pilot, v2.State);
+        Assert.Equal("V02", v2.Variant);
+        Assert.Equal("DIR-006/DIR-006_Ataque_Leve_Sul_V02.gif", v2.Source);
+        Assert.Equal(16, v2.FrameCount);
+        Assert.Equal(1280, v2.TotalMs);
+        Assert.Equal("jogo_64/ataque_leve/ataque_leve_S_V02.png", v2.GameFile);
+        Assert.Same(s, c.Resolve("ataque_leve", Direction8.S).Clip);
+        Assert.Same(v2, c.Resolve("ataque_leve", Direction8.S, "V02").Clip);
+        Assert.Same(c.Families["ataque_leve"].Clips[Direction8.SE], c.Resolve("ataque_leve", Direction8.SE, "V02").Clip);
+        foreach (var f in c.Families.Values)
+            foreach (var clip in f.Clips.Values)
+                if (!(f.Id == "ataque_leve" && clip.Direction == Direction8.S)) Assert.Empty(clip.Alternatives);
+    }
+
+    [Fact]
+    public void AlternativaPrecisaSerPiloto()
+    {
+        var json = """
+        {"familias":{"x":{"quadro_jogo":[10,10],"pe_jogo":[5,9],"direcoes":{"S":{"estado":"aprovado","quadros":1,"duracoes_ms":[80],"arquivo_jogo":"a.png",
+          "alternativas":{"V02":{"estado":"aprovado","quadros":1,"duracoes_ms":[80],"arquivo_jogo":"b.png"}}}}}}}
+        """;
+        Assert.Throws<FormatException>(() => AnimationCatalog.FromJson(json));
+    }
+
+    [Theory]
+    [InlineData(Direction8.L, "DIR-004/DIR-004_Corrida_Leste_V02.gif")]
+    [InlineData(Direction8.NE, "DIR-004/DIR-004_Corrida_Nordeste_V03.gif")]
+    [InlineData(Direction8.NO, "DIR-004/DIR-004_Corrida_Noroeste_V03.gif")]
+    [InlineData(Direction8.O, "DIR-004/DIR-004_Corrida_Oeste_V02.gif")]
+    [InlineData(Direction8.SO, "DIR-004/DIR-004_Corrida_Sudoeste_V02.gif")]
+    public void CorridasDoAdendo006IntegradasCom960ms(Direction8 d, string source)
+    {
+        var clip = Real().Families["corrida"].Clips[d];
+        Assert.Equal(ClipState.Approved, clip.State);
+        Assert.Equal(source, clip.Source);
+        Assert.Equal(12, clip.FrameCount);
+        Assert.Equal(960, clip.TotalMs);
+    }
 }

@@ -53,6 +53,17 @@ public partial class AnimationLab : Node2D
     private bool _wasDodging; private double _dodgeT; private Vector2 _dodgeFrom; private int _dodgeFrames;
     public double LastDodgeMs { get; private set; }
     public float LastDodgePx { get; private set; }
+    // medição do ataque leve (Adendo 006): duração e avanço real
+    private bool _wasAttacking; private double _atkT; private Vector2 _atkFrom; private Label _atkStats = null!;
+    public double LastAttackMs { get; private set; }
+    public float LastAttackPx { get; private set; }
+    public string LastAttackSource { get; private set; } = "";
+    // Adendo 006: presets da esquiva (1,00× / 0,75× / 0,65× da velocidade atual) e piloto do ataque leve Sul
+    public static readonly int[] DodgePresetsMs = { 600, 800, 923 };
+    private Label _pilotLabel = null!;
+    private TestWall _wall = null!;
+    private CheckBox _chkWall = null!;
+    public static readonly Vector2 StartPos = new(Ground.Width / 2f, Ground.Height / 2f - 20);
 
     /// <summary>Entrada simulada (usada pelo teste automático). Quando presente, substitui o teclado.</summary>
     public LocomotionInput? SimulatedInput;
@@ -66,7 +77,9 @@ public partial class AnimationLab : Node2D
         AddChild(_ground);
         _foxRoot = new Node2D { YSortEnabled = true };
         AddChild(_foxRoot);
-        _fox = new ClipView { Position = new Vector2(Ground.Width / 2f, Ground.Height / 2f - 20) };
+        _wall = new TestWall { Position = StartPos + new Vector2(0, 5), Visible = false };   // a 5 px dos pés: o avanço de 8 px para nela
+        _foxRoot.AddChild(_wall);
+        _fox = new ClipView { Position = StartPos };
         _fox.AddChild(new FoxShadow());
         _foxRoot.AddChild(_fox);
 
@@ -130,17 +143,30 @@ public partial class AnimationLab : Node2D
         _playBox.AddChild(SliderRow("Corrida", 40, 260, Loco.Tuning.RunSpeed, v => Loco.Tuning.RunSpeed = (float)v, out _run, out _runV));
         _playBox.AddChild(SliderRow("Esquiva", 0, 160, Loco.Tuning.DodgeDistance, v => Loco.Tuning.DodgeDistance = (float)v, out _dodge, out _dodgeV, "px"));
         _playBox.AddChild(SliderRow("Duração", 300, 1600, Loco.Tuning.DodgeDurationMs, v => Loco.Tuning.DodgeDurationMs = v, out _dodgeDur, out _, "ms"));
+        _playBox.AddChild(UiTheme.Label("Teste da esquiva (Adendo 006): 1 = 0,60 s atual · 2 = 0,80 s (0,75×) · 3 = 0,923 s (0,65×)", 12, UiTheme.Marfim));
         var presets = new HBoxContainer();
-        presets.AddChild(UiTheme.Label("Teste A/B:", 13)); 
-        foreach (var (key, ms) in new[] { (1, 500), (2, 600), (3, 700) })
+        for (int k = 0; k < DodgePresetsMs.Length; k++)
         {
-            int v = ms;
-            var b = UiTheme.Btn($"{key}: {ms / 1000.0:0.00} s", () => _dodgeDur.Value = v);
-            presets.AddChild(b);
+            int v = DodgePresetsMs[k];
+            presets.AddChild(UiTheme.Btn($"{k + 1}: {v / 1000.0:0.00#} s", () => SetDodgePreset(v)));
         }
         _playBox.AddChild(presets);
         _dodgeStats = UiTheme.Label("Última esquiva: —", 13, UiTheme.Marfim);
         _playBox.AddChild(_dodgeStats);
+
+        // Adendo 006: piloto do ataque leve Sul (V01 é o controle; V02 com avanço real)
+        _playBox.AddChild(UiTheme.Label("Piloto ataque leve Sul (Adendo 006)", 13, UiTheme.VerdeRenascimento));
+        var pilots = new GridContainer { Columns = 2 };
+        string[] names = { "4: V01 · 6 px (atual)", "5: V02 · 0 px", "6: V02 · 4 px", "7: V02 · 8 px" };
+        for (int k = 0; k < 4; k++) { int kk = k; pilots.AddChild(UiTheme.Btn(names[k], () => SetAttackPilot(kk), 170)); }
+        _playBox.AddChild(pilots);
+        _pilotLabel = UiTheme.Label("", 12, UiTheme.Piloto);
+        _playBox.AddChild(_pilotLabel);
+        _atkStats = UiTheme.Label("Último ataque leve: —", 13, UiTheme.Marfim);
+        _playBox.AddChild(_atkStats);
+        _chkWall = Check("Parede de teste logo abaixo da raposa (colisão)", on => { _wall.Visible = on; if (on) _fox.Position = StartPos; });
+        _playBox.AddChild(_chkWall);
+        SetAttackPilot(0);
 
         // modo inspecionar
         _inspectBox = new VBoxContainer();
@@ -185,7 +211,7 @@ public partial class AnimationLab : Node2D
         box.AddChild(legend);
         box.AddChild(UiTheme.Label($"{Catalog.TotalAvailable} de {Catalog.TotalSlots} disponíveis", 13, UiTheme.Marfim));
 
-        _help = UiTheme.Label("WASD/setas: andar · Shift: correr · Espaço: esquiva · J: ataque leve · K: ataque pesado · 1/2/3: esquiva 0,50/0,60/0,70 s · Tab: trocar modo · P: pausa · , . : quadro a quadro · Controle: analógico, A esquiva, X/Y ataques, RB correr", 12, new Color(UiTheme.Marfim, 0.7f));
+        _help = UiTheme.Label("WASD/setas: andar · Shift: correr · Espaço: esquiva · J: ataque leve · K: ataque pesado · 1/2/3: esquiva 0,60/0,80/0,923 s · 4–7: piloto ataque Sul · Tab: trocar modo · P: pausa · , . : quadro a quadro · Controle: analógico, A esquiva, X/Y ataques, RB correr", 12, new Color(UiTheme.Marfim, 0.7f));
         box.AddChild(_help);
 
         // ---- comparação 64 px × HD (canto inferior esquerdo) ----
@@ -221,6 +247,34 @@ public partial class AnimationLab : Node2D
         var c = new CheckBox { Text = text, FocusMode = Control.FocusModeEnum.None };
         c.Toggled += on => onToggle(on);
         return c;
+    }
+
+    /// <summary>Esquiva de teste: duração em ms (a distância e a curva não mudam).</summary>
+    public void SetDodgePreset(int ms) => _dodgeDur.Value = ms;
+
+    /// <summary>0 = V01 com o avanço atual (6 px); 1/2/3 = piloto V02 com 0/4/8 px reais. Só afeta o ataque leve Sul.</summary>
+    public void SetAttackPilot(int option)
+    {
+        var t = Loco.Tuning;
+        if (option <= 0) { t.LightAttackPilot = null; _pilotLabel.Text = $"Ativo: V01 (controle) · avanço {t.AttackLunge:0} px, igual às outras direções"; return; }
+        t.LightAttackPilot = "V02";
+        t.PilotLunge = option switch { 1 => 0, 2 => 4, _ => 8 };
+        _pilotLabel.Text = $"Ativo: Sul V02 · avanço real {t.PilotLunge:0} px nos quadros {t.PilotLungeFromFrame}–{t.PilotLungeToFrame} · outras direções: V01/oficial com {t.AttackLunge:0} px";
+    }
+
+    public void SetTestWall(bool on) => _chkWall.ButtonPressed = on;
+
+    private void MeasureAttack(double delta)
+    {
+        bool atk = Loco.State == LocomotionState.LightAttack;
+        if (atk && !_wasAttacking) { _atkT = 0; _atkFrom = _fox.Position; LastAttackSource = Loco.Clip.Clip.Source; }
+        if (atk) _atkT += delta;
+        if (!atk && _wasAttacking)
+        {
+            LastAttackMs = _atkT * 1000; LastAttackPx = _fox.Position.DistanceTo(_atkFrom);
+            _atkStats.Text = $"Último ataque leve: {LastAttackMs:0} ms · avançou {LastAttackPx:0.0} px";
+        }
+        _wasAttacking = atk;
     }
 
     private void MeasureDodge(double delta)
@@ -261,7 +315,7 @@ public partial class AnimationLab : Node2D
         _modeInspect.AddThemeColorOverride("font_color", m == LabMode.Inspect ? UiTheme.Ouro : UiTheme.Marfim);
         if (m == LabMode.Inspect)
         {
-            _fox.Position = new Vector2(Ground.Width / 2f, Ground.Height / 2f - 20);
+            _fox.Position = StartPos;
             SelectInspect(_insFamily, Loco.Facing);
         }
         else Loco.ForceState(LocomotionState.Idle, _insDir);
@@ -283,7 +337,7 @@ public partial class AnimationLab : Node2D
     public void ShowFrame(int oneBased)
     {
         if (!_paused) TogglePause();
-        var clip = Catalog.Resolve(_insFamily, _insDir).Clip;
+        var clip = InspectResolve().Clip;
         int f = Math.Clamp(oneBased - 1, 0, clip.FrameCount - 1);
         _insTimeMs = clip.FrameDurationsMs.Take(f).Sum() + 1;
     }
@@ -297,10 +351,13 @@ public partial class AnimationLab : Node2D
     {
         if (Mode != LabMode.Inspect) return;
         if (!_paused) TogglePause();
-        var clip = Catalog.Resolve(_insFamily, _insDir).Clip;
+        var clip = InspectResolve().Clip;
         int f = (clip.FrameAt(_insTimeMs, true) + delta + clip.FrameCount) % clip.FrameCount;
         _insTimeMs = clip.FrameDurationsMs.Take(f).Sum() + 1;
     }
+
+    /// <summary>No Inspecionar o ataque leve segue o piloto escolhido (V01 ou V02).</summary>
+    private ResolvedClip InspectResolve() => Catalog.Resolve(_insFamily, _insDir, _insFamily == "ataque_leve" ? Loco.Tuning.LightAttackPilot : null);
 
     // ================= laço =================
     public override void _Process(double delta)
@@ -318,13 +375,17 @@ public partial class AnimationLab : Node2D
                 Input.GetAxis("move_left", "move_right"), Input.GetAxis("move_up", "move_down"),
                 Input.IsActionPressed("run"), Input.IsActionJustPressed("dodge"),
                 Input.IsActionJustPressed("attack_light"), Input.IsActionJustPressed("attack_heavy"));
-            if (Input.IsActionJustPressed("lab_dodge_preset_1")) _dodgeDur.Value = 500;
-            if (Input.IsActionJustPressed("lab_dodge_preset_2")) _dodgeDur.Value = 600;
-            if (Input.IsActionJustPressed("lab_dodge_preset_3")) _dodgeDur.Value = 700;
+            for (int k = 0; k < DodgePresetsMs.Length; k++)
+                if (Input.IsActionJustPressed($"lab_dodge_preset_{k + 1}")) SetDodgePreset(DodgePresetsMs[k]);
+            for (int k = 0; k < 4; k++)
+                if (Input.IsActionJustPressed($"lab_attack_pilot_{k}")) SetAttackPilot(k);
             var (dx, dy) = Loco.Step(input, delta);
             var p = _fox.Position + new Vector2(dx, dy);
-            _fox.Position = new Vector2(Mathf.Clamp(p.X, 16, Ground.Width - 16), Mathf.Clamp(p.Y, 40, Ground.Height - 6));
+            p = new Vector2(Mathf.Clamp(p.X, 16, Ground.Width - 16), Mathf.Clamp(p.Y, 40, Ground.Height - 6));
+            if (_wall.Visible) p = _wall.Resolve(_fox.Position, p);
+            _fox.Position = p;
             MeasureDodge(delta);
+            MeasureAttack(delta);
             resolved = Loco.Clip;
             frame = Loco.CurrentFrame;
             stateText = $"{StateName(Loco.State)} · {Loco.Facing.DisplayName()}";
@@ -335,7 +396,7 @@ public partial class AnimationLab : Node2D
             if (Input.IsActionJustPressed("lab_prev_frame")) StepFrame(-1);
             if (Input.IsActionJustPressed("lab_next_frame")) StepFrame(1);
             if (!_paused) _insTimeMs += delta * 1000 * _speed;
-            resolved = Catalog.Resolve(_insFamily, _insDir);
+            resolved = InspectResolve();
             frame = resolved.Clip.FrameAt(_insTimeMs, loop: true);
             stateText = $"{FamilyName(_insFamily)} · {_insDir.DisplayName()}";
         }
@@ -359,7 +420,7 @@ public partial class AnimationLab : Node2D
         _cam.Position = _fox.Position;
 
         _stateLabel.Text = stateText;
-        _clipLabel.Text = $"Animação: {resolved.Clip.Family} {resolved.Clip.Direction.Code()} — {UiTheme.StateName(resolved.Clip.State)}\nOrigem: {resolved.Clip.Source}";
+        _clipLabel.Text = $"Animação: {resolved.Clip.Family} {resolved.Clip.Direction.Code()}{(resolved.Clip.Variant != "" ? " " + resolved.Clip.Variant : "")} — {UiTheme.StateName(resolved.Clip.State)}\nOrigem: {resolved.Clip.Source}";
         _clipLabel.AddThemeColorOverride("font_color", UiTheme.StateColor(resolved.Clip.State));
         _frameLabel.Text = $"Quadro {frame + 1}/{resolved.Clip.FrameCount} · {resolved.Clip.FrameDurationsMs[frame]} ms · ciclo {resolved.Clip.TotalMs} ms"
             + (Mode == LabMode.Inspect ? $" · {_speed}×" : Loco.PlaybackRate != 1.0 ? $" · tocando em {Loco.ActionDurationMs:0} ms ({Loco.PlaybackRate:0.0}×)" : "");

@@ -470,7 +470,7 @@
     },
     "L": {
      "estado": "aprovado",
-     "origem": "DIR-004/Leste_03.gif",
+     "origem": "DIR-004/DIR-004_Corrida_Leste_V02.gif",
      "quadros": 12,
      "duracoes_ms": [
       80,
@@ -489,11 +489,13 @@
      "arquivo_mestre": "mestre/corrida/corrida_L.png",
      "arquivo_jogo": "jogo_64/corrida/corrida_L.png",
      "arquivo_hd": "hd_128/corrida/corrida_L.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "NE": {
      "estado": "aprovado",
-     "origem": "DIR-004/Nordeste_32.gif",
+     "origem": "DIR-004/DIR-004_Corrida_Nordeste_V03.gif",
      "quadros": 12,
      "duracoes_ms": [
       80,
@@ -512,7 +514,9 @@
      "arquivo_mestre": "mestre/corrida/corrida_NE.png",
      "arquivo_jogo": "jogo_64/corrida/corrida_NE.png",
      "arquivo_hd": "hd_128/corrida/corrida_NE.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "N": {
      "estado": "aprovado",
@@ -541,7 +545,7 @@
     },
     "NO": {
      "estado": "aprovado",
-     "origem": "DIR-004/Noroeste_46.gif",
+     "origem": "DIR-004/DIR-004_Corrida_Noroeste_V03.gif",
      "quadros": 12,
      "duracoes_ms": [
       80,
@@ -560,11 +564,13 @@
      "arquivo_mestre": "mestre/corrida/corrida_NO.png",
      "arquivo_jogo": "jogo_64/corrida/corrida_NO.png",
      "arquivo_hd": "hd_128/corrida/corrida_NO.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "O": {
      "estado": "aprovado",
-     "origem": "DIR-004/Oeste_19.gif",
+     "origem": "DIR-004/DIR-004_Corrida_Oeste_V02.gif",
      "quadros": 12,
      "duracoes_ms": [
       80,
@@ -583,11 +589,13 @@
      "arquivo_mestre": "mestre/corrida/corrida_O.png",
      "arquivo_jogo": "jogo_64/corrida/corrida_O.png",
      "arquivo_hd": "hd_128/corrida/corrida_O.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     },
     "SO": {
      "estado": "aprovado",
-     "origem": "DIR-004/Sudoeste_21.gif",
+     "origem": "DIR-004/DIR-004_Corrida_Sudoeste_V02.gif",
      "quadros": 12,
      "duracoes_ms": [
       80,
@@ -606,7 +614,9 @@
      "arquivo_mestre": "mestre/corrida/corrida_SO.png",
      "arquivo_jogo": "jogo_64/corrida/corrida_SO.png",
      "arquivo_hd": "hd_128/corrida/corrida_SO.png",
-     "pixels_soltos_removidos": 0
+     "pixels_soltos_removidos": 0,
+     "integrada": true,
+     "validacao_jogavel": "pendente"
     }
    }
   },
@@ -923,7 +933,38 @@
      "arquivo_hd": "hd_128/ataque_leve/ataque_leve_S.png",
      "pixels_soltos_removidos": 0,
      "integrada": true,
-     "validacao_jogavel": "pendente"
+     "validacao_jogavel": "pendente",
+     "alternativas": {
+      "V02": {
+       "estado": "piloto",
+       "origem": "DIR-006/DIR-006_Ataque_Leve_Sul_V02.gif",
+       "quadros": 16,
+       "duracoes_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "arquivo_mestre": "mestre/ataque_leve/ataque_leve_S_V02.png",
+       "arquivo_jogo": "jogo_64/ataque_leve/ataque_leve_S_V02.png",
+       "arquivo_hd": "hd_128/ataque_leve/ataque_leve_S_V02.png",
+       "pixels_soltos_removidos": 0,
+       "integrada": true,
+       "validacao_jogavel": "pendente"
+      }
+     }
     },
     "SE": {
      "estado": "aprovado",

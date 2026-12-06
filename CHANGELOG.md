@@ -1,5 +1,34 @@
 # Registro de mudanças
 
+## 0.0.28 — Adendo 006: corridas L/NE/NO/O/SO revisadas, esquiva 600/800/923 ms e piloto do ataque leve Sul V02 (06/12/2026)
+- **PR #3** (snapshot 3686285 + handoff 1852336) incorporado à main pelo merge 2f90138. Conflito só nos apêndices de STATUS/QA-LAB-002; os dois lados foram mantidos.
+- **Integridade:** o `manifesto.json` do handoff confere em 92/92 arquivos (bytes e SHA Git), e as árvores Git das 6 pastas são idênticas às do manifesto. Os SHA256SUMS das 5 corridas e o QA-INTEGRIDADE-001 do Sul V02 também conferem. Todas as 681 imagens do repositório abrem.
+- **Corridas integradas (via `INTEGRADAS`):** L V02, NE V03, NO V03, O V02 e SO V02.
+  - 12 × 80 ms = 960 ms, o mesmo timing das corridas do backup que substituem.
+  - Os backups antigos estão preservados em `substituidas/corrida_*_backup_*`.
+  - N V02, S (backup) e SE V01 não foram tocadas; N e SE continuam com 12 × 60 ms.
+  - As saídas são idênticas, pixel a pixel, às candidatas.
+  - QA técnico (jogo/HD/mestre): alfa duro, 1 componente, margens livres, 12 quadros distintos, sem anomalia de pixels escuros.
+  - Tamanho: com as 8 corridas no traço novo, o comparativo **não tem mais nenhum alerta** na corrida. O NE de −18,87% era medido contra as corridas antigas.
+- **Piloto ataque leve Sul V02:** entra como *alternativa* no catálogo (`alternativas.V02`, estado `piloto`, arquivo `ataque_leve_S_V02.png`). **A Sul V01 continua oficial** e é o controle.
+  - Pipeline: novo `PILOTOS` em `processar_sprites.py`.
+  - Domínio: `ClipState.Pilot`, `AnimationClip.Alternatives` e `Resolve(família, direção, alternativa)`.
+- **Avanço real experimental (domínio, `LocomotionTuning`):**
+  - Parâmetros: `LightAttackPilot` (null = baseline), `PilotLunge` (0/4/8 px) e janela `PilotLungeFromFrame/ToFrame` = Q10–12.
+  - Curva suave dentro da janela (720 → 960 ms). O avanço sai do deslocamento real do personagem, não de um offset visual, e o personagem fica onde chegou.
+  - O baseline (`AttackLunge` 6 px, curva atual) segue igual para todas as outras direções e para o ataque pesado.
+- **Lab:**
+  - Teclas **1/2/3** = esquiva 0,60 / 0,80 / 0,923 s (1,00× / 0,75× / 0,65×). A distância de 80 px, a curva e o cancelamento em 80% não mudam; o padrão continua 600 ms.
+  - Teclas **4/5/6/7** = ataque leve Sul V01·6 px (atual) / V02·0 / V02·4 / V02·8 px, com medição do último ataque (ms e px).
+  - Opção **"Parede de teste"**: obstáculo 5 px à frente dos pés. O Lab não tem física; a colisão é resolvida eixo a eixo no ponto dos pés.
+  - O rótulo "Teste A/B" que ficava espremido foi para uma linha própria.
+- **Testes:** 93 (+22), cobrindo:
+  - as corridas novas e o piloto como alternativa;
+  - a esquiva 800/923 ms, com e sem cancelamento, nas 8 direções;
+  - o piloto 0/4/8 px: só nos Q10–12, sem recuo nem teleporte, repetição acumulando, buffer, só no Sul, ataque pesado intacto.
+- **Smoke:** corridas novas em jogo, esquiva medida na Godot em 3 durações, piloto 0/4/8 px medido, Sudeste intacto com o piloto ligado, colisão com a parede (ataque e esquiva) e prints dos quadros.
+- **Não mudou:** idle, caminhada, esquiva (arte), corridas N/S/SE, os outros ataques, o ataque pesado e o GD-028 (branch do ChatGPT, intocado). DIR-007 continua bloqueada.
+
 ## 0.0.27 — DIR-006 concluída: ataques leves Nordeste V02, Norte V02, Noroeste V03, Oeste V01 e Sudoeste V01 (06/12/2026)
 - Arte: integrados via `INTEGRADAS`, todos aprovados pelo Igor, 16 × 80 ms = 1280 ms cada (timing mantido):
   - revisões corretivas **Nordeste V02** (commit 2efec40), **Norte V02** (18c6d5a) e **Noroeste V03** (579ec2f, PR #1, incorporado à main por fast-forward);

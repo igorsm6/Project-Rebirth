@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.IO;
 using Rebirth.Domain.Animation;
@@ -125,6 +126,8 @@ public class LocomotionTests
     [InlineData(500)]
     [InlineData(600)]
     [InlineData(700)]
+    [InlineData(800)]   // Adendo 006: 0,75× da velocidade atual
+    [InlineData(923)]   // Adendo 006: 0,65× da velocidade atual
     public void EsquivaNasDuracoesDeTesteMantemDistancia(double ms)
     {
         var l = New();
@@ -219,5 +222,136 @@ public class LocomotionTests
         l.Step(new LocomotionInput(0, 0, false, false, true, false), 0.02); // aperta logo no começo
         for (int i = 0; i < 300 && l.State == LocomotionState.Dodge; i++) l.Step(None, 0.02);
         Assert.Equal(LocomotionState.Idle, l.State);                         // esquiva longa: o comando expirou
+    }
+
+    // ---------- Adendo 006: esquiva 600/800/923 ms ----------
+
+    [Theory]
+    [InlineData(600)]
+    [InlineData(800)]
+    [InlineData(923)]
+    public void EsquivaAdendo006CancelamentoEm80PorCentoEntregaADistancia(double ms)
+    {
+        foreach (var d in Direction8Extensions.All())
+        {
+            var l = New();
+            l.Tuning.DodgeDurationMs = ms;                       // cancelamento padrão em 80%
+            var (vx, vy) = d.ToVector();
+            l.Step(new LocomotionInput(vx, vy, false, true, false, false), 0.0);
+            double t = 0; float dist = 0;
+            while (l.State == LocomotionState.Dodge && t < 5) { var (dx, dy) = l.Step(Move(vx, vy), 1 / 60.0); dist += MathF.Sqrt(dx * dx + dy * dy); t += 1 / 60.0; }
+            Assert.InRange(t * 1000, ms * 0.8 - 17, ms * 0.8 + 17);   // sai andando a partir de 80%
+            Assert.Equal(l.Tuning.DodgeDistance, dist, 1);             // sem perder distância
+            Assert.Equal(LocomotionState.Walk, l.State);
+        }
+    }
+
+    [Theory]
+    [InlineData(600)]
+    [InlineData(800)]
+    [InlineData(923)]
+    public void EsquivaAdendo006AnimacaoAcompanhaADuracao(double ms)
+    {
+        var l = New();
+        l.Tuning.DodgeDurationMs = ms;
+        l.Step(new LocomotionInput(0, 0, false, true, false, false), 0.0);
+        Assert.Equal(l.Clip.Clip.TotalMs / ms, l.PlaybackRate, 6);
+        Assert.Equal(ms, l.ActionDurationMs, 6);
+    }
+
+    // ---------- Adendo 006: piloto ataque leve Sul V02 com avanço real ----------
+
+    private static (float x, float y, double tMs, List<(double t, float y)> curve) Golpe(Locomotion l, Direction8 facing, double dt = 1 / 120.0)
+    {
+        var (fx, fy) = facing.ToVector();
+        l.Step(Move(fx, fy), 0.001); l.Step(None, 0.001);          // vira para a direção e para
+        l.Step(new LocomotionInput(0, 0, false, false, true, false), 0.0);
+        float x = 0, y = 0; double t = 0; var curve = new List<(double, float)>();
+        while (l.State == LocomotionState.LightAttack && t < 3) { var (dx, dy) = l.Step(None, dt); x += dx; y += dy; t += dt; curve.Add((t * 1000, MathF.Sqrt(x * x + y * y))); }
+        return (x, y, t * 1000, curve);
+    }
+
+    [Fact]
+    public void AtaqueLeveSulBaselineContinuaV01Com6px()
+    {
+        var l = New();
+        var (x, y, ms, _) = Golpe(l, Direction8.S);
+        Assert.InRange(ms, 1280 - 20, 1280 + 20);
+        Assert.Equal(0, x, 3);
+        Assert.Equal(l.Tuning.AttackLunge, y, 2);
+        Assert.Equal(6f, l.Tuning.AttackLunge);
+    }
+
+    [Theory]
+    [InlineData(0f)]
+    [InlineData(4f)]
+    [InlineData(8f)]
+    public void PilotoSulV02AvancaDeVerdadeSoNosQuadros10a12(float px)
+    {
+        var l = New();
+        l.Tuning.LightAttackPilot = "V02"; l.Tuning.PilotLunge = px;
+        l.Step(None, 0.001);
+        l.Step(new LocomotionInput(0, 0, false, false, true, false), 0.0);
+        Assert.Equal(ClipState.Pilot, l.Clip.Clip.State);
+        Assert.EndsWith("ataque_leve_S_V02.png", l.Clip.Clip.GameFile);
+        l = New(); l.Tuning.LightAttackPilot = "V02"; l.Tuning.PilotLunge = px;
+        var (x, y, ms, curve) = Golpe(l, Direction8.S);
+        Assert.InRange(ms, 1280 - 20, 1280 + 20);                     // timing do golpe inalterado
+        Assert.Equal(0, x, 3);                          // só para o Sul
+        Assert.Equal(px, y, 2);                         // avanço real total, sem voltar
+        foreach (var (t, d) in curve)
+        {
+            if (t <= 720 - 9) Assert.Equal(0, d, 3);    // antes do Q10 (9 × 80 ms): parado
+            if (t >= 960 + 9) Assert.Equal(px, d, 2);   // depois do Q12: já chegou e fica
+        }
+        for (int i = 1; i < curve.Count; i++) Assert.True(curve[i].y >= curve[i - 1].y - 1e-4, "nunca recua");
+        float maxStep = 0;
+        for (int i = 1; i < curve.Count; i++) maxStep = MathF.Max(maxStep, curve[i].y - curve[i - 1].y);
+        // curva suave em 240 ms: pico = 1,5 × média → 1,5 × px × (1/120 s) / 0,24 s ≈ 0,052 × px por quadro
+        Assert.True(maxStep <= px * 0.053f + 1e-3, $"passo máximo {maxStep} px a 120 FPS: sem teleporte");
+    }
+
+    [Fact]
+    public void PilotoSoMudaOSulOutrasDirecoesEAtaquePesadoFicamNoBaseline()
+    {
+        foreach (var d in Direction8Extensions.All())
+        {
+            if (d == Direction8.S) continue;
+            var l = New(); l.Tuning.LightAttackPilot = "V02"; l.Tuning.PilotLunge = 8;
+            var (x, y, _, _) = Golpe(l, d);
+            Assert.Equal(6f, MathF.Sqrt(x * x + y * y), 2);
+        }
+        var h = New(); h.Tuning.LightAttackPilot = "V02"; h.Tuning.PilotLunge = 8;
+        h.Step(new LocomotionInput(0, 0, false, false, false, true), 0.0);
+        Assert.Equal(LocomotionState.HeavyAttack, h.State);
+        Assert.NotEqual(ClipState.Pilot, h.Clip.Clip.State);
+    }
+
+    [Fact]
+    public void PilotoRepetidoAcumulaENaoVoltaAOrigem()
+    {
+        var l = New(); l.Tuning.LightAttackPilot = "V02"; l.Tuning.PilotLunge = 8;
+        float y = 0;
+        for (int k = 0; k < 3; k++) y += Golpe(l, Direction8.S).y;
+        Assert.Equal(24f, y, 2);
+        Assert.Equal(LocomotionState.Idle, l.State);
+    }
+
+    [Fact]
+    public void PilotoComBufferEmendaOSegundoGolpe()
+    {
+        var l = New(); l.Tuning.LightAttackPilot = "V02"; l.Tuning.PilotLunge = 4;
+        l.Step(new LocomotionInput(0, 0, false, false, true, false), 0.0);
+        float y = 0; double t = 0; bool second = false;
+        while (t < 3)
+        {
+            bool press = t > 1.10 && t < 1.12;              // aperta de novo perto do fim (buffer de 300 ms)
+            var (_, dy) = l.Step(new LocomotionInput(0, 0, false, false, press, false), 1 / 60.0);
+            y += dy; t += 1 / 60.0;
+            if (t > 1.3 && l.State == LocomotionState.LightAttack) second = true;
+            if (second && l.State == LocomotionState.Idle) break;
+        }
+        Assert.True(second);
+        Assert.Equal(8f, y, 2);
     }
 }

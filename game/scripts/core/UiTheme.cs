@@ -18,6 +18,7 @@ public static class UiTheme
     public static readonly Color Variante = new("82BEFF");
     public static readonly Color Espelho = new("FFD26E");
     public static readonly Color Faltando = new("FF786E");
+    public static readonly Color Piloto = new("D7A0FF");
 
     private static Theme? _theme;
     private static FontFile? _regular, _semi;
@@ -88,6 +89,7 @@ public static class UiTheme
         Rebirth.Domain.Animation.ClipState.Approved => Aprovado,
         Rebirth.Domain.Animation.ClipState.Variant => Variante,
         Rebirth.Domain.Animation.ClipState.MirroredTemporary => Espelho,
+        Rebirth.Domain.Animation.ClipState.Pilot => Piloto,
         _ => Faltando,
     };
 
@@ -96,6 +98,7 @@ public static class UiTheme
         Rebirth.Domain.Animation.ClipState.Approved => "aprovado",
         Rebirth.Domain.Animation.ClipState.Variant => "variante do backup",
         Rebirth.Domain.Animation.ClipState.MirroredTemporary => "espelho provisório",
+        Rebirth.Domain.Animation.ClipState.Pilot => "piloto experimental (Adendo 006)",
         _ => "faltando",
     };
 }

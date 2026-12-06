@@ -189,3 +189,34 @@ Pasta: art-source/characters/fox/candidatas/DIR-004_Corrida_Leste_V02/
 ## DIR-004 Corrida Nordeste V03 — aprovação visual (06/12/2026)
 Igor solicitou corrigir a perna direita da V02, que levantava sem avançar; aprovou V03 com extensão mais visível nos Q2–4 e Q8. 32/43 aprovações históricas, 2/5 corridas do Adendo 006. Originais V02/V03 preservados. Fonte V03 1182×1330, 12 quadros distintos, alfa binário limiar 128, maior componente 8-conexo, escala uniforme 0,72, âncora fonte (149,410); mestre 280×296 pivô (140,269), HD 140×148 (70,134), jogo 70×74 (35,67). 12×80ms=960ms preservando timing ativo NE. GIF máscaras iguais HD, zero pixels soltos removidos, margens livres, inspeção branco/verde três escalas sem resíduos evidentes. Quase pretos fonte 1957–2254, mestre 959–1170, HD 244–296, jogo 56–82. Área média 1453,83 vs mediana de seis outras corridas ativas 1791,875 (−18,87%, alerta Adendo 005); altura Q1 64 vs 62,5 (+2,4%). Comparação com caminhada NE 1662 px² (−12,53%). Investigar proporção visual antes de integrar definitivamente; não ampliar automaticamente escala pois margem superior limitada. Claude: conferir comparativo das sete direções ativas, transições idle/caminhada/corrida NE, alternância direita/esquerda Q2–4/Q8, loop Q12→1 e pivô; integrar exclusivamente corrida.NE como candidata reversível após QA, preservar Nordeste_32.gif e demais ativos; manter timing/mecânica. Integração, CI e validação jogável pendentes. Próxima corrida NO após autorização. Piloto Sul/esquiva independentes, DIR-007 bloqueada.
 Pasta: art-source/characters/fox/candidatas/DIR-004_Corrida_Nordeste_V03/
+
+## Adendo 006 — casos de teste da integração técnica — 06/12/2026 (Claude)
+Ambiente: domínio em xUnit (93 testes); Godot 4.4.1 .NET com smoke em xvfb (software, ≈ 49 FPS). Os valores observados são os medidos no smoke local; o CI repete esse mesmo smoke.
+
+| # | Caso | Esperado | Observado | Situação |
+|---|---|---|---|---|
+| 1 | Manifesto do handoff (6 pastas) | 92 arquivos com bytes e SHA Git iguais | 92/92 iguais; árvores Git idênticas | ok |
+| 2 | Corridas L/NE/NO/O/SO no jogo | usam as V02/V03 | as 5 usam a versão nova (smoke) | ok |
+| 3 | Demais ativos | sem mudança | só 10 folhas de corrida mudaram; resto igual pixel a pixel | ok |
+| 4 | Tamanho da corrida (8 direções) | sem alerta >15% área / >8% altura Q1 | nenhum alerta | ok |
+| 5 | Esquiva 600 ms (sem cancelar) | ≈600 ms, 80 px | 609 ms, 80,0 px | ok |
+| 6 | Esquiva 800 ms | ≈800 ms, 80 px | 804 ms, 80,0 px | ok |
+| 7 | Esquiva 923 ms | ≈923 ms, 80 px | 938 ms, 80,0 px (FPS baixo no xvfb) | ok |
+| 8 | Esquiva com cancelamento em 80% (8 direções, 3 durações) | sai andando a 80% sem perder distância | ok nos 24 casos (xUnit) | ok |
+| 9 | Ataque leve Sul baseline | V01, 1280 ms, 6 px | V01, 1288 ms, 6,00 px | ok |
+| 10 | Piloto V02 · 0 px | V02, 1280 ms, 0 px | 1277 ms, 0,00 px | ok |
+| 11 | Piloto V02 · 4 px | 4 px só em Q10–12, fica no lugar | 1278 ms, 4,00 px | ok |
+| 12 | Piloto V02 · 8 px | 8 px só em Q10–12, fica no lugar | 1295 ms, 8,00 px | ok |
+| 13 | Sem teleporte | passo contínuo | pico 0,42 px/quadro a 120 FPS (8 px) | ok |
+| 14 | Repetição / buffer | acumula (3 × 8 = 24 px); 2º golpe emenda | ok (xUnit) | ok |
+| 15 | Piloto só no Sul | SE com piloto ligado = V01 · 6 px | Sudeste V01, 6,00 px | ok |
+| 16 | Ataque pesado | inalterado | não usa piloto (xUnit) | ok |
+| 17 | Colisão: avanço 8 px contra parede a 5 px | para na parede | andou 5,00 px | ok |
+| 18 | Colisão: esquiva contra a parede | não atravessa | não atravessou | ok |
+| 19 | Validação jogável (Igor) | — | — | **pendente** |
+
+**Ressalvas**
+- O Lab não tem física de verdade. A colisão foi testada com uma parede simples, resolvida no ponto dos pés; não há hitbox nem dano, e nada foi inventado nesse sentido.
+- O piloto não testa diagonais: só o Sul tem V02. A normalização da direção está coberta no domínio (vetor unitário).
+- As corridas N e SE seguem com 12 × 60 ms (720 ms) e as outras 6 com 960 ms. Isso já existia antes; anotado para o Igor avaliar no teste.
+- O FPS do teste em xvfb (≈ 49) é do ambiente de CI e não do jogo; as durações medidas incluem essa granularidade.

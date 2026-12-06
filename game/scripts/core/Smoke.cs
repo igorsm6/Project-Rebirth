@@ -191,6 +191,59 @@ public partial class Smoke : Node
                 await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
                 Check(lab.Loco.State == LocomotionState.Idle && lab.Loco.Facing == dir, $"ataque leve {dir.Code()} recupera para o idle {dir.Code()}");
             }
+            // ---------- Adendo 006 ----------
+            // corridas L V02, NE V03, NO V03, O V02, SO V02 em jogo
+            foreach (var (x, y, dir, origem) in new[] { (1f, 0f, Direction8.L, "Corrida_Leste_V02"), (0.7f, -0.7f, Direction8.NE, "Corrida_Nordeste_V03"), (-0.7f, -0.7f, Direction8.NO, "Corrida_Noroeste_V03"), (-1f, 0f, Direction8.O, "Corrida_Oeste_V02"), (-0.7f, 0.7f, Direction8.SO, "Corrida_Sudoeste_V02") })
+            {
+                lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.5f));
+                await Hold(lab, new LocomotionInput(x, y, true, false, false, false), 0.7, $"adendo006_corrida_{dir.Code()}", 0.45);
+                Check(lab.Loco.State == LocomotionState.Run && _seenSources.Contains($"DIR-004/DIR-004_{origem}.gif"), $"corrida {dir.Code()} usa a {origem.Replace("Corrida_", "").Replace('_', ' ')}");
+                await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.3);
+            }
+            // esquiva 600 / 800 / 923 ms: duração real e 80 px (sem cancelamento)
+            foreach (var ms in AnimationLab.DodgePresetsMs)
+            {
+                lab.SetDodgePreset(ms);
+                lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.3f));
+                await Hold(lab, new LocomotionInput(0, 0, false, true, false, false), ms / 1000.0 + 0.1, $"adendo006_esquiva_{ms}ms", ms / 2000.0);
+                Check(System.Math.Abs(lab.LastDodgeMs - ms) < 60 && System.Math.Abs(lab.LastDodgePx - 80) < 3,
+                      $"esquiva {ms} ms medida na Godot: {lab.LastDodgeMs:0} ms, {lab.LastDodgePx:0.0} px");
+            }
+            lab.SetDodgePreset(600);
+            // piloto ataque leve Sul: V01 6 px (controle) e V02 0/4/8 px reais
+            foreach (var (opt, px, origem) in new[] { (0, 6f, "Sul_V01"), (1, 0f, "Sul_V02"), (2, 4f, "Sul_V02"), (3, 8f, "Sul_V02") })
+            {
+                lab.SetAttackPilot(opt);
+                lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.3f));
+                await Hold(lab, new LocomotionInput(0, 1, false, false, false, false), 0.1);
+                await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.2);
+                var antes = lab.FoxPosition;
+                await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 1.4, $"adendo006_ataque_S_{origem}_{px:0}px_golpe", 0.85);
+                var depois = lab.FoxPosition;
+                Check(lab.LastAttackSource == $"DIR-006/DIR-006_Ataque_Leve_{origem}.gif", $"piloto opção {opt}: usa {origem.Replace('_', ' ')}");
+                Check(System.Math.Abs(lab.LastAttackMs - 1280) < 60 && System.Math.Abs(lab.LastAttackPx - px) < 0.6 && System.Math.Abs(depois.X - antes.X) < 0.01 && depois.Y >= antes.Y,
+                      $"piloto opção {opt}: {lab.LastAttackMs:0} ms, avançou {lab.LastAttackPx:0.00} px para o Sul (alvo {px:0}) e ficou lá");
+                Check(lab.Loco.State == LocomotionState.Idle && lab.Loco.Facing == Direction8.S, $"piloto opção {opt}: recupera para o Idle Sul");
+            }
+            // piloto só muda o Sul: Sudeste com o piloto ligado continua V01 com 6 px
+            lab.SetAttackPilot(3);
+            lab.PlaceFox(new Godot.Vector2(Ground.Width * 0.5f, Ground.Height * 0.3f));
+            await Hold(lab, new LocomotionInput(0.7f, 0.7f, false, false, false, false), 0.1);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.2);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 1.4);
+            Check(lab.LastAttackSource.Contains("Sudeste_V01") && System.Math.Abs(lab.LastAttackPx - 6) < 0.6, $"piloto ligado não mexe no Sudeste: {lab.LastAttackSource}, {lab.LastAttackPx:0.00} px");
+            // colisão: parede de teste 5 px à frente dos pés — o avanço de 8 px e a esquiva param nela
+            await Hold(lab, new LocomotionInput(0, 1, false, false, false, false), 0.1);
+            await Hold(lab, new LocomotionInput(0, 0, false, false, false, false), 0.2);
+            lab.SetTestWall(true);
+            var p0 = lab.FoxPosition;
+            await Hold(lab, new LocomotionInput(0, 0, false, false, true, false), 1.4, "adendo006_ataque_S_V02_8px_parede", 1.2);
+            Check(lab.LastAttackPx > 4 && lab.LastAttackPx < 5.1 && lab.FoxPosition.Y < p0.Y + 5, $"avanço de 8 px para na parede: andou {lab.LastAttackPx:0.00} px");
+            await Hold(lab, new LocomotionInput(0, 0, false, true, false, false), 0.7);
+            Check(lab.FoxPosition.Y < p0.Y + 5 && System.Math.Abs(lab.FoxPosition.X - p0.X) < 0.01, "esquiva para a parede não atravessa");
+            lab.SetTestWall(false);
+            lab.SetAttackPilot(0);
+
             // Corrida Norte V02 (substitui a V01) e Caminhada Sul V01: parado S -> caminhada S -> corrida S; giro SO -> S -> SE
             await Hold(lab, new LocomotionInput(0, -1, true, false, false, false), 0.5, "corrida_N_V02", 0.4);
             Check(lab.Loco.State == LocomotionState.Run && lab.Loco.Clip.Clip.Source.Contains("Corrida_Norte_V02"), "corrida Norte usa a V02");
@@ -256,6 +309,28 @@ public partial class Smoke : Node
                 await Wait(0.45);
                 await Shot($"inspecionar_{fam}_{d.Code()}");
                 Check(!lab.Catalog.Resolve(fam, d).IsFallback, $"{fam} {d.Code()} integrada (sem fallback)");
+            }
+            // Adendo 006: quadros do piloto Sul V02 (impulso 10–12) e das corridas novas
+            lab.SetAttackPilot(2);
+            lab.SelectInspect("ataque_leve", Direction8.S);
+            foreach (var q in new[] { 1, 9, 10, 11, 12, 16 })
+            {
+                lab.ShowFrame(q);
+                await Wait(0.2);
+                await Shot($"inspecionar_ataque_leve_S_V02_quadro{q:00}");
+            }
+            lab.Resume();
+            lab.SetAttackPilot(0);
+            foreach (var (d, qs) in new[] { (Direction8.L, new[] { 4, 5 }), (Direction8.NE, new[] { 2, 4, 8 }), (Direction8.NO, new[] { 1, 7 }), (Direction8.O, new[] { 1, 5, 9 }), (Direction8.SO, new[] { 1, 5, 10, 11 }) })
+            {
+                lab.SelectInspect("corrida", d);
+                foreach (var q in qs)
+                {
+                    lab.ShowFrame(q);
+                    await Wait(0.2);
+                    await Shot($"inspecionar_corrida_{d.Code()}_quadro{q:00}");
+                }
+                lab.Resume();
             }
             lab.SelectInspect("ataque_pesado", Direction8.SE);
             await Wait(0.3);

@@ -25,7 +25,17 @@ public sealed class LocomotionTuning
     /// e um novo comando já começa, sem esperar a cambalhota terminar. 1 = travar até o fim.
     /// </summary>
     public double DodgeCancelAt { get; set; } = 0.8;
-    public float AttackLunge { get; set; } = 6f;    // avanço pequeno durante o golpe
+    public float AttackLunge { get; set; } = 6f;    // avanço pequeno durante o golpe (baseline de todos os ataques)
+    /// <summary>
+    /// Piloto do Adendo 006 (experimental, só no Lab): versão alternativa do ataque leve (ex.: "V02").
+    /// null = baseline (animações oficiais). Só vale nas direções que têm essa alternativa (hoje: Sul).
+    /// </summary>
+    public string? LightAttackPilot { get; set; }
+    /// <summary>Avanço real do piloto, em px de jogo (testes: 0, 4, 8). Substitui <see cref="AttackLunge"/> só no clipe piloto.</summary>
+    public float PilotLunge { get; set; } = 4f;
+    /// <summary>Janela do impulso do piloto, em quadros (1 = primeiro): do início de PilotLungeFromFrame ao fim de PilotLungeToFrame.</summary>
+    public int PilotLungeFromFrame { get; set; } = 10;
+    public int PilotLungeToFrame { get; set; } = 12;
     public float DeadZone { get; set; } = 0.2f;
     /// <summary>Janela em que um botão apertado durante outra ação fica guardado e sai logo depois (ms).</summary>
     public double InputBufferMs { get; set; } = 300;
@@ -115,6 +125,7 @@ public sealed class Locomotion
             float dist = State switch
             {
                 LocomotionState.Dodge => Tuning.DodgeDistance * (float)(Ease(progress) - Ease(prevProgress)),
+                _ when Clip.Clip.State == ClipState.Pilot => Tuning.PilotLunge * (float)(PilotLungeCurve(progress) - PilotLungeCurve(prevProgress)),
                 _ => Tuning.AttackLunge * (float)(Lunge(progress) - Lunge(prevProgress)),
             };
             var move = (_actionDir.x * dist, _actionDir.y * dist);
@@ -166,7 +177,7 @@ public sealed class Locomotion
     {
         State = s;
         StateTimeMs = 0;
-        Clip = _catalog.Resolve(FamilyOf(s), Facing);
+        Clip = _catalog.Resolve(FamilyOf(s), Facing, s == LocomotionState.LightAttack ? Tuning.LightAttackPilot : null);
     }
 
     /// <summary>Força um estado (modo Inspecionar do Lab). Ações ficam em loop até trocar.</summary>
@@ -179,5 +190,19 @@ public sealed class Locomotion
     }
 
     private static double Ease(double t) => 1 - Math.Pow(1 - t, 2.2);                 // cambalhota: sai rápido, desacelera
+    /// <summary>Avanço do piloto: 0 até o início do quadro inicial, 1 no fim do quadro final, suave nas pontas (sem tranco).</summary>
+    private double PilotLungeCurve(double t)
+    {
+        var durs = Clip.Clip.FrameDurationsMs;
+        double total = Clip.Clip.TotalMs, a = 0, b = 0;
+        int from = Math.Clamp(Tuning.PilotLungeFromFrame, 1, durs.Count), to = Math.Clamp(Tuning.PilotLungeToFrame, from, durs.Count);
+        for (int i = 0; i < to; i++) { if (i < from - 1) a += durs[i]; b += durs[i]; }
+        double ms = t * total;
+        if (ms <= a) return 0;
+        if (ms >= b) return 1;
+        double u = (ms - a) / (b - a);
+        return u * u * (3 - 2 * u);
+    }
+
     private static double Lunge(double t) => t < 0.55 ? 0 : t > 0.8 ? 1 : (t - 0.55) / 0.25; // avança só no impacto
 }
