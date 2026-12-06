@@ -277,3 +277,8 @@ Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sul_V01/
 
 ## DIR-006 Ataque Leve Sul V01 — integração técnica (Claude, 05/12/2026)
 Integrado conforme CHANGELOG 0.0.23 (commit 6f0b94a). Mecânica e timing mantidos (1280 ms); não existe hitbox no código ainda. Pontos para o teste jogável: espada surgindo no início/sumindo na volta ao idle, preparação longa (≈ 0,8 s até o golpe), escorço da espada em 10–11, quadros 12–13. Ataque leve: S, SE, L, NE, N, NO, O aprovados; SO espelho provisório. Validação jogável pendente; QA-LAB-002 aberto.
+
+
+## Ataque Leve Sudeste V01 — produção candidata (05/12/2026)
+Igor autorizou produção DIR-006 Ataque Leve Sudeste V01, etapa 23/37. Candidata RGBA 1254×1254 em 4×4, 16 quadros genuínos distintos, 80ms cada (1280ms histórico, prévia em loop); 59,90% alfa zero, um componente por quadro em alfa≥128, zero pixels desconectados, margens livres, quase pretos 2499–2799, inspeção verde/branco sem retângulo visível. GIF 313×313, máscaras e duração conferidas. Perspectiva frontal diagonal direita, corte descendente único, espada na direita anatômica, sem espelho ou efeitos. Conferir mudança rápida de ângulo Q5→6 e Q10→11, comprimento aparente da espada, recuperação Q16→idle. Padronização e Adendo 005 quantitativo pendentes após aprovação visual. 23/37 produzidas, 22 aprovadas; 1/8 ataques leves novos aprovados. Sul integrado por Claude (3838fa4), base b276aa49; nenhum ativo alterado nesta produção. Aguardar aprovação visual e depois padronizar; próxima DIR-006 Leste mediante autorização individual.
+Pasta: art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sudeste_V01/
