@@ -10,7 +10,7 @@
 
 ## 1. Visão e identidade (P01–P02)
 
-RPG de fantasia medieval em pixel art detalhada, protagonizado por animais antropomórficos, unindo simulação de vida e Action RPG em um mundo geograficamente conectado. A fantasia acolhedora convive com mistério, perigo e momentos sombrios. O jogador não apenas vive uma aventura: constrói uma vida. PC primeiro, Steam como objetivo futuro, single-player offline, Godot .NET e C#. A antiga cápsula, captura de monstros e Tamagotchi foram retirados da visão.
+RPG de fantasia medieval em pixel art detalhada, protagonizado por animais antropomórficos, unindo simulação de vida e Action RPG em um mundo geograficamente conectado. A fantasia acolhedora convive com mistério, perigo e momentos sombrios. O jogador não apenas vive uma aventura: constrói uma vida. PC primeiro, Steam como objetivo futuro, single-player offline como base (cooperativo opcional futuro, conforme §6.3), Godot .NET e C#. A antiga cápsula, captura de monstros e Tamagotchi foram retirados da visão.
 
 Cinco pilares: vida e agricultura; aventura e combate; mundo integrado; sociedade e personagens; transformação e descoberta. Equilíbrio entre pilares significa igual cuidado de design, não obrigação de dedicar o mesmo tempo a cada um. Sem classes permanentes, urgência artificial, grind obrigatório ou modos isolados de fazenda e aventura. A progressão deve ser visual e mecânica. O mundo existe independentemente do jogador.
 
@@ -36,6 +36,10 @@ Três progressões independentes: pessoal, patrimonial e regional. Prosperidade,
 - **Crônicas do Mundo:** registro de acontecimentos significativos, distinto do diário pessoal.
 - **Ressonância da Natureza:** energia ancestral que conecta ecologia, agricultura, pesca, alquimia, combate e passagens ocultas. Fenômenos candidatos: Florescimento Áureo, Pulso Cristalino, Ressonância Sombria e Aurora Arcana.
 - Equipamentos preservam materiais, reforjas e conquistas. Transformações regionais persistentes, variantes autorais modulares e simulação por eventos/intervalos.
+
+**Propostas em avaliação (06/12/2026):** GD-024 Ecos do Legado entre saves, GD-025 Memórias do Mundo (expansão de SYS-02/03), GD-026 Livro do Legado (expansão do diário SYS-31), GD-027 Heranças entre gerações (SYS-06 e Legado Vivo). Ver [propostas detalhadas](game-design/propostas/GD-024-027_JORNADAS_E_LEGADO.md). Não são compromissos de implementação.
+
+![Conceitos do Legado Vivo](game-design/referencias/jornadas_legado_2026-12-06/legado_vivo.png)
 
 ## 3. História e mitologia (P04)
 
@@ -109,17 +113,15 @@ Raposa antropomórfica robusta e carismática, expressão marretinha, pelagem la
 
 Infância jogável, adolescência de aprendizado, idade adulta com propriedade/aventura/romance/família e maturidade com legado e ensino. Saltos narrativos e calendário normal; sem morte obrigatória. Sucessão futura opcional. Árvore da infância cresce; NPCs envelhecem em marcos autorais. Personalização de corpo, pelagem, marcas, olhos, cabeça, orelhas, cauda, cicatrizes, roupa, voz e expressão. Origens regionais e afinidades opcionais não bloqueiam atividades. Catálogo anterior de oito espécies jogáveis candidatas: raposa, lobo, urso, coelho, capivara, lobo-guará, onça e lontra; sujeito à revisão pelo adendo mais recente.
 
-### 6.3 Adendo — cinco protagonistas (proposta reservada)
+### 6.3 Protagonistas e Perfis de Jornada — adendo de 06/12/2026
 
-| Personagem | Experiência inicial proposta |
-|---|---|
-| Raposa | Padrão equilibrado: cultivo, exploração e aventura |
-| Furão | Propriedade e ambientação próprias; especialização ainda aberta |
-| Urso de tapa-olho | Maior ênfase e dificuldade de combate |
-| Pinguim | Temática de mundo e fazenda distintas; especialização aberta |
-| Quinto animal | Espécie e identidade não decididas |
+Decisões conceituais de Igor: quatro protagonistas de referência, com condições iniciais e perfis de desafio distintos, sem bloqueio de mecânicas fundamentais. A raposa é a experiência equilibrada; o urso (agora com cicatrizes, sem tapa-olho) privilegia combate intenso. Furão e pinguim continuam com temas em avaliação: economia/engenhosidade e clima/sobrevivência, respectivamente.
 
-A escolha modifica condições iniciais, dificuldade e experiência, com propriedades, ambientações e possíveis variações de NPCs. **Todas as mecânicas fundamentais permanecem acessíveis a todos**: combate, agricultura, exploração, crafting, relações etc. Não são classes que bloqueiam sistemas. A ideia foi acolhida para amadurecimento futuro; não altera a produção atual da raposa nem confirma cinco campanhas independentes. Nome de trabalho: Jornadas do Primeiro Eco.
+A quinta opção de seleção é desbloqueável após um marco importante ainda a definir; permite combinar livremente qualquer um dos quatro protagonistas com qualquer um dos quatro perfis de desafio, e habilita cooperativo opcional, no qual cada jogador escolhe seu protagonista. Nome de trabalho sugerido: Jornada Livre. A existência de um quinto animal independente permanece em aberto; não confundir com a quinta opção. A experiência individual offline continua fundamental; arquitetura e calendário do cooperativo ainda são propostas.
+
+![Conceito dos quatro protagonistas e Borin](game-design/referencias/jornadas_legado_2026-12-06/protagonistas_e_borin.png)
+
+Arte conceitual gerada para discussão, não model sheet nem asset oficial. Propriedades distintas, ambientações e NPCs continuam possibilidades de design, não promessa de quatro campanhas completas. Não altera a produção atual da raposa. Ver [adendo detalhado e propostas GD-024–027](game-design/propostas/GD-024-027_JORNADAS_E_LEGADO.md).
 
 ### 6.4 Vestuário
 
@@ -132,7 +134,7 @@ NPCs têm identidade, família, profissão, personalidade, metas, memórias, rel
 | NPC | Identidade e fio narrativo |
 |---|---|
 | Tobias | Capivara, ex-comerciante de Nymara, taverneiro de A Última Lanterna; caixa de cartas, mapas e metal Vael. Idade 54 candidata |
-| Borin | Urso ferreiro, ex-soldado, espada inacabada ligada a amigo perdido |
+| Borin | Urso ferreiro, ex-soldado, tapa-olho, espada inacabada ligada a amigo perdido; parente distante do urso protagonista, revelação gradual |
 | Elara | Coelha herbalista, jardim botânico |
 | Aldren | Coruja bibliotecária, teme a verdade sobre Vael |
 | Finn | Lontra pescadora, estruturas submersas |

@@ -1,0 +1,65 @@
+{
+  "protocolo": "QA-INTEGRIDADE-001",
+  "arquivos": [
+    {
+      "arquivo": "pinguim.png",
+      "bytes": 588264,
+      "git_sha": "cbf9ab1d838de1595def4f39372c773928099cca",
+      "sha256": "de7a95e524d58dc9aad5a517e6f17a331d3fd0cf940702fd5df02f8869dfe1f2"
+    },
+    {
+      "arquivo": "furao.png",
+      "bytes": 495400,
+      "git_sha": "2e97ed5d5f18da9150364f7c4ea9a1cd5b4c9541",
+      "sha256": "a2a77e64548a1b1f2d8557c5cc4c2232ed364b6fc0a54bf4abe223c8bd7b4372"
+    },
+    {
+      "arquivo": "urso.png",
+      "bytes": 589690,
+      "git_sha": "fa0ae1629f1173ee9a2d2a5db219d8ae16a9fa6a",
+      "sha256": "2f93e21f8651409c3c4667444d25b786100ae318f27a99121ddb60dd031298b9"
+    },
+    {
+      "arquivo": "borin.png",
+      "bytes": 652831,
+      "git_sha": "47616069ed517c006f82a32b994e3fa5ae9fbcfd",
+      "sha256": "08898017bb4b34aceb78602e0d43b1c976898c9d87b9adf1b4b03591022f1164"
+    },
+    {
+      "arquivo": "raposa.png",
+      "bytes": 543534,
+      "git_sha": "2e15ae4c4f6d1da95d4e8654f3f7a1c3863d2b01",
+      "sha256": "25282ede806ac8f475b77d31b3ca8c51ac73e042ba3fcdd8ab5c7f504eb5d3d7"
+    },
+    {
+      "arquivo": "livro_do_legado.png",
+      "bytes": 1025429,
+      "git_sha": "dedad1973575f60c8bd0abd86eba9e1adae417d7",
+      "sha256": "b734af4252cff8fe1f4db47956c00d16868821dde2bb6d066750cc276a8e6893"
+    },
+    {
+      "arquivo": "memorias_do_mundo.png",
+      "bytes": 1140287,
+      "git_sha": "16a816ac079dc8f593c919bb69c27b034be11b8a",
+      "sha256": "c4bb603c4293896d426dac54ca94a9696f7b5ffd23f57a837a8a4837df4fd7c3"
+    },
+    {
+      "arquivo": "ecos_do_legado.png",
+      "bytes": 1163324,
+      "git_sha": "da053fb6aa33db4f85647a59b209adb7b9e270a1",
+      "sha256": "e979083b8fb2013bbe3ca2105be8229205ffb3e0aec5c477d1a538455d18f6c7"
+    },
+    {
+      "arquivo": "protagonistas_e_borin.png",
+      "bytes": 3086885,
+      "git_sha": "ccd20d95caacb0f971d974d908870c280c6e5d0d",
+      "sha256": "df8d806a872f482ca944bb13f5e355add9813f8da4875ba5ea8b6286609352dd"
+    },
+    {
+      "arquivo": "legado_vivo.png",
+      "bytes": 3620229,
+      "git_sha": "b5cd791458ac0335719b34901a7e68df696f3891",
+      "sha256": "ad30ab239d50e23597d2046edb5c4119e243d1c888a2b84dc61307fa16f8d9bf"
+    }
+  ]
+}
