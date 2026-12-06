@@ -61,5 +61,22 @@
       "git_sha": "b5cd791458ac0335719b34901a7e68df696f3891",
       "sha256": "ad30ab239d50e23597d2046edb5c4119e243d1c888a2b84dc61307fa16f8d9bf"
     }
-  ]
+  ],
+  "pos_push": {
+    "commit_verificado": "74e4292a6e33bde0a64bcbe820ad53364a72523f",
+    "arquivos_verificados": 10,
+    "resultado": "10/10: bytes, SHA Git, SHA256, Pillow verify/load",
+    "arquivos": [
+      "furao.png",
+      "pinguim.png",
+      "urso.png",
+      "borin.png",
+      "raposa.png",
+      "livro_do_legado.png",
+      "memorias_do_mundo.png",
+      "ecos_do_legado.png",
+      "protagonistas_e_borin.png",
+      "legado_vivo.png"
+    ]
+  }
 }
