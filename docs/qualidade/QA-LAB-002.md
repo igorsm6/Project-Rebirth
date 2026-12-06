@@ -220,3 +220,11 @@ Ambiente: domínio em xUnit (93 testes); Godot 4.4.1 .NET com smoke em xvfb (sof
 - O piloto não testa diagonais: só o Sul tem V02. A normalização da direção está coberta no domínio (vetor unitário).
 - As corridas N e SE seguem com 12 × 60 ms (720 ms) e as outras 6 com 960 ms. Isso já existia antes; anotado para o Igor avaliar no teste.
 - O FPS do teste em xvfb (≈ 49) é do ambiente de CI e não do jogo; as durações medidas incluem essa granularidade.
+
+**Resultado do CI (commit 89f8469, run 47669515552): sucesso.** Teste automático verde no CI, incluindo o jogo exportado. Medidas no CI:
+- esquiva: 600 ms/80 px, 805 ms/80 px e 924 ms/80 px;
+- piloto: V01 6,00 px; V02 0,00 / 4,00 / 8,00 px (1280–1287 ms);
+- Sudeste com o piloto ligado: V01, 6,00 px;
+- parede: o ataque para em 4,99 px e a esquiva não atravessa.
+
+Imagens: 698/698 abrem. Artefato Windows: https://github.com/igorsm6/Project-Rebirth/actions/runs/47669515552 (ProjectRebirth-AnimationLab-Windows). Próximo passo: validação jogável do Igor.
