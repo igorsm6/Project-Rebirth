@@ -1,0 +1,66 @@
+{
+  "base": "57d50a4ced30b723dd16fe23d9d148c3da1f9ed8",
+  "arquivos": [
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V02/original_V02.png",
+      "bytes": 1772096,
+      "git_sha": "5d18227406acbaabbfd3074f249c99998b882b1f"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V02/QA_mestre_branco.png",
+      "bytes": 1030121,
+      "git_sha": "661404899ab816dd84e717ac115f39b27d14f821"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01/QA_mestre_branco.png",
+      "bytes": 1005853,
+      "git_sha": "f9a5041cb23a38312c0bbaf86fb73b50dbacd0e7"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V02/QA_mestre_verde.png",
+      "bytes": 1036598,
+      "git_sha": "c031f95605d15ab07f76f8e1089b50d3749db0e5"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01/QA_mestre_verde.png",
+      "bytes": 1014250,
+      "git_sha": "7f75586c86758f1d38d98c4c21bcf3a38d79fa8a"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V02/mestre/ataque_leve/ataque_leve_L.png",
+      "bytes": 1172351,
+      "git_sha": "e35ff1a8f6841fa14ae5017db1c2f4ebafa68393"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V02/QA_original_verde.png",
+      "bytes": 1373969,
+      "git_sha": "9f0618785b9e5796a45cd114ede39bb0cbade348"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01/QA_original_branco.png",
+      "bytes": 1403882,
+      "git_sha": "7ea4f2eb677c5ebd981c506a84876ecee9341cd4"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01/mestre/ataque_leve/ataque_leve_NE.png",
+      "bytes": 1152138,
+      "git_sha": "4c4178731676e7133400c2517e9a7782179c2a63"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01/QA_original_verde.png",
+      "bytes": 1369847,
+      "git_sha": "53801800234183f8e0c19e8f1a40ef083541ce81"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Leste_V02/QA_original_branco.png",
+      "bytes": 1406605,
+      "git_sha": "4ef64dd39ec171c551899a5102863bc4326f0051"
+    },
+    {
+      "path": "art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Nordeste_V01/original_V01.png",
+      "bytes": 1770046,
+      "git_sha": "8b5d595fdd42931d77c5a78a43f2c233da07704a"
+    }
+  ],
+  "validacao": "Pillow verify/load local e SHA do blob remoto igual ao local"
+}

@@ -25,3 +25,7 @@ Antes de publicar cada candidata padronizada, contar pixels quase pretos opacos 
 
 ## QA de consistência artística — Adendo 005 (05/12/2026)
 Consultar comparativo automático e alertas da família antes da aprovação: diferença de área média >15% ou altura do primeiro quadro >8% frente à mediana das outras direções sinaliza investigação; não é rejeição automática. Aceitar pequenas diferenças naturais, rejeitar divergência de identidade, anatomia, escala ou traço relevantes. Preservar versões ativas até substituição aprovada, validada tecnicamente e integrada.
+
+
+## Reparação de integridade — Leste V02 e Nordeste V01 (06/12/2026)
+Os 12 PNGs truncados identificados por Claude foram recuperados a partir dos arquivos locais originais, sem regeneração ou alteração de pixels. Todos abriram e passaram verify/load do Pillow; o envio em segmentos de leitura de 180.000 bytes recompostos em base64 integral produziu blobs com SHA Git idêntico ao local. A verificação da existência do commit, isoladamente, não detectava truncamento. A partir de agora conferir tamanho, SHA local/remoto e decodificação antes de declarar publicação íntegra; preservar a checagem de imagens no CI de Claude. Nenhum ativo do jogo alterado; integração ainda pendente. Manifesto com bytes e SHA em docs/qualidade/QA-INTEGRIDADE-001.json. Sudeste V01 continua aprovada e aguardando integração.
