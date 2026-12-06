@@ -1,0 +1,702 @@
+[
+  {
+    "frame": 1,
+    "removed": 0
+  },
+  {
+    "frame": 2,
+    "removed": 0
+  },
+  {
+    "frame": 3,
+    "removed": 0
+  },
+  {
+    "frame": 4,
+    "removed": 0
+  },
+  {
+    "frame": 5,
+    "removed": 0
+  },
+  {
+    "frame": 6,
+    "removed": 0
+  },
+  {
+    "frame": 7,
+    "removed": 0
+  },
+  {
+    "frame": 8,
+    "removed": 0
+  },
+  {
+    "frame": 9,
+    "removed": 0
+  },
+  {
+    "frame": 10,
+    "removed": 0
+  },
+  {
+    "frame": 11,
+    "removed": 0
+  },
+  {
+    "frame": 12,
+    "removed": 0
+  },
+  {
+    "frame": 13,
+    "removed": 0
+  },
+  {
+    "frame": 14,
+    "removed": 0
+  },
+  {
+    "frame": 15,
+    "removed": 0
+  },
+  {
+    "frame": 16,
+    "removed": 0
+  },
+  {
+    "mestre": [
+      {
+        "area": 26811,
+        "height": 238,
+        "bbox": [
+          67,
+          31,
+          238,
+          269
+        ],
+        "removed": 0,
+        "near_black": 988,
+        "sha": "285d883e07daee8518b36e2f1a14eac78e0c2d92beae8f048f95e1ff88594add"
+      },
+      {
+        "area": 27786,
+        "height": 241,
+        "bbox": [
+          57,
+          28,
+          241,
+          269
+        ],
+        "removed": 0,
+        "near_black": 961,
+        "sha": "6ff896469a3ad4babd6c3959ac180b39c0be10769af288fe3c1b7c0f24f4e978"
+      },
+      {
+        "area": 27792,
+        "height": 232,
+        "bbox": [
+          54,
+          37,
+          260,
+          269
+        ],
+        "removed": 0,
+        "near_black": 1067,
+        "sha": "5c6c4677816e0859d5b9dab4792e44c1c059c6a01b87e6a98a5bf95262bca190"
+      },
+      {
+        "area": 26291,
+        "height": 222,
+        "bbox": [
+          50,
+          47,
+          255,
+          269
+        ],
+        "removed": 0,
+        "near_black": 1019,
+        "sha": "a98a01868bcb3b37bd223c184a5f0d180ade64084a1dc26aaf5f6b57decf21f5"
+      },
+      {
+        "area": 25356,
+        "height": 214,
+        "bbox": [
+          54,
+          55,
+          263,
+          269
+        ],
+        "removed": 0,
+        "near_black": 941,
+        "sha": "0098b68efa79b6ff63405417438318573bb543ff50ce3557ee8b710e9f56b38d"
+      },
+      {
+        "area": 26100,
+        "height": 210,
+        "bbox": [
+          57,
+          59,
+          271,
+          269
+        ],
+        "removed": 0,
+        "near_black": 1035,
+        "sha": "33d426b10b1ca765493efabdf72a9c0b431a4d17e87c9c1135e8d07307a73838"
+      },
+      {
+        "area": 26619,
+        "height": 216,
+        "bbox": [
+          60,
+          53,
+          270,
+          269
+        ],
+        "removed": 0,
+        "near_black": 998,
+        "sha": "b199b8c3339a8ca9c75c21e37aa6d6c79fe5266ea71eeabd610c575747b7e5cc"
+      },
+      {
+        "area": 26526,
+        "height": 235,
+        "bbox": [
+          71,
+          34,
+          257,
+          269
+        ],
+        "removed": 0,
+        "near_black": 942,
+        "sha": "b390d2124f8cbe9bcfd3312164641ebad7f3e901dd7aeeabfb4b3556fff150cc"
+      },
+      {
+        "area": 27483,
+        "height": 245,
+        "bbox": [
+          79,
+          24,
+          275,
+          269
+        ],
+        "removed": 0,
+        "near_black": 1060,
+        "sha": "e77983e3b11ae33ee0f38475b9d5a5269883721fd20467c54cc588db04f93eab"
+      },
+      {
+        "area": 25466,
+        "height": 235,
+        "bbox": [
+          73,
+          34,
+          271,
+          269
+        ],
+        "removed": 0,
+        "near_black": 1021,
+        "sha": "503c99496b48dfac4ba6367d214189a5bef4e2d47d79fc331f87799f9916e720"
+      },
+      {
+        "area": 24781,
+        "height": 225,
+        "bbox": [
+          50,
+          44,
+          265,
+          269
+        ],
+        "removed": 0,
+        "near_black": 900,
+        "sha": "08968eafa501f7d0679e45c9b3a460c28c39db3d7c91760d41882ad91714a6cf"
+      },
+      {
+        "area": 24591,
+        "height": 216,
+        "bbox": [
+          45,
+          53,
+          265,
+          269
+        ],
+        "removed": 0,
+        "near_black": 977,
+        "sha": "004b5785fad4ea4a72fbd9ef396beea931a5a52fdaf54ec771e7741e1a9d2877"
+      },
+      {
+        "area": 26200,
+        "height": 224,
+        "bbox": [
+          52,
+          45,
+          267,
+          269
+        ],
+        "removed": 0,
+        "near_black": 938,
+        "sha": "50f088fd8f79bcf6adfac43b066bcd9c6b85648d45c1349e7c23f0c2fd433174"
+      },
+      {
+        "area": 26551,
+        "height": 224,
+        "bbox": [
+          60,
+          45,
+          263,
+          269
+        ],
+        "removed": 0,
+        "near_black": 1008,
+        "sha": "9bafb16865e4b67eb010caeb49e73023c0c19659f803794d959b877ca9aed805"
+      },
+      {
+        "area": 26193,
+        "height": 224,
+        "bbox": [
+          63,
+          45,
+          244,
+          269
+        ],
+        "removed": 0,
+        "near_black": 920,
+        "sha": "91902a4ebaae524e5c0f8dc80128ddcec62a7d8c7796f28a4abe2c22c502a62f"
+      },
+      {
+        "area": 26772,
+        "height": 231,
+        "bbox": [
+          66,
+          38,
+          246,
+          269
+        ],
+        "removed": 0,
+        "near_black": 1101,
+        "sha": "db425265ea105abd56836b184961b3993daebd7a691cb58c98ac44b85bd60639"
+      }
+    ]
+  },
+  {
+    "hd_128": [
+      {
+        "area": 6708,
+        "height": 119,
+        "bbox": [
+          33,
+          15,
+          119,
+          134
+        ],
+        "removed": 0,
+        "near_black": 239,
+        "sha": "4b87d36928d6f2d9943a3478b03626b60d8dbd000d93f3d910067ee1fb022c35"
+      },
+      {
+        "area": 6941,
+        "height": 120,
+        "bbox": [
+          28,
+          14,
+          120,
+          134
+        ],
+        "removed": 0,
+        "near_black": 246,
+        "sha": "510e8e8a76669d08e2960ff455b2ee6f35cb8293dd275887c4d061385860fe7d"
+      },
+      {
+        "area": 6950,
+        "height": 116,
+        "bbox": [
+          27,
+          18,
+          130,
+          134
+        ],
+        "removed": 0,
+        "near_black": 257,
+        "sha": "b12cb58ea82a45cfbebcfbb9c5410c72625daa3939822ad864b6f2589b24ed48"
+      },
+      {
+        "area": 6562,
+        "height": 111,
+        "bbox": [
+          25,
+          23,
+          127,
+          134
+        ],
+        "removed": 0,
+        "near_black": 246,
+        "sha": "77356b560164bb64df35fca3449cbab4a973e417bcb8239d6d0332b760417aa7"
+      },
+      {
+        "area": 6319,
+        "height": 107,
+        "bbox": [
+          27,
+          27,
+          131,
+          134
+        ],
+        "removed": 0,
+        "near_black": 244,
+        "sha": "0e736a605d87ed3d27e837713d15b94eff5f9bb612ba78d98cfc9f9661435cf4"
+      },
+      {
+        "area": 6514,
+        "height": 105,
+        "bbox": [
+          28,
+          29,
+          135,
+          134
+        ],
+        "removed": 0,
+        "near_black": 272,
+        "sha": "afdbe31463c2236555cd2a3c72518aa7b42d9e88a261ff55e075c851637d228d"
+      },
+      {
+        "area": 6653,
+        "height": 108,
+        "bbox": [
+          30,
+          26,
+          135,
+          134
+        ],
+        "removed": 0,
+        "near_black": 255,
+        "sha": "84d47dfda823db3f6e06ab7f91e9ec7697b1c553d717885da75447b3dfc0351c"
+      },
+      {
+        "area": 6637,
+        "height": 117,
+        "bbox": [
+          35,
+          17,
+          128,
+          134
+        ],
+        "removed": 0,
+        "near_black": 238,
+        "sha": "9c5680de1a6e8bdfe6e27ca0a5d163a59950c2601ba8290a4214233bccc91490"
+      },
+      {
+        "area": 6871,
+        "height": 122,
+        "bbox": [
+          39,
+          12,
+          137,
+          134
+        ],
+        "removed": 0,
+        "near_black": 297,
+        "sha": "0e2efcae3bca4e691e42d1daf5c6240e576092d68bff9e33358b57cc70b004a9"
+      },
+      {
+        "area": 6353,
+        "height": 117,
+        "bbox": [
+          36,
+          17,
+          135,
+          134
+        ],
+        "removed": 0,
+        "near_black": 285,
+        "sha": "9516747dea3f5ca290a919605977a12dd4b6b226c3ffccbc9b81be4907529d19"
+      },
+      {
+        "area": 6184,
+        "height": 112,
+        "bbox": [
+          25,
+          22,
+          132,
+          134
+        ],
+        "removed": 0,
+        "near_black": 224,
+        "sha": "2a3161d56a294b26171a5dc4f0cf18cbddeb46be3d32a954966deee0aba80b1e"
+      },
+      {
+        "area": 6155,
+        "height": 108,
+        "bbox": [
+          22,
+          26,
+          132,
+          134
+        ],
+        "removed": 0,
+        "near_black": 258,
+        "sha": "e2af90194d57d533fb0608118a0e01efe28978df4e89ada0e81dff438dd9c5aa"
+      },
+      {
+        "area": 6542,
+        "height": 112,
+        "bbox": [
+          26,
+          22,
+          133,
+          134
+        ],
+        "removed": 0,
+        "near_black": 236,
+        "sha": "75cd81e20c32a3b4fe1c1491031c8938afec932a288657b0130aee592b067ed4"
+      },
+      {
+        "area": 6642,
+        "height": 112,
+        "bbox": [
+          30,
+          22,
+          131,
+          134
+        ],
+        "removed": 0,
+        "near_black": 217,
+        "sha": "fd11fe80d56c1b2531b968d498d64b4736b683b2e5262551bb32340644054758"
+      },
+      {
+        "area": 6548,
+        "height": 112,
+        "bbox": [
+          31,
+          22,
+          122,
+          134
+        ],
+        "removed": 0,
+        "near_black": 225,
+        "sha": "ccb78d373b3680b57335de92a539c5005a30c211f7e7a227f2cfdefd9806aff9"
+      },
+      {
+        "area": 6686,
+        "height": 115,
+        "bbox": [
+          33,
+          19,
+          123,
+          134
+        ],
+        "removed": 0,
+        "near_black": 293,
+        "sha": "0b27e2aae4b109a7c174a540b469d5a28f7b353a968b9e40723670863f80f0d4"
+      }
+    ]
+  },
+  {
+    "jogo_64": [
+      {
+        "area": 1669,
+        "height": 59,
+        "bbox": [
+          17,
+          8,
+          59,
+          67
+        ],
+        "removed": 0,
+        "near_black": 63,
+        "sha": "f74086a42218538910cc7754f6dfffd45c70dbac1a40333d20999f1c97a8d5e2"
+      },
+      {
+        "area": 1741,
+        "height": 60,
+        "bbox": [
+          14,
+          7,
+          60,
+          67
+        ],
+        "removed": 0,
+        "near_black": 59,
+        "sha": "2a41f556ea89f6aaaa5eba96b9b9ac0f18137211eb7d343728fafc936c982c02"
+      },
+      {
+        "area": 1737,
+        "height": 58,
+        "bbox": [
+          13,
+          9,
+          65,
+          67
+        ],
+        "removed": 0,
+        "near_black": 62,
+        "sha": "e83b40cb9209a542b6c68a3b256e5246d2418b648de58285d598af192d12a5c5"
+      },
+      {
+        "area": 1651,
+        "height": 55,
+        "bbox": [
+          12,
+          12,
+          64,
+          67
+        ],
+        "removed": 0,
+        "near_black": 66,
+        "sha": "f0d6a844bfa613a09e79d7258eebf4f367b49d5fb76355c9b09f6af9c8b2aeca"
+      },
+      {
+        "area": 1587,
+        "height": 53,
+        "bbox": [
+          13,
+          14,
+          66,
+          67
+        ],
+        "removed": 0,
+        "near_black": 59,
+        "sha": "866e46a1e538167709a5f01849930310419d69b8b25e661c60b7dd419284bbe4"
+      },
+      {
+        "area": 1627,
+        "height": 52,
+        "bbox": [
+          14,
+          15,
+          68,
+          67
+        ],
+        "removed": 0,
+        "near_black": 65,
+        "sha": "813712d9c73e25ee068c552915484202456c3d7f1d6ad7f1f4ed27a3aec94f41"
+      },
+      {
+        "area": 1656,
+        "height": 54,
+        "bbox": [
+          15,
+          13,
+          67,
+          67
+        ],
+        "removed": 0,
+        "near_black": 53,
+        "sha": "17644b3275e0f5b90be0ed253f7311c60563c6bd26284e072f016bb08535e688"
+      },
+      {
+        "area": 1662,
+        "height": 59,
+        "bbox": [
+          18,
+          8,
+          64,
+          67
+        ],
+        "removed": 0,
+        "near_black": 60,
+        "sha": "bebf46c5e80c6d010a5607c1ca7df027d520d3168018e43986ab6f5336bd448b"
+      },
+      {
+        "area": 1712,
+        "height": 61,
+        "bbox": [
+          20,
+          6,
+          69,
+          67
+        ],
+        "removed": 0,
+        "near_black": 58,
+        "sha": "17895d3cf30d6530fc1fa5d7f81478e18e4aad87dd68e023d04692096415e5ac"
+      },
+      {
+        "area": 1592,
+        "height": 59,
+        "bbox": [
+          18,
+          8,
+          67,
+          67
+        ],
+        "removed": 0,
+        "near_black": 62,
+        "sha": "3c5777fcbc8430d9534934b2519c2cc551b6399fc3c21f1dbd1804ec7fc13e4a"
+      },
+      {
+        "area": 1547,
+        "height": 56,
+        "bbox": [
+          12,
+          11,
+          66,
+          67
+        ],
+        "removed": 0,
+        "near_black": 49,
+        "sha": "e86fbe3cb73b4807d0522432dc3aab6aabd3dddfd6c404b1056e66e22eaf1c23"
+      },
+      {
+        "area": 1544,
+        "height": 54,
+        "bbox": [
+          11,
+          13,
+          66,
+          67
+        ],
+        "removed": 0,
+        "near_black": 56,
+        "sha": "57caa78b5b9ac3d55dc40793098d9e4eff515aac64370cfa023e138a14329513"
+      },
+      {
+        "area": 1637,
+        "height": 56,
+        "bbox": [
+          13,
+          11,
+          67,
+          67
+        ],
+        "removed": 0,
+        "near_black": 56,
+        "sha": "60ae78a0194086ecbcbadd4891c93ffa4cada9875008ee6ce5d96cbdc237bed5"
+      },
+      {
+        "area": 1663,
+        "height": 56,
+        "bbox": [
+          15,
+          11,
+          66,
+          67
+        ],
+        "removed": 0,
+        "near_black": 79,
+        "sha": "3829296f92f34df1f7255074ed55ff3989001b5768987961b10621eaca81ee2b"
+      },
+      {
+        "area": 1637,
+        "height": 56,
+        "bbox": [
+          16,
+          11,
+          61,
+          67
+        ],
+        "removed": 0,
+        "near_black": 54,
+        "sha": "7db0d99b25add34d49ac601108298b4613930a10666a30b322877368d8feb177"
+      },
+      {
+        "area": 1678,
+        "height": 58,
+        "bbox": [
+          16,
+          9,
+          61,
+          67
+        ],
+        "removed": 0,
+        "near_black": 61,
+        "sha": "0e96085c93bb6be261d845b72c5b6cbfeb30a431729b22b507ad4343ef4fde3b"
+      }
+    ]
+  }
+]

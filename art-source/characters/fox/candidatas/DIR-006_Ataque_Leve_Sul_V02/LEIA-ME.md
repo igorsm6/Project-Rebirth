@@ -1,0 +1,5 @@
+# DIR-006 Sul V02 — piloto
+
+
+## DIR-006 Sul V02 — piloto aprovado visualmente (06/12/2026)
+Igor aprovou a candidata original com flexão, tronco, braço livre, passo e reação da capa; preservar Sul V01 como controle. 30/43 aprovações históricas incluindo piloto, não aprovação jogável. Fonte preservada; 16 quadros distintos, 80ms por quadro, 1280ms total; escala uniforme 0,96, alfa binário limiar 128, maior componente 8-conexo, margens livres; mestre 328×288 (164,269), HD 164×144 (82,134), jogo 82×72 (41,67). Área média jogo 1646,25 e altura Q1 59; comparar com ativos atuais. GIF 16 quadros e máscaras iguais à folha HD, 80ms cada; HD branco/verde inspecionados sem resíduos evidentes. QA.json e manifesto por arquivo. Claude: integrar como opção experimental apenas Sul via INTEGRADAS ou seletor A/B, sem sobrescrever V01; testar 0/4/8 px reais na direção, sincronizados com impulso Q10–12 e recuperação, colisão, repetição, ausência de retorno artificial; baseline 1280ms, sem fixar valores definitivos. Testar esquiva 600/800/923ms separadamente. Demais ataques aguardam validação do piloto. Pasta art-source/characters/fox/candidatas/DIR-006_Ataque_Leve_Sul_V02/
